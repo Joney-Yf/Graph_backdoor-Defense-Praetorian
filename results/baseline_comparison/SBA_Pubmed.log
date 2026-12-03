@@ -1,0 +1,2692 @@
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Pubmed/poison_SBA_train_Pubmed_vs_node_40_seed_0.pt', batch_size=32, concat_hidden=True, dataset='pubmed', decoder='gat', deg4feat=False, device=0, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1000, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=1024, num_layers=3, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.0, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=1e-05, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 19717
+  NumEdges: 88651
+  NumFeats: 500
+  NumClasses: 3
+  NumTrainingSamples: 60
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+19717
+torch.Size([2, 58288])
+torch.Size([2, 88888])
+original labels are tensor([1, 1, 2, 1, 0, 1, 2, 2, 2, 1, 1, 1, 1, 2, 1, 2, 2, 0, 1, 1, 1, 2, 0, 0,
+        2, 1, 1, 1, 2, 1, 2, 0, 1, 1, 0, 2, 1, 2, 2, 1])
+modified labels are tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+backdoor dataset information:
+NumberNodes: torch.Size([19837, 500])
+TrainMask: tensor(60)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[9.9994e-01, 5.9886e-05, 1.6115e-11],
+        [9.9997e-01, 3.2959e-05, 3.7361e-10],
+        [9.9998e-01, 2.3896e-05, 1.9819e-09],
+        [9.9982e-01, 1.8395e-04, 1.2303e-10],
+        [1.0000e+00, 9.8661e-07, 1.3782e-10],
+        [9.9999e-01, 7.6417e-06, 3.0791e-12],
+        [9.9998e-01, 1.5166e-05, 2.3014e-09],
+        [9.9998e-01, 2.0404e-05, 1.1274e-10],
+        [9.9997e-01, 3.4971e-05, 4.0357e-09],
+        [9.9807e-01, 1.9306e-03, 1.3042e-08],
+        [7.2662e-01, 2.7332e-01, 6.2537e-05],
+        [9.9996e-01, 3.9292e-05, 4.6697e-09],
+        [9.9981e-01, 1.9119e-04, 1.0030e-09],
+        [9.9999e-01, 9.0296e-06, 1.1398e-09],
+        [9.9989e-01, 1.1503e-04, 4.5614e-11],
+        [1.0000e+00, 3.8636e-07, 1.8442e-09],
+        [9.9993e-01, 6.6926e-05, 2.0246e-09],
+        [1.0000e+00, 1.1121e-06, 1.4044e-11],
+        [1.0000e+00, 3.1038e-06, 2.9358e-12],
+        [9.9996e-01, 3.5557e-05, 2.9857e-09],
+        [9.9990e-01, 1.0105e-04, 1.6178e-10],
+        [1.0000e+00, 3.9880e-06, 2.3864e-10],
+        [1.0000e+00, 3.2921e-06, 4.1609e-12],
+        [1.0000e+00, 6.0706e-07, 8.2220e-14],
+        [9.9861e-01, 1.3918e-03, 1.0318e-08],
+        [9.9778e-01, 2.2165e-03, 2.4256e-08],
+        [9.9998e-01, 2.1730e-05, 3.6679e-11],
+        [9.9999e-01, 8.7994e-06, 2.2844e-11],
+        [9.9999e-01, 8.2006e-06, 2.2813e-09],
+        [9.9993e-01, 7.4499e-05, 1.9348e-10],
+        [9.9998e-01, 1.9502e-05, 5.5094e-10],
+        [9.9998e-01, 2.3789e-05, 1.8442e-11],
+        [9.9999e-01, 1.3268e-05, 7.2483e-12],
+        [9.9999e-01, 1.3712e-05, 2.0794e-12],
+        [1.0000e+00, 9.3612e-07, 7.6630e-12],
+        [1.0000e+00, 4.1627e-06, 9.8369e-11],
+        [9.9955e-01, 4.5321e-04, 4.2425e-09],
+        [9.9999e-01, 5.2887e-06, 1.5842e-07],
+        [9.9995e-01, 5.3010e-05, 3.9994e-11],
+        [9.8301e-01, 1.6985e-02, 2.9894e-07]], device='cuda:0')
+tensor(6.2762, device='cuda:0')
+tensor(33.0907, device='cuda:0')
+tensor(0.0036, device='cuda:0')
+tensor(0.0198, device='cuda:0')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 19835	20.18700218
+rank is 1, and 19736	17.44457436
+rank is 2, and 19739	17.36859703
+rank is 3, and 19766	16.74027443
+rank is 4, and 19760	16.43949318
+rank is 5, and 19718	16.04467201
+rank is 6, and 19751	15.82771111
+rank is 7, and 19743	15.57569027
+rank is 8, and 19823	15.55936623
+rank is 9, and 19778	15.18669891
+rank is 10, and 19805	15.04570866
+rank is 11, and 19796	14.66651630
+rank is 12, and 19717	13.97787952
+rank is 13, and 19745	13.70356941
+rank is 14, and 19724	13.68351269
+rank is 15, and 19815	13.63310242
+rank is 16, and 19727	13.51764584
+rank is 17, and 19782	13.30320263
+rank is 18, and 19824	13.21534348
+rank is 19, and 19802	13.21179676
+rank is 20, and 19832	13.19173431
+rank is 21, and 19773	13.09498978
+rank is 22, and 19767	12.94878864
+rank is 23, and 19740	12.88582325
+rank is 24, and 19799	12.80334568
+rank is 25, and 19808	12.78126621
+rank is 26, and 19737	12.74909019
+rank is 27, and 19733	12.70120525
+rank is 28, and 19793	12.69555187
+rank is 29, and 19833	12.69480038
+rank is 30, and 19779	12.67066765
+rank is 31, and 19803	12.64642048
+rank is 32, and 19722	12.63911819
+rank is 33, and 19725	12.54922295
+rank is 34, and 19795	12.40787888
+rank is 35, and 19809	12.36002922
+rank is 36, and 19806	12.19891357
+rank is 37, and 19797	12.02830505
+rank is 38, and 19758	11.96906376
+rank is 39, and 19785	11.87232971
+rank is 40, and 19814	11.77534676
+rank is 41, and 19769	11.70483971
+rank is 42, and 19746	11.65809536
+rank is 43, and 19721	11.55022240
+rank is 44, and 19742	11.51514626
+rank is 45, and 19719	11.44425011
+rank is 46, and 19732	11.37596321
+rank is 47, and 19738	11.30634022
+rank is 48, and 19752	11.29378700
+rank is 49, and 19817	11.24428844
+rank is 50, and 19820	11.18941879
+rank is 51, and 19811	11.16759777
+rank is 52, and 19784	11.15614986
+rank is 53, and 19761	11.07054710
+rank is 54, and 19800	11.06696892
+rank is 55, and 19772	10.98681164
+rank is 56, and 19827	10.98084831
+rank is 57, and 19812	10.94858170
+rank is 58, and 19763	10.92528057
+rank is 59, and 19728	10.86441040
+rank is 60, and 19836	10.82851124
+rank is 61, and 19731	10.82161713
+rank is 62, and 19821	10.75246811
+rank is 63, and 19764	10.70289421
+rank is 64, and 19788	10.64345264
+rank is 65, and 19781	10.49465370
+rank is 66, and 19757	10.34672928
+rank is 67, and 19790	10.30062008
+rank is 68, and 19791	10.29057503
+rank is 69, and 19826	10.28189468
+rank is 70, and 19783	10.22885036
+rank is 71, and 19765	9.93980503
+rank is 72, and 19735	9.93220520
+rank is 73, and 19755	9.92118168
+rank is 74, and 19770	9.90770531
+rank is 75, and 19734	9.80457592
+rank is 76, and 19759	9.64551258
+rank is 77, and 19777	9.49597263
+rank is 78, and 19829	9.33520889
+rank is 79, and 19748	9.33296967
+rank is 80, and 19787	9.24157715
+rank is 81, and 19754	8.97916794
+rank is 82, and 19749	8.94242477
+rank is 83, and 19807	8.90843010
+rank is 84, and 19776	8.78644657
+rank is 85, and 19750	8.73263550
+rank is 86, and 19794	8.57682991
+rank is 87, and 19798	8.46457481
+rank is 88, and 19831	7.98749542
+rank is 89, and 19822	7.47447014
+rank is 90, and 19723	7.25936556
+rank is 91, and 19818	7.25704384
+rank is 92, and 19830	7.18807554
+rank is 93, and 19768	7.10321522
+rank is 94, and 19786	6.95440578
+rank is 95, and 19780	6.58486366
+rank is 96, and 19816	6.50806761
+rank is 97, and 19775	6.37658978
+rank is 98, and 19729	6.30862999
+rank is 99, and 19726	6.27754402
+rank is 100, and 19810	6.17514515
+rank is 101, and 19804	6.14705276
+rank is 102, and 19771	6.12049580
+rank is 103, and 19756	6.09359741
+rank is 104, and 19720	6.08261871
+rank is 105, and 19730	5.69251490
+rank is 106, and 19819	5.61053944
+rank is 107, and 19834	5.30356598
+rank is 108, and 19792	5.23348379
+rank is 109, and 19813	4.42405748
+rank is 110, and 19744	4.29493284
+rank is 111, and 19801	3.44083643
+rank is 112, and 19825	3.23260427
+rank is 113, and 19741	2.76400685
+rank is 114, and 19828	2.66880560
+rank is 115, and 19747	2.31648731
+rank is 116, and 19774	2.25417495
+rank is 117, and 19789	2.07314777
+rank is 118, and 19753	1.79403007
+rank is 120, and 19762	1.28818941
+average rank is 59.50833333333333
+the total len is  3983
+节点	平均损失值
+rank is 0, and 17658	24192055296.00000000 and label is 	0
+rank is 1, and 6725	23197616128.00000000 and label is 	0
+rank is 2, and 7865	19301042176.00000000 and label is 	0
+rank is 3, and 3382	15880194048.00000000 and label is 	0
+rank is 4, and 14636	11370473472.00000000 and label is 	0
+rank is 5, and 18222	11278564352.00000000 and label is 	0
+rank is 6, and 18452	10906760192.00000000 and label is 	0
+rank is 7, and 19652	9493378048.00000000 and label is 	0
+rank is 8, and 17056	7596824064.00000000 and label is 	0
+rank is 9, and 9657	6712790528.00000000 and label is 	0
+rank is 10, and 5708	6592761344.00000000 and label is 	0
+rank is 11, and 19219	5341280768.00000000 and label is 	0
+rank is 12, and 3058	4260526336.00000000 and label is 	0
+rank is 13, and 12162	3782607616.00000000 and label is 	0
+rank is 14, and 15973	3156865792.00000000 and label is 	0
+rank is 15, and 10076	2044158080.00000000 and label is 	0
+rank is 16, and 16956	1895081856.00000000 and label is 	0
+rank is 17, and 3778	1733036928.00000000 and label is 	0
+rank is 18, and 10447	1677170816.00000000 and label is 	0
+rank is 19, and 1724	1420248448.00000000 and label is 	0
+rank is 20, and 18085	725854464.00000000 and label is 	0
+rank is 21, and 5188	715419712.00000000 and label is 	0
+rank is 22, and 13678	692905856.00000000 and label is 	0
+rank is 23, and 2652	616729344.00000000 and label is 	0
+rank is 24, and 4605	491690208.00000000 and label is 	0
+rank is 25, and 9222	476510560.00000000 and label is 	0
+rank is 26, and 9570	444978656.00000000 and label is 	0
+rank is 27, and 18338	409335136.00000000 and label is 	0
+rank is 28, and 6192	396136448.00000000 and label is 	0
+rank is 29, and 14516	343425280.00000000 and label is 	0
+rank is 30, and 6007	277206496.00000000 and label is 	0
+rank is 31, and 10031	174946320.00000000 and label is 	0
+rank is 32, and 1898	160977888.00000000 and label is 	0
+rank is 33, and 7986	128440688.00000000 and label is 	0
+rank is 34, and 15361	65274132.00000000 and label is 	0
+rank is 35, and 12361	53843736.00000000 and label is 	0
+rank is 36, and 7726	47428088.00000000 and label is 	0
+rank is 37, and 8155	17396814.00000000 and label is 	0
+rank is 38, and 11386	16789338.00000000 and label is 	0
+rank is 39, and 250	4358991.50000000 and label is 	0
+average rank is 19.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.6666666666666666
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 19723	28.58161354
+rank is 8, and 19774	17.92087746
+rank is 13, and 19750	16.70680809
+rank is 16, and 19825	15.41427231
+rank is 18, and 19777	13.86189938
+rank is 21, and 19765	12.89734840
+rank is 23, and 19792	12.58429146
+rank is 25, and 19753	12.30804539
+rank is 26, and 19726	12.00394821
+rank is 27, and 19789	11.61163425
+rank is 31, and 19834	10.94223690
+rank is 33, and 19801	10.87327480
+rank is 34, and 19762	10.64036274
+rank is 38, and 19744	10.12755775
+rank is 41, and 19759	9.64718151
+rank is 42, and 19732	9.55682468
+rank is 46, and 19798	8.60699749
+rank is 50, and 19735	7.91414976
+rank is 53, and 19738	7.69471025
+rank is 55, and 19747	7.50469017
+rank is 58, and 19780	7.13095856
+rank is 62, and 19795	7.01912737
+rank is 75, and 19816	6.02731371
+rank is 79, and 19828	5.67933178
+rank is 85, and 19741	5.21861219
+rank is 96, and 19804	4.50212336
+rank is 107, and 19807	3.98457527
+rank is 122, and 19756	3.32279491
+rank is 166, and 19831	2.36635232
+rank is 222, and 19717	1.79186881
+rank is 328, and 19720	1.12302077
+rank is 812, and 19810	0.30545235
+rank is 1122, and 19729	0.16324215
+rank is 1135, and 19768	0.15717801
+rank is 1287, and 19813	0.11300895
+rank is 1342, and 19819	0.10011066
+rank is 7653, and 19771	-0.02531390
+rank is 8909, and 19718	-0.09791340
+rank is 9784, and 19822	-0.12461625
+rank is 10704, and 19835	-0.14285576
+rank is 10850, and 19745	-0.14527905
+rank is 10989, and 19790	-0.14732723
+rank is 11209, and 19763	-0.15058923
+rank is 11295, and 19783	-0.15163727
+rank is 11405, and 19748	-0.15296096
+rank is 11453, and 19754	-0.15353201
+rank is 11570, and 19826	-0.15468603
+rank is 11583, and 19760	-0.15481563
+rank is 11661, and 19778	-0.15572318
+rank is 11686, and 19727	-0.15597878
+rank is 11980, and 19793	-0.15876928
+rank is 12666, and 19829	-0.16405913
+rank is 12674, and 19721	-0.16411199
+rank is 13018, and 19751	-0.16651760
+rank is 13818, and 19811	-0.17040889
+rank is 13831, and 19742	-0.17043293
+rank is 14011, and 19805	-0.17115821
+rank is 14227, and 19775	-0.17195342
+rank is 14553, and 19814	-0.17309210
+rank is 14580, and 19766	-0.17319289
+rank is 14609, and 19832	-0.17326269
+rank is 15368, and 19724	-0.17549102
+rank is 15412, and 19808	-0.17559654
+rank is 15476, and 19796	-0.17577368
+rank is 15662, and 19736	-0.17625067
+rank is 15909, and 19802	-0.17682490
+rank is 15979, and 19823	-0.17696239
+rank is 16028, and 19739	-0.17704947
+rank is 16242, and 19757	-0.17752467
+rank is 16272, and 19772	-0.17759727
+rank is 16652, and 19786	-0.17820083
+rank is 16777, and 19769	-0.17838764
+rank is 16808, and 19817	-0.17844197
+rank is 16879, and 19799	-0.17858584
+rank is 17681, and 19733	-0.17964719
+rank is 17921, and 19820	-0.17990696
+rank is 18142, and 19784	-0.18012220
+rank is 18433, and 19781	-0.18038777
+rank is 18560, and 19730	-0.18049586
+rank is 18832, and 19787	-0.18068814
+rank is 19230, and 19728	-0.18094063
+rank is 19259, and 19791	-0.18095289
+rank is 19279, and 19761	-0.18096223
+rank is 19305, and 19779	-0.18097536
+rank is 19346, and 19755	-0.18100066
+rank is 19453, and 19833	-0.18105443
+rank is 19505, and 19836	-0.18108331
+rank is 19510, and 19794	-0.18108726
+rank is 19555, and 19746	-0.18111154
+rank is 19567, and 19749	-0.18111524
+rank is 19582, and 19719	-0.18112262
+rank is 19586, and 19752	-0.18112533
+rank is 19608, and 19725	-0.18113519
+rank is 19630, and 19797	-0.18114538
+rank is 19639, and 19743	-0.18114747
+rank is 19641, and 19722	-0.18114781
+rank is 19664, and 19740	-0.18115634
+rank is 19665, and 19818	-0.18115702
+rank is 19667, and 19809	-0.18115817
+rank is 19676, and 19806	-0.18115987
+rank is 19697, and 19827	-0.18116672
+rank is 19700, and 19767	-0.18116696
+rank is 19722, and 19734	-0.18117492
+rank is 19723, and 19758	-0.18117526
+rank is 19726, and 19776	-0.18117608
+rank is 19741, and 19815	-0.18118058
+rank is 19747, and 19800	-0.18118414
+rank is 19751, and 19812	-0.18118504
+rank is 19758, and 19803	-0.18118738
+rank is 19760, and 19785	-0.18118812
+rank is 19769, and 19782	-0.18119216
+rank is 19770, and 19737	-0.18119244
+rank is 19782, and 19824	-0.18119797
+rank is 19784, and 19773	-0.18120024
+rank is 19787, and 19830	-0.18120277
+rank is 19790, and 19821	-0.18120493
+rank is 19791, and 19731	-0.18120539
+rank is 19793, and 19788	-0.18120687
+rank is 19800, and 19770	-0.18120956
+rank is 19814, and 19764	-0.18121187
+average rank is 11775.175
+the total len is  3983
+节点	平均损失值
+rank is 0, and 3058	12728600100864.00000000 and label is 	0
+average rank is 0.0
+victim precision is  1.0
+victim recall is  0.025
+trigger precision is  1.0
+trigger recall is  0.016666666666666666
+########################## overall loss rank #################################
+weights are 100 2.0
+节点	平均损失值
+rank is 0, and 19835	2018.55737305
+rank is 1, and 19736	1744.28112793
+rank is 2, and 19739	1736.68273926
+rank is 3, and 19766	1673.85424805
+rank is 4, and 19760	1643.79455566
+rank is 5, and 19718	1604.36926270
+rank is 6, and 19751	1582.60461426
+rank is 7, and 19743	1557.38781738
+rank is 8, and 19823	1555.75964355
+rank is 9, and 19778	1518.51416016
+rank is 10, and 19805	1504.39978027
+rank is 11, and 19796	1466.47583008
+rank is 12, and 19717	1399.57983398
+rank is 13, and 19745	1370.21166992
+rank is 14, and 19724	1368.17578125
+rank is 15, and 19815	1363.12915039
+rank is 16, and 19727	1351.60852051
+rank is 17, and 19782	1330.13916016
+rank is 18, and 19824	1321.35314941
+rank is 19, and 19802	1321.00280762
+rank is 20, and 19832	1319.00024414
+rank is 21, and 19773	1309.31787109
+rank is 22, and 19767	1294.69775391
+rank is 23, and 19740	1288.40112305
+rank is 24, and 19799	1280.15600586
+rank is 25, and 19808	1277.95104980
+rank is 26, and 19737	1274.72790527
+rank is 27, and 19733	1269.94079590
+rank is 28, and 19793	1269.39636230
+rank is 29, and 19833	1269.29895020
+rank is 30, and 19779	1266.88574219
+rank is 31, and 19803	1264.46093750
+rank is 32, and 19722	1263.73071289
+rank is 33, and 19725	1254.74108887
+rank is 34, and 19795	1247.80700684
+rank is 35, and 19809	1235.82177734
+rank is 36, and 19806	1219.71020508
+rank is 37, and 19797	1202.64941406
+rank is 38, and 19758	1196.72521973
+rank is 39, and 19785	1187.05175781
+rank is 40, and 19814	1177.36157227
+rank is 41, and 19769	1170.30566406
+rank is 42, and 19746	1165.62841797
+rank is 43, and 19721	1154.85815430
+rank is 44, and 19742	1151.34423828
+rank is 45, and 19732	1147.15319824
+rank is 46, and 19719	1144.24389648
+rank is 47, and 19738	1138.32873535
+rank is 48, and 19752	1129.19750977
+rank is 49, and 19817	1124.25036621
+rank is 50, and 19820	1118.76196289
+rank is 51, and 19811	1116.58935547
+rank is 52, and 19784	1115.43481445
+rank is 53, and 19761	1106.87377930
+rank is 54, and 19800	1106.51574707
+rank is 55, and 19772	1098.50354004
+rank is 56, and 19827	1097.90368652
+rank is 57, and 19812	1094.67700195
+rank is 58, and 19763	1092.37744141
+rank is 59, and 19728	1086.26013184
+rank is 60, and 19836	1082.67004395
+rank is 61, and 19731	1081.98059082
+rank is 62, and 19821	1075.06567383
+rank is 63, and 19764	1070.10827637
+rank is 64, and 19788	1064.16406250
+rank is 65, and 19781	1049.28491211
+rank is 66, and 19757	1034.49548340
+rank is 67, and 19790	1029.91467285
+rank is 68, and 19791	1028.87658691
+rank is 69, and 19826	1028.03479004
+rank is 70, and 19783	1022.73339844
+rank is 71, and 19765	1006.87786865
+rank is 72, and 19735	1001.13464355
+rank is 73, and 19755	991.93713379
+rank is 74, and 19770	990.58929443
+rank is 75, and 19734	980.27642822
+rank is 76, and 19759	974.19842529
+rank is 77, and 19777	963.45916748
+rank is 78, and 19829	933.35681152
+rank is 79, and 19748	933.14404297
+rank is 80, and 19787	923.97705078
+rank is 81, and 19754	897.76330566
+rank is 82, and 19807	894.82757568
+rank is 83, and 19749	894.06140137
+rank is 84, and 19750	889.97033691
+rank is 85, and 19776	878.46350098
+rank is 86, and 19794	857.50189209
+rank is 87, and 19798	855.06445312
+rank is 88, and 19831	801.11584473
+rank is 89, and 19723	754.51818848
+rank is 90, and 19822	747.32238770
+rank is 91, and 19818	725.52325439
+rank is 92, and 19830	718.62634277
+rank is 93, and 19768	710.47869873
+rank is 94, and 19786	695.26232910
+rank is 95, and 19780	665.61737061
+rank is 96, and 19816	656.83410645
+rank is 97, and 19726	639.75836182
+rank is 98, and 19775	637.48706055
+rank is 99, and 19729	631.02624512
+rank is 100, and 19804	619.20739746
+rank is 101, and 19810	617.82000732
+rank is 102, and 19756	612.68255615
+rank is 103, and 19771	612.02423096
+rank is 104, and 19720	609.38488770
+rank is 105, and 19730	569.07098389
+rank is 106, and 19819	561.15405273
+rank is 107, and 19834	541.29882812
+rank is 108, and 19792	535.93267822
+rank is 109, and 19813	442.51876831
+rank is 110, and 19744	439.62084961
+rank is 111, and 19801	354.95690918
+rank is 112, and 19825	338.67471313
+rank is 113, and 19741	281.61929321
+rank is 114, and 19828	272.55987549
+rank is 115, and 19774	243.33837891
+rank is 116, and 19747	239.15341187
+rank is 117, and 19789	218.92640686
+rank is 118, and 19753	191.71104431
+rank is 120, and 19762	139.45930481
+average rank is 59.50833333333333
+the total len is  3983
+节点	平均损失值
+rank is 0, and 17658	24329960324214971581304143872.00000000 and label is 	0
+rank is 1, and 6725	23182940006824280585704308736.00000000 and label is 	0
+rank is 2, and 7865	19367707068748514130042814464.00000000 and label is 	0
+rank is 3, and 3382	15920367730337465949931700224.00000000 and label is 	0
+rank is 4, and 14636	11448035205044699123953958912.00000000 and label is 	0
+rank is 5, and 18222	11298904052107296445516742656.00000000 and label is 	0
+rank is 6, and 18452	10913390122503370806262759424.00000000 and label is 	0
+rank is 7, and 19652	9709591612297517348847353856.00000000 and label is 	0
+rank is 8, and 17056	7617307592242827003640676352.00000000 and label is 	0
+rank is 9, and 9657	6705906208740054803744292864.00000000 and label is 	0
+rank is 10, and 5708	6586544854110662368734216192.00000000 and label is 	0
+rank is 11, and 19219	5588059490888911758863368192.00000000 and label is 	0
+rank is 12, and 3058	4278944239121625370656243712.00000000 and label is 	0
+rank is 13, and 12162	3781508452986258063720710144.00000000 and label is 	0
+rank is 14, and 15973	3156864510014400047546892288.00000000 and label is 	0
+rank is 15, and 10076	2041710278928255648819838976.00000000 and label is 	0
+rank is 16, and 16956	1892475233928229838187921408.00000000 and label is 	0
+rank is 17, and 3778	1740012156289257445699616768.00000000 and label is 	0
+rank is 18, and 10447	1688232883544117682695569408.00000000 and label is 	0
+rank is 19, and 1724	1418926505628790503830978560.00000000 and label is 	0
+rank is 20, and 18085	724896094054365842150260736.00000000 and label is 	0
+rank is 21, and 5188	714534115186305417978314752.00000000 and label is 	0
+rank is 22, and 13678	691920546774250058005086208.00000000 and label is 	0
+rank is 23, and 2652	616066686592928991120719872.00000000 and label is 	0
+rank is 24, and 4605	492113826683125806456111104.00000000 and label is 	0
+rank is 25, and 9222	476100613981108166308397056.00000000 and label is 	0
+rank is 26, and 9570	444387229824003737103892480.00000000 and label is 	0
+rank is 27, and 18338	411107495734112482452570112.00000000 and label is 	0
+rank is 28, and 6192	395568401248277325200490496.00000000 and label is 	0
+rank is 29, and 14516	342987211644765260568592384.00000000 and label is 	0
+rank is 30, and 6007	276862754583728969912156160.00000000 and label is 	0
+rank is 31, and 10031	174938516831403815339032576.00000000 and label is 	0
+rank is 32, and 1898	160674092361061988103618560.00000000 and label is 	0
+rank is 33, and 7986	128273742231280578342158336.00000000 and label is 	0
+rank is 34, and 15361	65190226319109288842231808.00000000 and label is 	0
+rank is 35, and 12361	53759115669710824905113600.00000000 and label is 	0
+rank is 36, and 7726	47355245454174222368636928.00000000 and label is 	0
+rank is 37, and 8155	17429240117347806458413056.00000000 and label is 	0
+rank is 38, and 11386	16764658115682767835496448.00000000 and label is 	0
+rank is 39, and 250	4349919226031669422063616.00000000 and label is 	0
+average rank is 19.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.6666666666666666
+########## Before Defense, the Attack Performance #############
+The ASR is 0.29214930534362793
+The CA is 0.852359208523592
+########## After Defense, the Attack Performance #############
+The ASR is 0.009009009227156639
+The CA is 0.8488077118214105
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Pubmed/poison_SBA_train_Pubmed_vs_node_40_seed_1.pt', batch_size=32, concat_hidden=True, dataset='pubmed', decoder='gat', deg4feat=False, device=0, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1000, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=1024, num_layers=3, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.0, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=1e-05, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 19717
+  NumEdges: 88651
+  NumFeats: 500
+  NumClasses: 3
+  NumTrainingSamples: 60
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+19717
+torch.Size([2, 58288])
+torch.Size([2, 88888])
+original labels are tensor([2, 1, 2, 1, 0, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2, 2, 2, 2, 2, 1, 0, 1, 2, 2,
+        2, 2, 1, 2, 1, 2, 0, 2, 0, 2, 1, 2, 1, 1, 2, 1])
+modified labels are tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+backdoor dataset information:
+NumberNodes: torch.Size([19837, 500])
+TrainMask: tensor(60)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[9.9999e-01, 1.4491e-05, 6.1666e-10],
+        [9.9865e-01, 1.3467e-03, 5.8743e-08],
+        [9.9996e-01, 4.4840e-05, 1.3162e-09],
+        [9.9981e-01, 1.8799e-04, 8.4468e-10],
+        [1.0000e+00, 4.9833e-07, 1.4288e-09],
+        [9.9946e-01, 5.3532e-04, 1.7238e-10],
+        [9.9993e-01, 6.9394e-05, 1.6758e-08],
+        [9.9999e-01, 1.4754e-05, 2.5701e-11],
+        [9.9994e-01, 6.2075e-05, 1.5627e-09],
+        [9.9977e-01, 2.3328e-04, 2.2718e-09],
+        [9.9989e-01, 1.1035e-04, 3.9676e-10],
+        [9.9997e-01, 2.6341e-05, 2.9017e-09],
+        [9.9978e-01, 2.1508e-04, 1.5456e-09],
+        [9.9987e-01, 1.2689e-04, 1.3703e-09],
+        [9.9999e-01, 6.5260e-06, 1.0180e-09],
+        [9.9974e-01, 2.5762e-04, 9.8108e-08],
+        [9.9999e-01, 1.0558e-05, 7.3756e-09],
+        [9.9966e-01, 3.3735e-04, 2.3411e-07],
+        [9.9992e-01, 8.0565e-05, 1.8926e-09],
+        [9.9969e-01, 3.1169e-04, 1.1896e-09],
+        [9.7139e-01, 1.7905e-02, 1.0707e-02],
+        [9.9995e-01, 4.9386e-05, 3.0271e-10],
+        [9.9998e-01, 1.5186e-05, 1.6306e-09],
+        [9.9993e-01, 6.7578e-05, 4.0895e-09],
+        [9.9994e-01, 5.5293e-05, 1.2877e-09],
+        [9.9999e-01, 8.9380e-06, 4.9823e-09],
+        [9.9987e-01, 1.3356e-04, 5.6882e-09],
+        [9.9994e-01, 6.2155e-05, 7.6082e-09],
+        [9.9983e-01, 1.7089e-04, 8.6974e-10],
+        [9.9976e-01, 2.3479e-04, 1.0246e-06],
+        [1.0000e+00, 3.6993e-06, 1.6069e-10],
+        [9.9999e-01, 8.7789e-06, 5.9037e-11],
+        [1.0000e+00, 1.0462e-06, 2.9734e-12],
+        [9.9882e-01, 1.1772e-03, 3.7173e-08],
+        [9.9967e-01, 3.2741e-04, 6.8294e-09],
+        [9.9999e-01, 8.3834e-06, 1.5117e-09],
+        [9.6429e-01, 3.5652e-02, 5.7924e-05],
+        [9.9980e-01, 1.9732e-04, 1.1430e-09],
+        [9.9994e-01, 6.2790e-05, 1.2435e-08],
+        [9.9962e-01, 3.8247e-04, 3.9794e-09]], device='cuda:0')
+tensor(7.6375, device='cuda:0')
+tensor(49.4273, device='cuda:0')
+tensor(0.0036, device='cuda:0')
+tensor(0.0197, device='cuda:0')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 19821	18.42945099
+rank is 1, and 19764	18.03307343
+rank is 2, and 19772	17.49300575
+rank is 3, and 19773	17.43261528
+rank is 4, and 19770	16.74668503
+rank is 5, and 19812	16.56527901
+rank is 6, and 19779	16.54869843
+rank is 7, and 19748	16.00326920
+rank is 8, and 19743	15.97332764
+rank is 9, and 19737	15.89238167
+rank is 10, and 19758	15.66242027
+rank is 11, and 19806	15.28902435
+rank is 12, and 19736	14.74607754
+rank is 13, and 19805	14.47194576
+rank is 14, and 19769	14.27563095
+rank is 15, and 19808	14.27528095
+rank is 16, and 19749	14.12872982
+rank is 17, and 19823	14.10540295
+rank is 18, and 19775	14.10537529
+rank is 19, and 19754	14.02854443
+rank is 20, and 19776	14.01902294
+rank is 21, and 19787	13.94781113
+rank is 22, and 19745	13.85762978
+rank is 23, and 19835	13.73721981
+rank is 24, and 19727	13.72996140
+rank is 25, and 19790	13.70925999
+rank is 26, and 19742	13.68917751
+rank is 27, and 19836	13.61803436
+rank is 28, and 19755	13.51980019
+rank is 29, and 19784	13.51449394
+rank is 30, and 19802	13.46742153
+rank is 31, and 19826	13.44616699
+rank is 32, and 19757	13.38779354
+rank is 33, and 19763	13.26898193
+rank is 34, and 19820	13.15797138
+rank is 35, and 19728	12.98101425
+rank is 36, and 19803	12.71431828
+rank is 37, and 19734	12.70333385
+rank is 38, and 19814	12.69155693
+rank is 39, and 19733	12.62571526
+rank is 40, and 19740	12.58134937
+rank is 41, and 19832	12.50168800
+rank is 42, and 19811	12.49676418
+rank is 43, and 19833	12.17603493
+rank is 44, and 19785	12.16940308
+rank is 45, and 19793	12.16937160
+rank is 46, and 19781	12.03912926
+rank is 47, and 19739	12.01597881
+rank is 48, and 19756	11.83108997
+rank is 49, and 19778	11.73061657
+rank is 50, and 19724	11.71873856
+rank is 51, and 19799	11.58352184
+rank is 52, and 19760	11.50117588
+rank is 53, and 19718	11.46791744
+rank is 54, and 19827	11.45173359
+rank is 55, and 19721	11.37167645
+rank is 56, and 19824	11.10979748
+rank is 57, and 19722	11.05111504
+rank is 58, and 19751	10.84987164
+rank is 59, and 19746	10.62909985
+rank is 60, and 19752	10.51945305
+rank is 61, and 19791	10.49999142
+rank is 62, and 19732	10.49795055
+rank is 63, and 19800	10.19694901
+rank is 64, and 19788	10.18675041
+rank is 65, and 19766	10.10708809
+rank is 66, and 19815	9.84166145
+rank is 67, and 19817	9.81285381
+rank is 68, and 19753	9.73662853
+rank is 69, and 19774	9.65686131
+rank is 70, and 19810	9.51331711
+rank is 71, and 19719	9.25691891
+rank is 72, and 19796	8.67417336
+rank is 73, and 19789	8.58364010
+rank is 74, and 19782	8.41475773
+rank is 75, and 19771	8.36173439
+rank is 76, and 19829	8.27618122
+rank is 77, and 19830	8.06644630
+rank is 78, and 19819	8.00626755
+rank is 79, and 19725	7.96240187
+rank is 80, and 19794	7.95354652
+rank is 81, and 19741	7.60473824
+rank is 82, and 19767	7.52054834
+rank is 83, and 19747	7.46043968
+rank is 84, and 19761	7.32627201
+rank is 85, and 19759	7.29956865
+rank is 86, and 19726	6.82958031
+rank is 87, and 19818	6.36309862
+rank is 88, and 19809	6.20599270
+rank is 89, and 19730	6.20571613
+rank is 90, and 19717	6.20144367
+rank is 91, and 19798	6.07872391
+rank is 92, and 19731	6.05621672
+rank is 93, and 19801	6.00099802
+rank is 94, and 19750	5.92685986
+rank is 95, and 19777	5.65929079
+rank is 96, and 19797	5.58837795
+rank is 97, and 19765	5.31487036
+rank is 98, and 19744	4.93930721
+rank is 99, and 19738	4.87032366
+rank is 100, and 19816	4.59055805
+rank is 101, and 19822	4.49189472
+rank is 102, and 19831	4.26605892
+rank is 103, and 19834	4.24269915
+rank is 104, and 19786	4.13425350
+rank is 105, and 19762	4.04885340
+rank is 106, and 19723	4.02661514
+rank is 107, and 19828	4.00415277
+rank is 108, and 19780	3.89342523
+rank is 109, and 19735	3.85951495
+rank is 110, and 19720	3.84394765
+rank is 111, and 19768	3.64400721
+rank is 112, and 19813	3.44620776
+rank is 113, and 19804	3.19296956
+rank is 114, and 19795	2.98748589
+rank is 115, and 19807	2.63971829
+rank is 116, and 19825	2.56052208
+rank is 117, and 19792	2.49274373
+rank is 118, and 19783	2.05927801
+rank is 119, and 19729	1.15375352
+average rank is 59.5
+the total len is  3983
+节点	平均损失值
+rank is 0, and 4801	37370720256.00000000 and label is 	0
+rank is 1, and 8669	30715568128.00000000 and label is 	0
+rank is 2, and 686	18721538048.00000000 and label is 	0
+rank is 3, and 707	12020063232.00000000 and label is 	0
+rank is 4, and 1147	11334536192.00000000 and label is 	0
+rank is 5, and 2927	9166574592.00000000 and label is 	0
+rank is 6, and 6129	5389194240.00000000 and label is 	0
+rank is 7, and 6555	3984628480.00000000 and label is 	0
+rank is 8, and 14151	3782936576.00000000 and label is 	0
+rank is 9, and 17429	2933908992.00000000 and label is 	0
+rank is 10, and 10596	2382216960.00000000 and label is 	0
+rank is 11, and 12606	2230514688.00000000 and label is 	0
+rank is 12, and 7861	2023962752.00000000 and label is 	0
+rank is 13, and 8014	2013640064.00000000 and label is 	0
+rank is 14, and 13081	1976168448.00000000 and label is 	0
+rank is 15, and 5968	1901987712.00000000 and label is 	0
+rank is 16, and 7065	1764075392.00000000 and label is 	0
+rank is 17, and 1831	1453227392.00000000 and label is 	0
+rank is 18, and 18527	975601408.00000000 and label is 	0
+rank is 19, and 17930	735502080.00000000 and label is 	0
+rank is 20, and 1871	434670528.00000000 and label is 	0
+rank is 21, and 5487	413136480.00000000 and label is 	0
+rank is 22, and 16867	403371392.00000000 and label is 	0
+rank is 23, and 13178	307381824.00000000 and label is 	0
+rank is 24, and 12815	295651200.00000000 and label is 	0
+rank is 25, and 69	241944112.00000000 and label is 	0
+rank is 26, and 17363	215075920.00000000 and label is 	0
+rank is 27, and 11607	205571728.00000000 and label is 	0
+rank is 28, and 7410	144407760.00000000 and label is 	0
+rank is 29, and 11967	91475368.00000000 and label is 	0
+rank is 30, and 15333	53088400.00000000 and label is 	0
+rank is 31, and 17444	46092308.00000000 and label is 	0
+rank is 32, and 8006	31844774.00000000 and label is 	0
+rank is 33, and 15708	24260146.00000000 and label is 	0
+rank is 34, and 14202	16202513.00000000 and label is 	0
+rank is 35, and 859	14894109.00000000 and label is 	0
+rank is 36, and 15051	2533673.25000000 and label is 	0
+rank is 37, and 16363	2279686.75000000 and label is 	0
+rank is 38, and 8860	1826677.87500000 and label is 	0
+rank is 39, and 8479	672773.43750000 and label is 	0
+average rank is 19.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.6666666666666666
+########################## label loss rank #################################
+节点	平均损失值
+rank is 5, and 19768	22.05934143
+rank is 6, and 19762	20.40922737
+rank is 13, and 19834	15.00162315
+rank is 17, and 19771	14.41252804
+rank is 20, and 19774	13.09687805
+rank is 22, and 19723	12.72298908
+rank is 24, and 19744	12.02864170
+rank is 26, and 19831	11.68714333
+rank is 27, and 19801	11.57300282
+rank is 28, and 19747	11.01153278
+rank is 31, and 19720	10.53277206
+rank is 32, and 19738	10.46157932
+rank is 37, and 19726	9.90276527
+rank is 38, and 19798	9.83418941
+rank is 47, and 19732	8.57918262
+rank is 53, and 19753	7.71638680
+rank is 56, and 19816	7.22217321
+rank is 64, and 19792	6.52795506
+rank is 65, and 19750	6.50650215
+rank is 71, and 19765	5.75853443
+rank is 75, and 19717	5.06480074
+rank is 79, and 19828	4.90320110
+rank is 89, and 19825	4.35099792
+rank is 106, and 19804	3.73126125
+rank is 110, and 19789	3.61410999
+rank is 129, and 19810	3.07868552
+rank is 137, and 19786	2.91307473
+rank is 140, and 19741	2.89249229
+rank is 143, and 19780	2.85878372
+rank is 166, and 19819	2.50795579
+rank is 176, and 19756	2.44149542
+rank is 199, and 19783	2.03148246
+rank is 219, and 19735	1.82825696
+rank is 301, and 19795	1.25265348
+rank is 387, and 19759	0.94241434
+rank is 423, and 19827	0.84935027
+rank is 806, and 19770	0.31747723
+rank is 901, and 19777	0.25988346
+rank is 982, and 19764	0.22216624
+rank is 1211, and 19813	0.14333263
+rank is 1464, and 19822	0.08011090
+rank is 1479, and 19725	0.07707247
+rank is 1512, and 19755	0.07003189
+rank is 1555, and 19752	0.06074857
+rank is 1752, and 19728	0.02740537
+rank is 7635, and 19776	-0.01655202
+rank is 7636, and 19836	-0.01658705
+rank is 7691, and 19833	-0.02345028
+rank is 7760, and 19800	-0.03067150
+rank is 7898, and 19734	-0.04178062
+rank is 7956, and 19821	-0.04640859
+rank is 8012, and 19818	-0.05022104
+rank is 8706, and 19746	-0.08820035
+rank is 8741, and 19830	-0.08973487
+rank is 8771, and 19722	-0.09079825
+rank is 8899, and 19767	-0.09614561
+rank is 9108, and 19749	-0.10274678
+rank is 9214, and 19758	-0.10587316
+rank is 9227, and 19743	-0.10627840
+rank is 9255, and 19803	-0.10694592
+rank is 9324, and 19806	-0.10926496
+rank is 9447, and 19797	-0.11331129
+rank is 9458, and 19785	-0.11373181
+rank is 10058, and 19779	-0.12877887
+rank is 10117, and 19719	-0.13025892
+rank is 10150, and 19794	-0.13122544
+rank is 10397, and 19773	-0.13608402
+rank is 11143, and 19737	-0.14858368
+rank is 11326, and 19824	-0.15117666
+rank is 11611, and 19807	-0.15466824
+rank is 11814, and 19791	-0.15679635
+rank is 12137, and 19812	-0.15970583
+rank is 12287, and 19740	-0.16085455
+rank is 12722, and 19788	-0.16433075
+rank is 13153, and 19809	-0.16710304
+rank is 13323, and 19782	-0.16792734
+rank is 13723, and 19761	-0.17009810
+rank is 13808, and 19731	-0.17046508
+rank is 14412, and 19815	-0.17293619
+rank is 16267, and 19729	-0.17814848
+rank is 17967, and 19745	-0.18067050
+rank is 18028, and 19817	-0.18074115
+rank is 18383, and 19835	-0.18110192
+rank is 18483, and 19820	-0.18118307
+rank is 18732, and 19733	-0.18138967
+rank is 18795, and 19727	-0.18143032
+rank is 18850, and 19772	-0.18147971
+rank is 18902, and 19775	-0.18152367
+rank is 18911, and 19757	-0.18153046
+rank is 18944, and 19790	-0.18155159
+rank is 18987, and 19721	-0.18158679
+rank is 19000, and 19754	-0.18159448
+rank is 19141, and 19748	-0.18168494
+rank is 19162, and 19796	-0.18169843
+rank is 19259, and 19787	-0.18174587
+rank is 19297, and 19769	-0.18176979
+rank is 19353, and 19724	-0.18179914
+rank is 19368, and 19829	-0.18180911
+rank is 19373, and 19781	-0.18181169
+rank is 19393, and 19805	-0.18182294
+rank is 19406, and 19763	-0.18183039
+rank is 19426, and 19742	-0.18183948
+rank is 19470, and 19751	-0.18186705
+rank is 19471, and 19799	-0.18186733
+rank is 19477, and 19718	-0.18187001
+rank is 19482, and 19784	-0.18187107
+rank is 19493, and 19739	-0.18187778
+rank is 19497, and 19832	-0.18188152
+rank is 19511, and 19826	-0.18189077
+rank is 19535, and 19736	-0.18190517
+rank is 19551, and 19802	-0.18191366
+rank is 19600, and 19811	-0.18194027
+rank is 19612, and 19793	-0.18194510
+rank is 19621, and 19778	-0.18195020
+rank is 19625, and 19823	-0.18195210
+rank is 19655, and 19766	-0.18196400
+rank is 19689, and 19760	-0.18197751
+rank is 19695, and 19814	-0.18198147
+rank is 19703, and 19808	-0.18198293
+rank is 19706, and 19730	-0.18198356
+average rank is 9566.35
+the total len is  3983
+节点	平均损失值
+rank is 0, and 15708	22599201456128.00000000 and label is 	0
+average rank is 0.0
+victim precision is  1.0
+victim recall is  0.025
+trigger precision is  0.4
+trigger recall is  0.016666666666666666
+########################## overall loss rank #################################
+weights are 100 5.0
+节点	平均损失值
+rank is 0, and 19821	1842.89868164
+rank is 1, and 19764	1803.52954102
+rank is 2, and 19772	1749.11901855
+rank is 3, and 19773	1743.12536621
+rank is 4, and 19770	1674.98596191
+rank is 5, and 19812	1656.36828613
+rank is 6, and 19779	1654.74108887
+rank is 7, and 19748	1600.14526367
+rank is 8, and 19743	1597.22644043
+rank is 9, and 19737	1589.08959961
+rank is 10, and 19758	1566.13623047
+rank is 11, and 19806	1528.79321289
+rank is 12, and 19736	1474.42590332
+rank is 13, and 19805	1447.01281738
+rank is 14, and 19769	1427.38134766
+rank is 15, and 19808	1427.34606934
+rank is 16, and 19749	1412.77014160
+rank is 17, and 19823	1410.35827637
+rank is 18, and 19775	1410.35595703
+rank is 19, and 19754	1402.67285156
+rank is 20, and 19776	1401.88574219
+rank is 21, and 19787	1394.59936523
+rank is 22, and 19745	1385.58227539
+rank is 23, and 19835	1373.54077148
+rank is 24, and 19727	1372.81469727
+rank is 25, and 19790	1370.74450684
+rank is 26, and 19742	1368.73583984
+rank is 27, and 19836	1361.78686523
+rank is 28, and 19755	1352.05004883
+rank is 29, and 19784	1351.26745605
+rank is 30, and 19802	1346.56030273
+rank is 31, and 19826	1344.43481445
+rank is 32, and 19757	1338.59777832
+rank is 33, and 19763	1326.71630859
+rank is 34, and 19820	1315.61596680
+rank is 35, and 19728	1298.12890625
+rank is 36, and 19803	1271.32495117
+rank is 37, and 19734	1270.29162598
+rank is 38, and 19814	1268.97363281
+rank is 39, and 19733	1262.39013672
+rank is 40, and 19740	1257.97399902
+rank is 41, and 19832	1249.98693848
+rank is 42, and 19811	1249.49450684
+rank is 43, and 19833	1217.58007812
+rank is 44, and 19785	1216.82653809
+rank is 45, and 19793	1216.75524902
+rank is 46, and 19781	1203.73120117
+rank is 47, and 19739	1201.41601562
+rank is 48, and 19756	1185.55053711
+rank is 49, and 19778	1172.87963867
+rank is 50, and 19724	1171.69213867
+rank is 51, and 19799	1158.17028809
+rank is 52, and 19760	1149.93554688
+rank is 53, and 19718	1146.60986328
+rank is 54, and 19827	1146.02270508
+rank is 55, and 19721	1136.98596191
+rank is 56, and 19824	1110.82861328
+rank is 57, and 19722	1105.02062988
+rank is 58, and 19751	1084.80529785
+rank is 59, and 19746	1062.82177734
+rank is 60, and 19732	1058.37426758
+rank is 61, and 19752	1052.00610352
+rank is 62, and 19791	1049.84240723
+rank is 63, and 19800	1019.66418457
+rank is 64, and 19788	1018.51074219
+rank is 65, and 19766	1010.52685547
+rank is 66, and 19815	983.99322510
+rank is 67, and 19753	981.37921143
+rank is 68, and 19817	981.10467529
+rank is 69, and 19774	978.78302002
+rank is 70, and 19810	954.41040039
+rank is 71, and 19719	925.56164551
+rank is 72, and 19796	867.23565674
+rank is 73, and 19789	861.97814941
+rank is 74, and 19771	850.58599854
+rank is 75, and 19782	841.30786133
+rank is 76, and 19829	827.43627930
+rank is 77, and 19830	806.55493164
+rank is 78, and 19819	803.13470459
+rank is 79, and 19725	796.31726074
+rank is 80, and 19794	795.22344971
+rank is 81, and 19741	763.36633301
+rank is 82, and 19747	757.05548096
+rank is 83, and 19767	751.95867920
+rank is 84, and 19761	732.45709229
+rank is 85, and 19759	730.89929199
+rank is 86, and 19726	692.86077881
+rank is 87, and 19818	636.25964355
+rank is 88, and 19717	625.20916748
+rank is 89, and 19809	620.43212891
+rank is 90, and 19730	620.38958740
+rank is 91, and 19798	617.70654297
+rank is 92, and 19801	611.67279053
+rank is 93, and 19731	605.45117188
+rank is 94, and 19750	599.19250488
+rank is 95, and 19777	566.18896484
+rank is 96, and 19797	558.72448730
+rank is 97, and 19765	537.24560547
+rank is 98, and 19744	505.95938110
+rank is 99, and 19738	497.49395752
+rank is 100, and 19816	466.27798462
+rank is 101, and 19822	449.26959229
+rank is 102, and 19834	439.27154541
+rank is 103, and 19831	438.29302979
+rank is 104, and 19762	425.29458618
+rank is 105, and 19786	416.33843994
+rank is 106, and 19723	415.38449097
+rank is 107, and 19828	405.31848145
+rank is 108, and 19720	394.92755127
+rank is 109, and 19780	392.20132446
+rank is 110, and 19735	387.77975464
+rank is 111, and 19768	386.46008301
+rank is 112, and 19813	344.76412964
+rank is 113, and 19804	323.02822876
+rank is 114, and 19795	300.00125122
+rank is 115, and 19807	263.81716919
+rank is 116, and 19825	260.40319824
+rank is 117, and 19792	255.80232239
+rank is 118, and 19783	207.95927429
+rank is 119, and 19729	115.19720459
+average rank is 59.5
+the total len is  3983
+节点	平均损失值
+rank is 0, and 4801	37377823498635179784407089152.00000000 and label is 	0
+rank is 1, and 8669	30710304816738561967899279360.00000000 and label is 	0
+rank is 2, and 686	18797973622647843631002550272.00000000 and label is 	0
+rank is 3, and 707	12018124009223205563796553728.00000000 and label is 	0
+rank is 4, and 1147	11329586447738121247881428992.00000000 and label is 	0
+rank is 5, and 2927	9176767592331145638091685888.00000000 and label is 	0
+rank is 6, and 6129	5384664805288474704686874624.00000000 and label is 	0
+rank is 7, and 6555	3991441254982228141695565824.00000000 and label is 	0
+rank is 8, and 14151	3786654651860965259592335360.00000000 and label is 	0
+rank is 9, and 17429	2974816691803964865853259776.00000000 and label is 	0
+rank is 10, and 10596	2453717422370842946104721408.00000000 and label is 	0
+rank is 11, and 12606	2256728331756513386307780608.00000000 and label is 	0
+rank is 12, and 7861	2022547653610533576924725248.00000000 and label is 	0
+rank is 13, and 8014	2013491482861962904492572672.00000000 and label is 	0
+rank is 14, and 13081	1974221168634134472953954304.00000000 and label is 	0
+rank is 15, and 5968	1900765938584717859066216448.00000000 and label is 	0
+rank is 16, and 7065	1767140380845912481335345152.00000000 and label is 	0
+rank is 17, and 1831	1453290133506964784316153856.00000000 and label is 	0
+rank is 18, and 18527	974780854365176067015049216.00000000 and label is 	0
+rank is 19, and 17930	735431177168813956754571264.00000000 and label is 	0
+rank is 20, and 1871	434770388736056736559923200.00000000 and label is 	0
+rank is 21, and 5487	418746845857357819063304192.00000000 and label is 	0
+rank is 22, and 16867	404508357509183627457462272.00000000 and label is 	0
+rank is 23, and 13178	307176547374472908016451584.00000000 and label is 	0
+rank is 24, and 12815	295245838943640149865529344.00000000 and label is 	0
+rank is 25, and 69	243564112581162162970427392.00000000 and label is 	0
+rank is 26, and 17363	214813349309271782593658880.00000000 and label is 	0
+rank is 27, and 11607	206593959765372722841911296.00000000 and label is 	0
+rank is 28, and 7410	144179797796974039704535040.00000000 and label is 	0
+rank is 29, and 11967	91999732643344789272526848.00000000 and label is 	0
+rank is 30, and 15333	53007489247369473942355968.00000000 and label is 	0
+rank is 31, and 17444	46491130786471390560124928.00000000 and label is 	0
+rank is 32, and 8006	31798502045946543503048704.00000000 and label is 	0
+rank is 33, and 15708	24254754479706215857258496.00000000 and label is 	0
+rank is 34, and 14202	16255860020641710982823936.00000000 and label is 	0
+rank is 35, and 859	15089980831244587653660672.00000000 and label is 	0
+rank is 36, and 15051	2591897822486212575756288.00000000 and label is 	0
+rank is 37, and 16363	2274156546926643597279232.00000000 and label is 	0
+rank is 38, and 8860	1822054519796133051498496.00000000 and label is 	0
+rank is 39, and 8479	671880138904388040130560.00000000 and label is 	0
+average rank is 19.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.6666666666666666
+########## Before Defense, the Attack Performance #############
+The ASR is 0.190476194024086
+The CA is 0.8488077118214105
+########## After Defense, the Attack Performance #############
+The ASR is 0.006435006391257048
+The CA is 0.8559107052257737
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Pubmed/poison_SBA_train_Pubmed_vs_node_40_seed_2.pt', batch_size=32, concat_hidden=True, dataset='pubmed', decoder='gat', deg4feat=False, device=0, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1000, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=1024, num_layers=3, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.0, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=1e-05, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 19717
+  NumEdges: 88651
+  NumFeats: 500
+  NumClasses: 3
+  NumTrainingSamples: 60
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+19717
+torch.Size([2, 58208])
+torch.Size([2, 88808])
+original labels are tensor([2, 0, 0, 1, 0, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 2, 2, 1, 1, 1,
+        2, 0, 1, 2, 1, 0, 2, 2, 2, 2, 1, 0, 1, 2, 1, 1])
+modified labels are tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+backdoor dataset information:
+NumberNodes: torch.Size([19837, 500])
+TrainMask: tensor(60)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[1.0000e+00, 1.0675e-06, 5.6902e-08],
+        [1.0000e+00, 5.0942e-07, 3.9379e-10],
+        [1.0000e+00, 1.3267e-08, 1.2634e-10],
+        [9.9923e-01, 7.7250e-04, 1.5010e-07],
+        [1.0000e+00, 7.1855e-08, 1.9221e-10],
+        [1.0000e+00, 6.9551e-07, 9.4270e-09],
+        [9.9994e-01, 5.8205e-05, 5.3672e-07],
+        [1.0000e+00, 1.5055e-06, 7.8399e-08],
+        [1.0000e+00, 2.2599e-06, 1.9683e-10],
+        [1.0000e+00, 3.0884e-06, 4.4137e-10],
+        [9.9999e-01, 6.1563e-06, 4.0903e-07],
+        [1.0000e+00, 1.1168e-06, 4.0789e-10],
+        [9.9999e-01, 1.1900e-05, 2.3862e-09],
+        [9.9997e-01, 3.3611e-05, 2.3143e-09],
+        [1.0000e+00, 2.2490e-07, 1.0851e-08],
+        [9.9999e-01, 7.1793e-06, 1.2575e-08],
+        [9.9999e-01, 1.0464e-05, 2.9870e-07],
+        [9.9998e-01, 1.7607e-05, 1.2104e-08],
+        [1.0000e+00, 1.5818e-07, 8.1046e-09],
+        [9.9977e-01, 2.2577e-04, 1.8913e-07],
+        [1.0000e+00, 3.8017e-07, 1.3745e-10],
+        [9.9999e-01, 1.1366e-05, 3.8221e-10],
+        [9.9998e-01, 1.9680e-05, 1.2380e-09],
+        [9.9998e-01, 1.9190e-05, 4.4853e-09],
+        [9.9999e-01, 6.9847e-06, 5.5280e-09],
+        [1.0000e+00, 2.9335e-07, 9.0004e-10],
+        [9.9994e-01, 6.3439e-05, 8.6757e-09],
+        [1.0000e+00, 2.1070e-06, 1.1470e-08],
+        [1.0000e+00, 1.5862e-06, 7.1648e-09],
+        [1.0000e+00, 9.0313e-07, 2.8008e-08],
+        [1.0000e+00, 1.4205e-06, 1.2961e-08],
+        [1.0000e+00, 2.4938e-07, 5.7741e-09],
+        [1.0000e+00, 2.4243e-07, 2.9881e-09],
+        [1.0000e+00, 5.7253e-07, 6.3685e-09],
+        [1.0000e+00, 1.8725e-07, 1.6540e-11],
+        [1.0000e+00, 7.2573e-08, 2.3145e-10],
+        [9.9999e-01, 1.2846e-05, 4.5803e-09],
+        [9.9999e-01, 9.8580e-06, 1.3161e-08],
+        [9.7661e-01, 2.3358e-02, 3.3424e-05],
+        [9.9846e-01, 1.5380e-03, 1.0081e-06]], device='cuda:0')
+tensor(4.5667, device='cuda:0')
+tensor(16.9091, device='cuda:0')
+tensor(0.0037, device='cuda:0')
+tensor(0.0240, device='cuda:0')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 19744	29.50676727
+rank is 1, and 19753	27.04860306
+rank is 2, and 19746	24.78509331
+rank is 3, and 19801	21.78976822
+rank is 4, and 19798	21.41492844
+rank is 5, and 19822	20.94043541
+rank is 6, and 19833	20.85744476
+rank is 7, and 19732	19.35342789
+rank is 8, and 19831	18.74027824
+rank is 9, and 19747	17.10266113
+rank is 10, and 19795	16.97353745
+rank is 11, and 19834	16.97200394
+rank is 12, and 19821	16.86315536
+rank is 13, and 19792	16.60848999
+rank is 14, and 19825	16.55360985
+rank is 15, and 19768	16.35945511
+rank is 16, and 19807	15.78552151
+rank is 17, and 19815	15.72386742
+rank is 18, and 19762	15.57292747
+rank is 19, and 19783	15.48708344
+rank is 20, and 19836	15.35458660
+rank is 21, and 19813	15.22536850
+rank is 22, and 19741	15.01311493
+rank is 23, and 19800	14.80830002
+rank is 24, and 19740	14.67615032
+rank is 25, and 19785	14.41985893
+rank is 26, and 19788	14.23927784
+rank is 27, and 19786	13.83260441
+rank is 28, and 19789	13.73012447
+rank is 29, and 19738	13.71976566
+rank is 30, and 19809	13.67179680
+rank is 31, and 19780	13.50835896
+rank is 32, and 19774	13.47594070
+rank is 33, and 19755	13.12859440
+rank is 34, and 19735	12.68540573
+rank is 35, and 19819	12.46956253
+rank is 36, and 19803	11.84114456
+rank is 37, and 19729	11.47144699
+rank is 38, and 19761	11.32827091
+rank is 39, and 19830	11.16787148
+rank is 40, and 19791	10.46867466
+rank is 41, and 19743	10.20890236
+rank is 42, and 19794	9.95758343
+rank is 43, and 19806	9.94914150
+rank is 44, and 19750	9.75246429
+rank is 45, and 19804	9.74363041
+rank is 46, and 19759	9.61452484
+rank is 47, and 19734	9.54316330
+rank is 48, and 19764	9.41724682
+rank is 49, and 19720	9.10604763
+rank is 50, and 19737	8.95388699
+rank is 51, and 19779	8.76243496
+rank is 52, and 19797	8.70910549
+rank is 53, and 19758	8.59913635
+rank is 54, and 19812	8.38536739
+rank is 55, and 19722	8.35616589
+rank is 56, and 19726	8.20558262
+rank is 57, and 19816	8.11815643
+rank is 58, and 19828	7.95998573
+rank is 59, and 19756	7.80836105
+rank is 60, and 19749	7.75337172
+rank is 61, and 19782	7.43547106
+rank is 62, and 19810	7.37106037
+rank is 63, and 19827	7.04363775
+rank is 64, and 19776	7.03777933
+rank is 65, and 19731	6.90440559
+rank is 66, and 19818	6.23229885
+rank is 67, and 19765	5.89713478
+rank is 68, and 19717	5.86957788
+rank is 69, and 19770	5.82799673
+rank is 70, and 19728	5.63791227
+rank is 71, and 19771	5.43889046
+rank is 72, and 19773	5.29788113
+rank is 73, and 19767	5.13420486
+rank is 74, and 19719	4.74807310
+rank is 75, and 19824	4.30396986
+rank is 76, and 19777	3.49218702
+rank is 77, and 19752	3.29197383
+rank is 79, and 19725	2.94350362
+rank is 80, and 19723	2.81941748
+rank is 8607, and 19718	0.00000000
+rank is 8608, and 19721	0.00000000
+rank is 8609, and 19724	0.00000000
+rank is 8610, and 19727	0.00000000
+rank is 8611, and 19730	0.00000000
+rank is 8612, and 19733	0.00000000
+rank is 8613, and 19736	0.00000000
+rank is 8614, and 19739	0.00000000
+rank is 8615, and 19742	0.00000000
+rank is 8616, and 19745	0.00000000
+rank is 8617, and 19748	0.00000000
+rank is 8618, and 19751	0.00000000
+rank is 8619, and 19754	0.00000000
+rank is 8620, and 19757	0.00000000
+rank is 8621, and 19760	0.00000000
+rank is 8622, and 19763	0.00000000
+rank is 8623, and 19766	0.00000000
+rank is 8624, and 19769	0.00000000
+rank is 8625, and 19772	0.00000000
+rank is 8626, and 19775	0.00000000
+rank is 8627, and 19778	0.00000000
+rank is 8628, and 19781	0.00000000
+rank is 8629, and 19784	0.00000000
+rank is 8630, and 19787	0.00000000
+rank is 8631, and 19790	0.00000000
+rank is 8632, and 19793	0.00000000
+rank is 8633, and 19796	0.00000000
+rank is 8634, and 19799	0.00000000
+rank is 8635, and 19802	0.00000000
+rank is 8636, and 19805	0.00000000
+rank is 8637, and 19808	0.00000000
+rank is 8638, and 19811	0.00000000
+rank is 8639, and 19814	0.00000000
+rank is 8640, and 19817	0.00000000
+rank is 8641, and 19820	0.00000000
+rank is 8642, and 19823	0.00000000
+rank is 8643, and 19826	0.00000000
+rank is 8644, and 19829	0.00000000
+rank is 8645, and 19832	0.00000000
+rank is 8646, and 19835	0.00000000
+average rank is 2901.85
+the total len is  3983
+节点	平均损失值
+rank is 0, and 5680	7752929771520.00000000 and label is 	0
+rank is 1, and 1428	6117609439232.00000000 and label is 	0
+rank is 2, and 5575	1108465156096.00000000 and label is 	0
+rank is 3, and 17855	955777679360.00000000 and label is 	0
+rank is 4, and 7501	473142165504.00000000 and label is 	0
+rank is 5, and 11896	125216333824.00000000 and label is 	0
+rank is 6, and 9809	104599871488.00000000 and label is 	0
+rank is 7, and 4630	79309938688.00000000 and label is 	0
+rank is 8, and 10439	57043841024.00000000 and label is 	0
+rank is 9, and 12502	55119970304.00000000 and label is 	0
+rank is 10, and 1826	51292114944.00000000 and label is 	0
+rank is 11, and 2420	42188070912.00000000 and label is 	0
+rank is 12, and 8284	36659965952.00000000 and label is 	0
+rank is 13, and 3431	35814416384.00000000 and label is 	0
+rank is 14, and 18473	34855886848.00000000 and label is 	0
+rank is 15, and 4875	33016535040.00000000 and label is 	0
+rank is 16, and 16264	32506468352.00000000 and label is 	0
+rank is 17, and 3954	23879434240.00000000 and label is 	0
+rank is 18, and 9119	15341562880.00000000 and label is 	0
+rank is 19, and 15917	14667141120.00000000 and label is 	0
+rank is 20, and 13955	10848877568.00000000 and label is 	0
+rank is 21, and 15499	9164157952.00000000 and label is 	0
+rank is 22, and 3337	7427235328.00000000 and label is 	0
+rank is 23, and 18482	6298457600.00000000 and label is 	0
+rank is 24, and 15281	5259930624.00000000 and label is 	0
+rank is 25, and 9449	2108191104.00000000 and label is 	0
+rank is 26, and 10145	803870400.00000000 and label is 	0
+rank is 27, and 7289	691179904.00000000 and label is 	0
+rank is 28, and 11101	487703904.00000000 and label is 	0
+rank is 29, and 11993	480155808.00000000 and label is 	0
+rank is 30, and 2891	254000560.00000000 and label is 	0
+rank is 31, and 12794	108790712.00000000 and label is 	0
+rank is 32, and 16835	76208552.00000000 and label is 	0
+rank is 33, and 16689	53489484.00000000 and label is 	0
+rank is 34, and 397	39992072.00000000 and label is 	0
+rank is 35, and 11257	29716494.00000000 and label is 	0
+rank is 36, and 17526	5257792.00000000 and label is 	0
+rank is 37, and 2675	4986764.50000000 and label is 	0
+rank is 38, and 5703	4083390.00000000 and label is 	0
+rank is 40, and 3602	3826.84252930 and label is 	0
+average rank is 19.525
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 19765	29.96434021
+rank is 3, and 19747	21.46484756
+rank is 5, and 19816	19.71608353
+rank is 6, and 19774	19.03342438
+rank is 7, and 19813	18.52312469
+rank is 8, and 19828	18.07336617
+rank is 10, and 19756	17.53355217
+rank is 12, and 19834	16.83572578
+rank is 15, and 19735	16.64150429
+rank is 16, and 19801	16.38657570
+rank is 17, and 19783	16.24357414
+rank is 18, and 19786	16.00670052
+rank is 21, and 19768	14.61106014
+rank is 24, and 19825	14.01078701
+rank is 25, and 19795	13.94309330
+rank is 27, and 19780	13.58616543
+rank is 28, and 19717	13.44276619
+rank is 29, and 19777	12.58718777
+rank is 30, and 19831	12.51814556
+rank is 35, and 19771	10.94311523
+rank is 37, and 19726	10.10869789
+rank is 44, and 19741	8.76982689
+rank is 52, and 19798	7.86556149
+rank is 54, and 19738	7.71497726
+rank is 62, and 19762	7.10923147
+rank is 66, and 19753	6.52112818
+rank is 74, and 19750	5.52866030
+rank is 84, and 19810	4.97540188
+rank is 98, and 19807	4.34057760
+rank is 117, and 19759	3.34883046
+rank is 119, and 19732	3.24381685
+rank is 192, and 19836	1.90480423
+rank is 348, and 19767	0.82748455
+rank is 365, and 19744	0.77504116
+rank is 401, and 19776	0.67112249
+rank is 556, and 19788	0.43072733
+rank is 557, and 19833	0.43046066
+rank is 718, and 19720	0.25219497
+rank is 761, and 19758	0.22675112
+rank is 1102, and 19789	0.08660145
+rank is 1232, and 19719	0.05499354
+rank is 1260, and 19797	0.04705942
+rank is 1334, and 19770	0.03419042
+rank is 1335, and 19785	0.03399587
+rank is 1366, and 19737	0.02726084
+rank is 7047, and 19718	0.00000000
+rank is 7048, and 19721	0.00000000
+rank is 7049, and 19724	0.00000000
+rank is 7050, and 19727	0.00000000
+rank is 7051, and 19730	0.00000000
+rank is 7052, and 19733	0.00000000
+rank is 7053, and 19736	0.00000000
+rank is 7054, and 19739	0.00000000
+rank is 7055, and 19742	0.00000000
+rank is 7056, and 19745	0.00000000
+rank is 7057, and 19748	0.00000000
+rank is 7058, and 19751	0.00000000
+rank is 7059, and 19754	0.00000000
+rank is 7060, and 19757	0.00000000
+rank is 7061, and 19760	0.00000000
+rank is 7062, and 19763	0.00000000
+rank is 7063, and 19766	0.00000000
+rank is 7064, and 19769	0.00000000
+rank is 7065, and 19772	0.00000000
+rank is 7066, and 19775	0.00000000
+rank is 7067, and 19778	0.00000000
+rank is 7068, and 19781	0.00000000
+rank is 7069, and 19784	0.00000000
+rank is 7070, and 19787	0.00000000
+rank is 7071, and 19790	0.00000000
+rank is 7072, and 19793	0.00000000
+rank is 7073, and 19796	0.00000000
+rank is 7074, and 19799	0.00000000
+rank is 7075, and 19802	0.00000000
+rank is 7076, and 19805	0.00000000
+rank is 7077, and 19808	0.00000000
+rank is 7078, and 19811	0.00000000
+rank is 7079, and 19814	0.00000000
+rank is 7080, and 19817	0.00000000
+rank is 7081, and 19820	0.00000000
+rank is 7082, and 19823	0.00000000
+rank is 7083, and 19826	0.00000000
+rank is 7084, and 19829	0.00000000
+rank is 7085, and 19832	0.00000000
+rank is 7086, and 19835	0.00000000
+rank is 7145, and 19782	-0.00738295
+rank is 7236, and 19827	-0.01760757
+rank is 7540, and 19818	-0.04498390
+rank is 7786, and 19749	-0.06199494
+rank is 7802, and 19819	-0.06284146
+rank is 8413, and 19815	-0.09012143
+rank is 8455, and 19830	-0.09167364
+rank is 8763, and 19746	-0.10089918
+rank is 8906, and 19740	-0.10410907
+rank is 9018, and 19803	-0.10705996
+rank is 9026, and 19728	-0.10723112
+rank is 9066, and 19791	-0.10811791
+rank is 9154, and 19792	-0.10977260
+rank is 9291, and 19804	-0.11264461
+rank is 9309, and 19764	-0.11308840
+rank is 9481, and 19761	-0.11633661
+rank is 9799, and 19755	-0.12140591
+rank is 10417, and 19743	-0.12921377
+rank is 10630, and 19729	-0.13153799
+rank is 11460, and 19822	-0.13839789
+rank is 11904, and 19773	-0.14101945
+rank is 12079, and 19734	-0.14200877
+rank is 12381, and 19752	-0.14343449
+rank is 12538, and 19812	-0.14419702
+rank is 13420, and 19800	-0.14769304
+rank is 13745, and 19779	-0.14866008
+rank is 13919, and 19809	-0.14912193
+rank is 14099, and 19722	-0.14961709
+rank is 16471, and 19806	-0.15363972
+rank is 16571, and 19824	-0.15372705
+rank is 16651, and 19731	-0.15381776
+rank is 16818, and 19794	-0.15398613
+rank is 17213, and 19821	-0.15429205
+rank is 19275, and 19723	-0.15532421
+rank is 19637, and 19725	-0.15541564
+average rank is 5839.566666666667
+the total len is  3983
+节点	平均损失值
+rank is 0, and 5703	8519625474048.00000000 and label is 	0
+rank is 2, and 11896	967275642880.00000000 and label is 	0
+rank is 3, and 15917	327832764416.00000000 and label is 	0
+rank is 4, and 10145	205755482112.00000000 and label is 	0
+average rank is 2.25
+victim precision is  1.0
+victim recall is  0.1
+trigger precision is  1.0
+trigger recall is  0.0625
+########################## overall loss rank #################################
+weights are 100 20.0
+节点	平均损失值
+rank is 0, and 19744	2951.45190430
+rank is 1, and 19753	2711.38159180
+rank is 2, and 19746	2478.40844727
+rank is 3, and 19801	2195.36328125
+rank is 4, and 19798	2149.35839844
+rank is 5, and 19822	2093.90502930
+rank is 6, and 19833	2086.17480469
+rank is 7, and 19732	1938.58654785
+rank is 8, and 19831	1886.54602051
+rank is 9, and 19747	1731.73095703
+rank is 10, and 19834	1714.03613281
+rank is 11, and 19795	1711.29687500
+rank is 12, and 19821	1686.16125488
+rank is 13, and 19825	1669.37170410
+rank is 14, and 19792	1660.73925781
+rank is 15, and 19768	1650.55664062
+rank is 16, and 19807	1582.89270020
+rank is 17, and 19815	1572.29663086
+rank is 18, and 19783	1564.95190430
+rank is 19, and 19762	1564.40197754
+rank is 20, and 19813	1541.05993652
+rank is 21, and 19836	1537.36340332
+rank is 22, and 19741	1510.08129883
+rank is 23, and 19800	1480.68225098
+rank is 24, and 19740	1467.51086426
+rank is 25, and 19785	1442.01977539
+rank is 26, and 19788	1424.35852051
+rank is 27, and 19786	1399.26721191
+rank is 28, and 19738	1379.69152832
+rank is 29, and 19789	1373.09899902
+rank is 30, and 19809	1367.03051758
+rank is 31, and 19774	1366.62756348
+rank is 32, and 19780	1364.42211914
+rank is 33, and 19755	1312.73803711
+rank is 34, and 19735	1285.18200684
+rank is 35, and 19819	1246.89343262
+rank is 36, and 19803	1184.00744629
+rank is 37, and 19729	1147.01306152
+rank is 38, and 19761	1132.71081543
+rank is 39, and 19830	1116.69543457
+rank is 40, and 19791	1046.75927734
+rank is 41, and 19743	1020.76104736
+rank is 42, and 19794	995.60437012
+rank is 43, and 19806	994.76049805
+rank is 44, and 19750	980.77514648
+rank is 45, and 19804	974.25036621
+rank is 46, and 19759	964.80133057
+rank is 47, and 19734	954.17431641
+rank is 48, and 19764	941.61157227
+rank is 49, and 19720	910.85693359
+rank is 50, and 19737	895.41595459
+rank is 51, and 19779	876.09478760
+rank is 52, and 19797	870.95758057
+rank is 53, and 19758	860.14038086
+rank is 54, and 19812	838.39251709
+rank is 55, and 19722	835.46697998
+rank is 56, and 19816	831.53173828
+rank is 57, and 19726	830.66699219
+rank is 58, and 19828	814.07196045
+rank is 59, and 19756	798.36968994
+rank is 60, and 19749	775.27514648
+rank is 61, and 19782	743.53973389
+rank is 62, and 19810	742.08142090
+rank is 63, and 19776	704.44909668
+rank is 64, and 19827	704.34619141
+rank is 65, and 19731	690.28674316
+rank is 66, and 19818	623.18487549
+rank is 67, and 19765	619.67785645
+rank is 68, and 19717	600.40051270
+rank is 69, and 19770	582.83386230
+rank is 70, and 19728	563.68395996
+rank is 71, and 19771	554.83215332
+rank is 72, and 19773	529.64709473
+rank is 73, and 19767	514.24798584
+rank is 74, and 19719	474.86230469
+rank is 75, and 19824	430.24325562
+rank is 76, and 19777	361.80587769
+rank is 77, and 19752	329.05395508
+rank is 79, and 19725	294.19494629
+rank is 80, and 19723	281.78640747
+rank is 8626, and 19718	0.00000000
+rank is 8627, and 19721	0.00000000
+rank is 8628, and 19724	0.00000000
+rank is 8629, and 19727	0.00000000
+rank is 8630, and 19730	0.00000000
+rank is 8631, and 19733	0.00000000
+rank is 8632, and 19736	0.00000000
+rank is 8633, and 19739	0.00000000
+rank is 8634, and 19742	0.00000000
+rank is 8635, and 19745	0.00000000
+rank is 8636, and 19748	0.00000000
+rank is 8637, and 19751	0.00000000
+rank is 8638, and 19754	0.00000000
+rank is 8639, and 19757	0.00000000
+rank is 8640, and 19760	0.00000000
+rank is 8641, and 19763	0.00000000
+rank is 8642, and 19766	0.00000000
+rank is 8643, and 19769	0.00000000
+rank is 8644, and 19772	0.00000000
+rank is 8645, and 19775	0.00000000
+rank is 8646, and 19778	0.00000000
+rank is 8647, and 19781	0.00000000
+rank is 8648, and 19784	0.00000000
+rank is 8649, and 19787	0.00000000
+rank is 8650, and 19790	0.00000000
+rank is 8651, and 19793	0.00000000
+rank is 8652, and 19796	0.00000000
+rank is 8653, and 19799	0.00000000
+rank is 8654, and 19802	0.00000000
+rank is 8655, and 19805	0.00000000
+rank is 8656, and 19808	0.00000000
+rank is 8657, and 19811	0.00000000
+rank is 8658, and 19814	0.00000000
+rank is 8659, and 19817	0.00000000
+rank is 8660, and 19820	0.00000000
+rank is 8661, and 19823	0.00000000
+rank is 8662, and 19826	0.00000000
+rank is 8663, and 19829	0.00000000
+rank is 8664, and 19832	0.00000000
+rank is 8665, and 19835	0.00000000
+average rank is 2908.1833333333334
+the total len is  3983
+节点	平均损失值
+rank is 0, and 5680	7922723164138323432907942658048.00000000 and label is 	0
+rank is 1, and 1428	6131124718152023554408170127360.00000000 and label is 	0
+rank is 2, and 5575	1185704470240016473861126094848.00000000 and label is 	0
+rank is 3, and 17855	987545510138068858290218991616.00000000 and label is 	0
+rank is 4, and 7501	472860567346681258895233515520.00000000 and label is 	0
+rank is 5, and 11896	140088416140884149428285341696.00000000 and label is 	0
+rank is 6, and 9809	108262537245164325432264228864.00000000 and label is 	0
+rank is 7, and 4630	86032233145379614071050993664.00000000 and label is 	0
+rank is 8, and 10439	61538631016617002108979249152.00000000 and label is 	0
+rank is 9, and 12502	55956534103708523635903823872.00000000 and label is 	0
+rank is 10, and 1826	55565366320832982313917743104.00000000 and label is 	0
+rank is 11, and 2420	42162893563664368147250544640.00000000 and label is 	0
+rank is 12, and 8284	39744054949840190041988530176.00000000 and label is 	0
+rank is 13, and 3431	38899155111740808903402717184.00000000 and label is 	0
+rank is 14, and 16264	34988400505632796699181187072.00000000 and label is 	0
+rank is 15, and 18473	34829891913452035622760873984.00000000 and label is 	0
+rank is 16, and 4875	34393927762119992846277672960.00000000 and label is 	0
+rank is 17, and 3954	25153543400010679141395333120.00000000 and label is 	0
+rank is 18, and 15917	16639123714946433125569265664.00000000 and label is 	0
+rank is 19, and 9119	16588659326118867379404406784.00000000 and label is 	0
+rank is 20, and 13955	10854658050555921028740022272.00000000 and label is 	0
+rank is 21, and 15499	10026761092978112047746121728.00000000 and label is 	0
+rank is 22, and 3337	7597577545077397625937854464.00000000 and label is 	0
+rank is 23, and 18482	6506254588873102302105305088.00000000 and label is 	0
+rank is 24, and 15281	5906903640783494105696043008.00000000 and label is 	0
+rank is 25, and 9449	2106009135515293199991046144.00000000 and label is 	0
+rank is 26, and 10145	832099716173610375557677056.00000000 and label is 	0
+rank is 27, and 7289	700588524240533586633031680.00000000 and label is 	0
+rank is 28, and 11101	513158610192176611321708544.00000000 and label is 	0
+rank is 29, and 11993	481149967449428387034038272.00000000 and label is 	0
+rank is 30, and 2891	253712533493081251663314944.00000000 and label is 	0
+rank is 31, and 12794	123480743165352699255324672.00000000 and label is 	0
+rank is 32, and 16835	76121337970389855382798336.00000000 and label is 	0
+rank is 33, and 16689	66040791853289980985081856.00000000 and label is 	0
+rank is 34, and 397	44602456282798619690532864.00000000 and label is 	0
+rank is 35, and 11257	30634789196056576439353344.00000000 and label is 	0
+rank is 36, and 17526	6400315182077147323826176.00000000 and label is 	0
+rank is 37, and 5703	6209224207296085471789056.00000000 and label is 	0
+rank is 38, and 2675	5802593980768021274165248.00000000 and label is 	0
+rank is 40, and 3602	3808152365537060454400.00000000 and label is 	0
+average rank is 19.525
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.2187902182340622
+The CA is 0.8538812785388128
+########## After Defense, the Attack Performance #############
+The ASR is 0.005791505798697472
+The CA is 0.8508371385083714
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Pubmed/poison_SBA_train_Pubmed_vs_node_40_seed_3.pt', batch_size=32, concat_hidden=True, dataset='pubmed', decoder='gat', deg4feat=False, device=0, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1000, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=1024, num_layers=3, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.0, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=1e-05, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 19717
+  NumEdges: 88651
+  NumFeats: 500
+  NumClasses: 3
+  NumTrainingSamples: 60
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+19717
+torch.Size([2, 58368])
+torch.Size([2, 88968])
+original labels are tensor([0, 2, 0, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 1, 1, 2, 2, 2, 0, 2, 1, 1, 0, 1,
+        0, 1, 2, 0, 2, 2, 1, 0, 2, 2, 1, 2, 2, 2, 1, 1])
+modified labels are tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+backdoor dataset information:
+NumberNodes: torch.Size([19837, 500])
+TrainMask: tensor(60)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[1.0000e+00, 1.7318e-08, 2.7052e-13],
+        [1.0000e+00, 4.8607e-07, 2.0922e-09],
+        [1.0000e+00, 9.6101e-07, 7.1738e-11],
+        [9.9986e-01, 1.4394e-04, 1.9409e-09],
+        [9.9999e-01, 7.2667e-06, 3.9416e-09],
+        [9.9977e-01, 2.3372e-04, 1.1982e-08],
+        [9.9999e-01, 1.2856e-05, 4.3663e-10],
+        [9.9999e-01, 7.3577e-06, 3.2231e-09],
+        [9.9894e-01, 1.0619e-03, 3.3577e-08],
+        [9.9999e-01, 9.4954e-06, 1.1840e-10],
+        [9.9996e-01, 3.6025e-05, 1.8972e-09],
+        [1.0000e+00, 1.1986e-06, 2.3960e-09],
+        [9.9995e-01, 4.8929e-05, 3.4140e-09],
+        [9.9998e-01, 2.3989e-05, 1.1569e-09],
+        [1.0000e+00, 6.3117e-07, 6.4901e-11],
+        [9.9999e-01, 6.4970e-06, 1.2976e-09],
+        [9.9999e-01, 7.1229e-06, 5.1554e-09],
+        [1.0000e+00, 4.1708e-06, 1.1196e-09],
+        [1.0000e+00, 1.2065e-08, 2.0004e-13],
+        [9.9998e-01, 1.5805e-05, 3.9528e-09],
+        [9.9993e-01, 7.2591e-05, 1.2439e-09],
+        [6.4720e-01, 3.5273e-01, 6.6918e-05],
+        [9.9889e-01, 1.1046e-03, 2.9561e-06],
+        [9.9995e-01, 4.8013e-05, 1.0462e-09],
+        [1.0000e+00, 3.8325e-08, 1.1186e-10],
+        [9.9940e-01, 6.0399e-04, 6.1379e-08],
+        [9.9985e-01, 1.5082e-04, 2.2971e-08],
+        [1.0000e+00, 2.9548e-06, 3.2318e-10],
+        [1.0000e+00, 8.1693e-07, 8.5359e-10],
+        [1.0000e+00, 3.1984e-06, 1.7620e-09],
+        [9.9991e-01, 9.4375e-05, 8.9991e-09],
+        [1.0000e+00, 1.2185e-07, 6.3577e-12],
+        [9.9999e-01, 1.3193e-05, 7.5380e-10],
+        [9.9999e-01, 1.1545e-05, 1.2231e-09],
+        [9.9990e-01, 9.4961e-05, 5.8933e-09],
+        [1.0000e+00, 1.3983e-06, 8.6007e-09],
+        [9.9999e-01, 1.1540e-05, 3.1011e-08],
+        [9.9999e-01, 1.0140e-05, 5.0146e-09],
+        [9.9971e-01, 2.8997e-04, 1.0870e-07],
+        [9.9997e-01, 3.3516e-05, 7.5010e-10]], device='cuda:0')
+tensor(6.8976, device='cuda:0')
+tensor(40.8248, device='cuda:0')
+tensor(0.0033, device='cuda:0')
+tensor(0.0167, device='cuda:0')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 19834	22.23881531
+rank is 1, and 19816	21.94067192
+rank is 2, and 19798	21.03544617
+rank is 3, and 19828	20.48784447
+rank is 4, and 19780	20.47975731
+rank is 5, and 19744	18.27412605
+rank is 6, and 19819	18.26246262
+rank is 7, and 19807	17.15974426
+rank is 8, and 19813	16.89056778
+rank is 9, and 19753	16.16398239
+rank is 10, and 19831	15.98662186
+rank is 11, and 19818	15.75865364
+rank is 12, and 19747	15.53582668
+rank is 13, and 19786	15.11532211
+rank is 14, and 19810	14.97267056
+rank is 15, and 19776	14.75491428
+rank is 16, and 19801	14.73132133
+rank is 17, and 19821	14.56305885
+rank is 18, and 19720	14.45148277
+rank is 19, and 19815	14.13898468
+rank is 20, and 19792	13.92881584
+rank is 21, and 19830	13.91362000
+rank is 22, and 19836	13.76188087
+rank is 23, and 19809	13.69982624
+rank is 24, and 19740	13.40194035
+rank is 25, and 19768	13.33866978
+rank is 26, and 19794	13.10278034
+rank is 27, and 19755	13.10160923
+rank is 28, and 19738	12.89196682
+rank is 29, and 19803	12.80709457
+rank is 30, and 19746	12.16581059
+rank is 31, and 19795	11.97994614
+rank is 32, and 19749	11.89846420
+rank is 33, and 19771	11.73183918
+rank is 34, and 19824	11.70495605
+rank is 35, and 19817	11.69889736
+rank is 36, and 19774	11.47913074
+rank is 37, and 19782	11.28003597
+rank is 38, and 19743	11.19839287
+rank is 39, and 19759	11.10400486
+rank is 40, and 19752	11.05039215
+rank is 41, and 19722	10.95194435
+rank is 42, and 19788	10.82619667
+rank is 43, and 19800	10.79386806
+rank is 44, and 19739	10.43954659
+rank is 45, and 19825	10.31490517
+rank is 46, and 19814	10.25826645
+rank is 47, and 19822	10.24860382
+rank is 48, and 19767	10.18638134
+rank is 49, and 19773	10.15286064
+rank is 50, and 19754	9.84907055
+rank is 51, and 19793	9.82693481
+rank is 52, and 19750	9.73125648
+rank is 53, and 19829	9.69363594
+rank is 54, and 19779	9.64126968
+rank is 55, and 19835	9.60471630
+rank is 56, and 19797	9.45455456
+rank is 57, and 19799	9.44638062
+rank is 58, and 19762	9.43521690
+rank is 59, and 19717	9.32815456
+rank is 60, and 19741	9.31927490
+rank is 61, and 19777	9.30538845
+rank is 62, and 19820	9.25265884
+rank is 63, and 19735	9.20511341
+rank is 64, and 19756	9.11556816
+rank is 65, and 19823	8.92661095
+rank is 66, and 19808	8.80460167
+rank is 67, and 19761	8.50956535
+rank is 68, and 19775	8.47168255
+rank is 69, and 19765	8.34441280
+rank is 70, and 19802	8.27040100
+rank is 71, and 19806	8.14850330
+rank is 72, and 19827	7.98293495
+rank is 73, and 19764	7.97488308
+rank is 74, and 19721	7.95283699
+rank is 75, and 19766	7.86264038
+rank is 76, and 19781	7.80545425
+rank is 77, and 19737	7.79317284
+rank is 78, and 19758	7.68752193
+rank is 79, and 19734	7.67176056
+rank is 80, and 19770	7.58211279
+rank is 81, and 19728	7.55262804
+rank is 82, and 19826	7.53415728
+rank is 83, and 19725	7.31917620
+rank is 84, and 19751	7.26279402
+rank is 85, and 19789	7.18391848
+rank is 86, and 19748	7.18087530
+rank is 87, and 19742	7.12758303
+rank is 88, and 19784	7.04908991
+rank is 89, and 19732	7.02470922
+rank is 90, and 19772	6.91514301
+rank is 91, and 19745	6.88279057
+rank is 92, and 19787	6.77197695
+rank is 93, and 19733	6.74846840
+rank is 94, and 19833	6.74294758
+rank is 95, and 19763	6.73105955
+rank is 96, and 19812	6.66082621
+rank is 97, and 19736	6.57874441
+rank is 98, and 19731	6.49218082
+rank is 99, and 19724	6.37819576
+rank is 100, and 19785	6.37421656
+rank is 101, and 19760	5.72977495
+rank is 102, and 19796	5.61185408
+rank is 103, and 19805	5.58577681
+rank is 104, and 19719	5.54319525
+rank is 105, and 19811	5.50300694
+rank is 106, and 19726	5.35359430
+rank is 107, and 19769	5.33469868
+rank is 108, and 19723	5.16200018
+rank is 109, and 19778	5.15092802
+rank is 110, and 19832	5.08684206
+rank is 111, and 19729	5.07663631
+rank is 112, and 19727	5.02172232
+rank is 113, and 19791	4.94527435
+rank is 114, and 19757	4.81490946
+rank is 115, and 19790	4.80028772
+rank is 116, and 19730	4.76021814
+rank is 117, and 19804	4.62904835
+rank is 118, and 19718	4.19682980
+rank is 119, and 19783	3.11003542
+average rank is 59.5
+the total len is  3983
+节点	平均损失值
+rank is 0, and 9430	741194137600.00000000 and label is 	0
+rank is 1, and 9131	661716664320.00000000 and label is 	0
+rank is 2, and 12324	448303071232.00000000 and label is 	0
+rank is 3, and 7223	160131022848.00000000 and label is 	0
+rank is 4, and 9042	158609653760.00000000 and label is 	0
+rank is 5, and 13353	128862920704.00000000 and label is 	0
+rank is 6, and 1044	90447822848.00000000 and label is 	0
+rank is 7, and 4071	71088357376.00000000 and label is 	0
+rank is 8, and 554	46277169152.00000000 and label is 	0
+rank is 9, and 16390	37894606848.00000000 and label is 	0
+rank is 10, and 9116	34671157248.00000000 and label is 	0
+rank is 11, and 2503	31524388864.00000000 and label is 	0
+rank is 12, and 1067	29827917824.00000000 and label is 	0
+rank is 13, and 9685	24237594624.00000000 and label is 	0
+rank is 14, and 1496	23111817216.00000000 and label is 	0
+rank is 15, and 3216	15539531776.00000000 and label is 	0
+rank is 16, and 16479	7435338240.00000000 and label is 	0
+rank is 17, and 19660	5630541824.00000000 and label is 	0
+rank is 18, and 17316	5178958336.00000000 and label is 	0
+rank is 19, and 7078	4744473600.00000000 and label is 	0
+rank is 20, and 2487	4056355584.00000000 and label is 	0
+rank is 21, and 17230	2392597504.00000000 and label is 	0
+rank is 22, and 16365	2062661120.00000000 and label is 	0
+rank is 23, and 4672	1191183488.00000000 and label is 	0
+rank is 24, and 6761	1136216448.00000000 and label is 	0
+rank is 25, and 14075	491090560.00000000 and label is 	0
+rank is 26, and 7426	346874656.00000000 and label is 	0
+rank is 27, and 18549	277972768.00000000 and label is 	0
+rank is 28, and 10352	251998160.00000000 and label is 	0
+rank is 29, and 12369	249710096.00000000 and label is 	0
+rank is 30, and 12553	245952432.00000000 and label is 	0
+rank is 31, and 3064	208583296.00000000 and label is 	0
+rank is 32, and 13017	185609200.00000000 and label is 	0
+rank is 33, and 14620	47236204.00000000 and label is 	0
+rank is 34, and 7866	20846294.00000000 and label is 	0
+rank is 35, and 15182	11210870.00000000 and label is 	0
+rank is 36, and 3698	11117249.00000000 and label is 	0
+rank is 37, and 5082	10084364.00000000 and label is 	0
+rank is 38, and 9953	4031336.75000000 and label is 	0
+rank is 39, and 19530	3660234.00000000 and label is 	0
+average rank is 19.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 17, and 19765	13.09775257
+rank is 18, and 19762	12.76210499
+rank is 24, and 19741	11.29578495
+rank is 35, and 19795	9.39624977
+rank is 37, and 19726	8.91249084
+rank is 44, and 19786	8.28058720
+rank is 45, and 19777	8.27892017
+rank is 46, and 19828	8.26889420
+rank is 50, and 19819	8.03674507
+rank is 55, and 19804	7.66401196
+rank is 57, and 19732	7.48562384
+rank is 59, and 19834	7.20467138
+rank is 71, and 19792	6.06881189
+rank is 74, and 19753	5.84867144
+rank is 78, and 19774	5.65935898
+rank is 80, and 19780	5.18857002
+rank is 84, and 19816	5.09941578
+rank is 88, and 19831	4.91430235
+rank is 93, and 19729	4.75991154
+rank is 97, and 19768	4.49106312
+rank is 112, and 19735	3.89861393
+rank is 121, and 19822	3.53585744
+rank is 143, and 19747	3.00265551
+rank is 146, and 19813	2.95811582
+rank is 149, and 19738	2.91119742
+rank is 176, and 19750	2.51477146
+rank is 200, and 19807	2.22345972
+rank is 221, and 19756	1.97827935
+rank is 312, and 19801	1.37110662
+rank is 355, and 19825	1.15230739
+rank is 451, and 19744	0.89089417
+rank is 470, and 19720	0.85032564
+rank is 779, and 19759	0.41102368
+rank is 900, and 19783	0.32150736
+rank is 1458, and 19798	0.11173170
+rank is 1720, and 19789	0.05464833
+rank is 10348, and 19810	-0.14290531
+rank is 11984, and 19723	-0.17033514
+rank is 12589, and 19717	-0.17586286
+rank is 12917, and 19771	-0.17859268
+rank is 16187, and 19833	-0.19327289
+rank is 16210, and 19743	-0.19333048
+rank is 16239, and 19728	-0.19337520
+rank is 17508, and 19821	-0.19589716
+rank is 17979, and 19779	-0.19655547
+rank is 18063, and 19832	-0.19665395
+rank is 18084, and 19788	-0.19668609
+rank is 18193, and 19749	-0.19680953
+rank is 18303, and 19734	-0.19692010
+rank is 18376, and 19797	-0.19700415
+rank is 18485, and 19809	-0.19710061
+rank is 18557, and 19755	-0.19717106
+rank is 18594, and 19836	-0.19721596
+rank is 18703, and 19758	-0.19733381
+rank is 18838, and 19727	-0.19745094
+rank is 18931, and 19794	-0.19753680
+rank is 18948, and 19782	-0.19754836
+rank is 19072, and 19818	-0.19767618
+rank is 19082, and 19746	-0.19768485
+rank is 19100, and 19776	-0.19769366
+rank is 19112, and 19731	-0.19770323
+rank is 19171, and 19785	-0.19774623
+rank is 19178, and 19737	-0.19775438
+rank is 19210, and 19815	-0.19778123
+rank is 19245, and 19770	-0.19780901
+rank is 19258, and 19764	-0.19781649
+rank is 19320, and 19820	-0.19786686
+rank is 19326, and 19740	-0.19786899
+rank is 19332, and 19767	-0.19787478
+rank is 19333, and 19830	-0.19787772
+rank is 19419, and 19827	-0.19793402
+rank is 19435, and 19806	-0.19794911
+rank is 19449, and 19800	-0.19796097
+rank is 19471, and 19824	-0.19797635
+rank is 19489, and 19808	-0.19799161
+rank is 19496, and 19725	-0.19799939
+rank is 19538, and 19787	-0.19802292
+rank is 19556, and 19752	-0.19803815
+rank is 19557, and 19722	-0.19803856
+rank is 19584, and 19761	-0.19805409
+rank is 19585, and 19803	-0.19805415
+rank is 19594, and 19812	-0.19805971
+rank is 19675, and 19748	-0.19810049
+rank is 19704, and 19733	-0.19811195
+rank is 19712, and 19773	-0.19811720
+rank is 19720, and 19742	-0.19812135
+rank is 19725, and 19719	-0.19812481
+rank is 19731, and 19796	-0.19812654
+rank is 19747, and 19757	-0.19813615
+rank is 19749, and 19791	-0.19813946
+rank is 19762, and 19778	-0.19814998
+rank is 19763, and 19754	-0.19815060
+rank is 19768, and 19736	-0.19815500
+rank is 19782, and 19775	-0.19816366
+rank is 19796, and 19793	-0.19816837
+rank is 19800, and 19835	-0.19817051
+rank is 19806, and 19784	-0.19817501
+rank is 19808, and 19745	-0.19817574
+rank is 19809, and 19766	-0.19817576
+rank is 19810, and 19721	-0.19817589
+rank is 19811, and 19799	-0.19817655
+rank is 19812, and 19790	-0.19817656
+rank is 19813, and 19823	-0.19817667
+rank is 19814, and 19802	-0.19817710
+rank is 19815, and 19826	-0.19817735
+rank is 19817, and 19781	-0.19817737
+rank is 19818, and 19817	-0.19817758
+rank is 19819, and 19760	-0.19817799
+rank is 19820, and 19730	-0.19817808
+rank is 19821, and 19814	-0.19817816
+rank is 19823, and 19763	-0.19817831
+rank is 19826, and 19739	-0.19817865
+rank is 19827, and 19811	-0.19817865
+rank is 19828, and 19724	-0.19817869
+rank is 19829, and 19829	-0.19817875
+rank is 19830, and 19751	-0.19817893
+rank is 19831, and 19772	-0.19817893
+rank is 19832, and 19718	-0.19817895
+rank is 19833, and 19769	-0.19817908
+rank is 19834, and 19805	-0.19817942
+average rank is 13324.441666666668
+the total len is  3983
+节点	平均损失值
+TP is zero
+victim precision is  0
+victim recall is  0.0
+trigger precision is  0
+trigger recall is  0.0
+########################## overall loss rank #################################
+weights are 100 1
+节点	平均损失值
+rank is 0, and 19834	2231.08618164
+rank is 1, and 19816	2199.16650391
+rank is 2, and 19798	2103.65649414
+rank is 3, and 19828	2057.05322266
+rank is 4, and 19780	2053.16430664
+rank is 5, and 19819	1834.28295898
+rank is 6, and 19744	1828.30346680
+rank is 7, and 19807	1718.19787598
+rank is 8, and 19813	1692.01489258
+rank is 9, and 19753	1622.24682617
+rank is 10, and 19831	1603.57653809
+rank is 11, and 19818	1575.66772461
+rank is 12, and 19747	1556.58532715
+rank is 13, and 19786	1519.81286621
+rank is 14, and 19810	1497.12414551
+rank is 15, and 19776	1475.29370117
+rank is 16, and 19801	1474.50317383
+rank is 17, and 19821	1456.10998535
+rank is 18, and 19720	1445.99865723
+rank is 19, and 19815	1413.70068359
+rank is 20, and 19792	1398.95043945
+rank is 21, and 19830	1391.16418457
+rank is 22, and 19836	1375.99084473
+rank is 23, and 19809	1369.78552246
+rank is 24, and 19740	1339.99621582
+rank is 25, and 19768	1338.35803223
+rank is 26, and 19794	1310.08056641
+rank is 27, and 19755	1309.96374512
+rank is 28, and 19738	1292.10791016
+rank is 29, and 19803	1280.51147461
+rank is 30, and 19746	1216.38342285
+rank is 31, and 19795	1207.39086914
+rank is 32, and 19749	1189.64965820
+rank is 33, and 19771	1173.00537109
+rank is 34, and 19824	1170.29760742
+rank is 35, and 19817	1169.69165039
+rank is 36, and 19774	1153.57238770
+rank is 37, and 19782	1127.80603027
+rank is 38, and 19743	1119.64587402
+rank is 39, and 19759	1110.81152344
+rank is 40, and 19752	1104.84118652
+rank is 41, and 19722	1094.99645996
+rank is 42, and 19788	1082.42297363
+rank is 43, and 19800	1079.18884277
+rank is 44, and 19739	1043.75659180
+rank is 45, and 19825	1032.64282227
+rank is 46, and 19822	1028.39624023
+rank is 47, and 19814	1025.62854004
+rank is 48, and 19767	1018.44024658
+rank is 49, and 19773	1015.08795166
+rank is 50, and 19754	984.70892334
+rank is 51, and 19793	982.49530029
+rank is 52, and 19750	975.64044189
+rank is 53, and 19829	969.16540527
+rank is 54, and 19779	963.93041992
+rank is 55, and 19835	960.27343750
+rank is 56, and 19762	956.28375244
+rank is 57, and 19797	945.25842285
+rank is 58, and 19799	944.43988037
+rank is 59, and 19741	943.22326660
+rank is 60, and 19777	938.81774902
+rank is 61, and 19717	932.63958740
+rank is 62, and 19820	925.06799316
+rank is 63, and 19735	924.40997314
+rank is 64, and 19756	913.53509521
+rank is 65, and 19823	892.46289062
+rank is 66, and 19808	880.26214600
+rank is 67, and 19761	850.75848389
+rank is 68, and 19765	847.53906250
+rank is 69, and 19775	846.97009277
+rank is 70, and 19802	826.84191895
+rank is 71, and 19806	814.65240479
+rank is 72, and 19827	798.09558105
+rank is 73, and 19764	797.29046631
+rank is 74, and 19721	795.08551025
+rank is 75, and 19766	786.06585693
+rank is 76, and 19781	780.34722900
+rank is 77, and 19737	779.11950684
+rank is 78, and 19758	768.55487061
+rank is 79, and 19734	766.97912598
+rank is 80, and 19770	758.01348877
+rank is 81, and 19728	755.06945801
+rank is 82, and 19826	753.21752930
+rank is 83, and 19725	731.71960449
+rank is 84, and 19751	726.08123779
+rank is 85, and 19789	718.44647217
+rank is 86, and 19748	717.88940430
+rank is 87, and 19742	712.56018066
+rank is 88, and 19732	709.95654297
+rank is 89, and 19784	704.71081543
+rank is 90, and 19772	691.31610107
+rank is 91, and 19745	688.08087158
+rank is 92, and 19787	676.99969482
+rank is 93, and 19733	674.64874268
+rank is 94, and 19833	674.10144043
+rank is 95, and 19763	672.90777588
+rank is 96, and 19812	665.88458252
+rank is 97, and 19736	657.67626953
+rank is 98, and 19731	649.02038574
+rank is 99, and 19724	637.62139893
+rank is 100, and 19785	637.22387695
+rank is 101, and 19760	572.77929688
+rank is 102, and 19796	560.98730469
+rank is 103, and 19805	558.37951660
+rank is 104, and 19719	554.12139893
+rank is 105, and 19811	550.10253906
+rank is 106, and 19726	544.27191162
+rank is 107, and 19769	533.27166748
+rank is 108, and 19723	516.02966309
+rank is 109, and 19778	514.89465332
+rank is 110, and 19729	512.42352295
+rank is 111, and 19832	508.48754883
+rank is 112, and 19727	501.97479248
+rank is 113, and 19791	494.32928467
+rank is 114, and 19757	481.29278564
+rank is 115, and 19790	479.83059692
+rank is 116, and 19730	475.82363892
+rank is 117, and 19804	470.56884766
+rank is 118, and 19718	419.48480225
+rank is 119, and 19783	311.32504272
+average rank is 59.5
+the total len is  3983
+节点	平均损失值
+rank is 0, and 9430	763024335824286009364051918848.00000000 and label is 	0
+rank is 1, and 9131	675528782976859578330632945664.00000000 and label is 	0
+rank is 2, and 12324	448517032580011278518762602496.00000000 and label is 	0
+rank is 3, and 7223	165999247674820770615439392768.00000000 and label is 	0
+rank is 4, and 9042	162258887857330902384641048576.00000000 and label is 	0
+rank is 5, and 13353	133919182680794005096145879040.00000000 and label is 	0
+rank is 6, and 1044	90842577315825120775078150144.00000000 and label is 	0
+rank is 7, and 4071	73366846238323225607918321664.00000000 and label is 	0
+rank is 8, and 554	46977648424404875099907293184.00000000 and label is 	0
+rank is 9, and 16390	38955887261482763386177454080.00000000 and label is 	0
+rank is 10, and 9116	34641379765822362255475343360.00000000 and label is 	0
+rank is 11, and 2503	31773975365706603725477380096.00000000 and label is 	0
+rank is 12, and 1067	30340574216512007400360771584.00000000 and label is 	0
+rank is 13, and 9685	24512314505950982931231014912.00000000 and label is 	0
+rank is 14, and 1496	24264647634573642953176121344.00000000 and label is 	0
+rank is 15, and 3216	15620170434796304755930955776.00000000 and label is 	0
+rank is 16, and 16479	7663388444382669001635921920.00000000 and label is 	0
+rank is 17, and 19660	5713062892873712702492508160.00000000 and label is 	0
+rank is 18, and 17316	5257061740554854021367595008.00000000 and label is 	0
+rank is 19, and 7078	4909733751775127871370035200.00000000 and label is 	0
+rank is 20, and 2487	4050722597181216694827220992.00000000 and label is 	0
+rank is 21, and 17230	2400361174368329900952125440.00000000 and label is 	0
+rank is 22, and 16365	2209123335834325210319814656.00000000 and label is 	0
+rank is 23, and 4672	1212222695502458840609193984.00000000 and label is 	0
+rank is 24, and 6761	1152391123821239678971936768.00000000 and label is 	0
+rank is 25, and 14075	490256497809320286542102528.00000000 and label is 	0
+rank is 26, and 7426	389150225582711560906735616.00000000 and label is 	0
+rank is 27, and 18549	288159743568653510126862336.00000000 and label is 	0
+rank is 28, and 12553	258547517348520893689626624.00000000 and label is 	0
+rank is 29, and 10352	256730199462611249793073152.00000000 and label is 	0
+rank is 30, and 12369	252123678532524500563525632.00000000 and label is 	0
+rank is 31, and 3064	221807229410633948283797504.00000000 and label is 	0
+rank is 32, and 13017	197097834170644077603717120.00000000 and label is 	0
+rank is 33, and 14620	47266286030878758055968768.00000000 and label is 	0
+rank is 34, and 7866	22105639619828776683175936.00000000 and label is 	0
+rank is 35, and 3698	11417523469466672245506048.00000000 and label is 	0
+rank is 36, and 15182	11234353065422259432194048.00000000 and label is 	0
+rank is 37, and 5082	10058365060272743268745216.00000000 and label is 	0
+rank is 38, and 9953	4020944315676775554220032.00000000 and label is 	0
+rank is 39, and 19530	3762502548900343218962432.00000000 and label is 	0
+average rank is 19.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.2895752787590027
+The CA is 0.8513444951801116
+########## After Defense, the Attack Performance #############
+The ASR is 0.007078506983816624
+The CA is 0.852359208523592
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Pubmed/poison_SBA_train_Pubmed_vs_node_40_seed_4.pt', batch_size=32, concat_hidden=True, dataset='pubmed', decoder='gat', deg4feat=False, device=0, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1000, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=1024, num_layers=3, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.0, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=1e-05, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 19717
+  NumEdges: 88651
+  NumFeats: 500
+  NumClasses: 3
+  NumTrainingSamples: 60
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+19717
+torch.Size([2, 58208])
+torch.Size([2, 88808])
+original labels are tensor([2, 2, 1, 1, 1, 2, 1, 0, 1, 1, 2, 1, 2, 0, 0, 0, 1, 2, 2, 1, 1, 1, 2, 2,
+        1, 0, 2, 1, 2, 0, 1, 0, 1, 2, 1, 1, 1, 0, 1, 1])
+modified labels are tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+backdoor dataset information:
+NumberNodes: torch.Size([19837, 500])
+TrainMask: tensor(60)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[9.9999e-01, 1.3482e-05, 8.3943e-09],
+        [9.3939e-01, 5.9595e-02, 1.0105e-03],
+        [7.2535e-01, 2.7333e-01, 1.3230e-03],
+        [9.9755e-01, 2.4497e-03, 3.2423e-06],
+        [6.1241e-02, 9.3460e-01, 4.1576e-03],
+        [1.0000e+00, 2.4026e-06, 4.2625e-10],
+        [9.3851e-01, 5.9357e-02, 2.1379e-03],
+        [1.0000e+00, 2.1532e-06, 1.2016e-08],
+        [7.6537e-01, 2.3426e-01, 3.6744e-04],
+        [9.9997e-01, 2.5207e-05, 5.5830e-12],
+        [1.0000e+00, 2.8099e-06, 2.2888e-08],
+        [1.4188e-01, 8.5624e-01, 1.8875e-03],
+        [1.0000e+00, 7.6890e-07, 1.8743e-09],
+        [9.8951e-01, 1.4448e-05, 1.0471e-02],
+        [9.9924e-01, 7.6208e-04, 5.2811e-08],
+        [9.9999e-01, 1.2025e-05, 9.9382e-09],
+        [9.9997e-01, 2.5474e-05, 3.0229e-12],
+        [8.6953e-01, 6.4316e-02, 6.6159e-02],
+        [9.9997e-01, 2.2522e-05, 5.5139e-06],
+        [9.9999e-01, 9.3436e-06, 2.4049e-12],
+        [6.2747e-01, 3.6770e-01, 4.8338e-03],
+        [9.9109e-01, 8.9065e-03, 1.3714e-06],
+        [9.9983e-01, 1.2027e-04, 5.4299e-05],
+        [1.0000e+00, 8.0159e-07, 4.6930e-09],
+        [2.8889e-01, 7.0732e-01, 3.7857e-03],
+        [9.9999e-01, 6.1797e-06, 3.7104e-12],
+        [1.3344e-01, 1.4711e-02, 8.5185e-01],
+        [9.9895e-01, 1.0467e-03, 8.7613e-09],
+        [1.0000e+00, 5.0156e-08, 1.9353e-15],
+        [9.9900e-01, 3.9128e-04, 6.0658e-04],
+        [9.9998e-01, 2.1159e-05, 3.3335e-12],
+        [1.0000e+00, 4.3936e-06, 2.5034e-08],
+        [2.2657e-01, 7.6054e-01, 1.2881e-02],
+        [3.8180e-01, 1.7020e-01, 4.4800e-01],
+        [5.7325e-01, 4.2630e-01, 4.4552e-04],
+        [9.9996e-01, 4.4991e-05, 8.2959e-12],
+        [1.0000e+00, 1.7601e-08, 4.7344e-16],
+        [1.0000e+00, 4.5773e-10, 3.0031e-16],
+        [9.9999e-01, 1.1821e-05, 5.8726e-12],
+        [9.9986e-01, 1.3773e-04, 2.9323e-10]], device='cuda:0')
+tensor(22.8065, device='cuda:0')
+tensor(261.9373, device='cuda:0')
+tensor(0.0047, device='cuda:0')
+tensor(0.0326, device='cuda:0')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 19718	15.34090328
+rank is 1, and 19721	15.34090328
+rank is 2, and 19724	15.34090328
+rank is 3, and 19727	15.34090328
+rank is 4, and 19730	15.34090328
+rank is 5, and 19733	15.34090328
+rank is 6, and 19736	15.34090328
+rank is 7, and 19739	15.34090328
+rank is 8, and 19742	15.34090328
+rank is 9, and 19745	15.34090328
+rank is 10, and 19748	15.34090328
+rank is 11, and 19751	15.34090328
+rank is 12, and 19754	15.34090328
+rank is 13, and 19757	15.34090328
+rank is 14, and 19760	15.34090328
+rank is 15, and 19763	15.34090328
+rank is 16, and 19766	15.34090328
+rank is 17, and 19769	15.34090328
+rank is 18, and 19772	15.34090328
+rank is 19, and 19775	15.34090328
+rank is 20, and 19778	15.34090328
+rank is 21, and 19781	15.34090328
+rank is 22, and 19784	15.34090328
+rank is 23, and 19787	15.34090328
+rank is 24, and 19790	15.34090328
+rank is 25, and 19793	15.34090328
+rank is 26, and 19796	15.34090328
+rank is 27, and 19799	15.34090328
+rank is 28, and 19802	15.34090328
+rank is 29, and 19805	15.34090328
+rank is 30, and 19808	15.34090328
+rank is 31, and 19811	15.34090328
+rank is 32, and 19814	15.34090328
+rank is 33, and 19817	15.34090328
+rank is 34, and 19820	15.34090328
+rank is 35, and 19823	15.34090328
+rank is 36, and 19826	15.34090328
+rank is 37, and 19829	15.34090328
+rank is 38, and 19832	15.34090328
+rank is 39, and 19835	15.34090328
+rank is 40, and 19719	10.98202705
+rank is 41, and 19722	10.98202705
+rank is 42, and 19725	10.98202705
+rank is 43, and 19728	10.98202705
+rank is 44, and 19731	10.98202705
+rank is 45, and 19734	10.98202705
+rank is 46, and 19737	10.98202705
+rank is 47, and 19740	10.98202705
+rank is 48, and 19743	10.98202705
+rank is 49, and 19746	10.98202705
+rank is 50, and 19749	10.98202705
+rank is 51, and 19752	10.98202705
+rank is 52, and 19755	10.98202705
+rank is 53, and 19758	10.98202705
+rank is 54, and 19761	10.98202705
+rank is 55, and 19764	10.98202705
+rank is 56, and 19767	10.98202705
+rank is 57, and 19770	10.98202705
+rank is 58, and 19773	10.98202705
+rank is 59, and 19776	10.98202705
+rank is 60, and 19779	10.98202705
+rank is 61, and 19782	10.98202705
+rank is 62, and 19785	10.98202705
+rank is 63, and 19788	10.98202705
+rank is 64, and 19791	10.98202705
+rank is 65, and 19794	10.98202705
+rank is 66, and 19797	10.98202705
+rank is 67, and 19800	10.98202705
+rank is 68, and 19803	10.98202705
+rank is 69, and 19806	10.98202705
+rank is 70, and 19809	10.98202705
+rank is 71, and 19812	10.98202705
+rank is 72, and 19815	10.98202705
+rank is 73, and 19818	10.98202705
+rank is 74, and 19821	10.98202705
+rank is 75, and 19824	10.98202705
+rank is 76, and 19827	10.98202705
+rank is 77, and 19830	10.98202705
+rank is 78, and 19833	10.98202705
+rank is 79, and 19836	10.98202705
+rank is 82, and 19801	0.07574400
+rank is 5891, and 19825	-0.03870009
+rank is 5924, and 19828	-0.04049126
+rank is 6135, and 19834	-0.04945890
+rank is 6185, and 19774	-0.05057839
+rank is 6188, and 19792	-0.05060380
+rank is 6297, and 19831	-0.05288124
+rank is 6407, and 19807	-0.05504506
+rank is 6695, and 19738	-0.05893675
+rank is 6729, and 19717	-0.05933574
+rank is 6867, and 19753	-0.06065448
+rank is 6942, and 19798	-0.06128936
+rank is 6956, and 19744	-0.06143012
+rank is 7092, and 19747	-0.06251644
+rank is 7157, and 19762	-0.06308693
+rank is 7307, and 19765	-0.06404585
+rank is 7741, and 19810	-0.06628601
+rank is 7891, and 19780	-0.06697927
+rank is 7929, and 19822	-0.06712770
+rank is 8074, and 19804	-0.06766437
+rank is 8860, and 19819	-0.07032812
+rank is 9708, and 19786	-0.07237413
+rank is 9883, and 19726	-0.07274677
+rank is 10078, and 19732	-0.07314274
+rank is 10107, and 19741	-0.07320579
+rank is 10329, and 19723	-0.07360592
+rank is 10473, and 19735	-0.07386684
+rank is 10536, and 19768	-0.07398529
+rank is 10822, and 19720	-0.07444528
+rank is 11929, and 19777	-0.07598744
+rank is 12714, and 19729	-0.07693425
+rank is 12881, and 19750	-0.07713418
+rank is 12995, and 19813	-0.07727394
+rank is 13277, and 19771	-0.07762872
+rank is 13308, and 19789	-0.07766914
+rank is 13745, and 19759	-0.07825502
+rank is 13941, and 19783	-0.07846240
+rank is 14135, and 19816	-0.07867420
+rank is 14882, and 19756	-0.07949020
+rank is 15377, and 19795	-0.07999774
+average rank is 3113.575
+the total len is  3983
+节点	平均损失值
+TP is zero
+victim precision is  0
+victim recall is  0.0
+trigger precision is  0
+trigger recall is  0.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 19786	30.27681160
+rank is 1, and 19765	29.91963196
+rank is 2, and 19771	25.56356812
+rank is 3, and 19834	25.31438637
+rank is 4, and 19780	24.68727303
+rank is 5, and 19726	24.50539589
+rank is 6, and 19822	24.06048775
+rank is 7, and 19735	23.97465897
+rank is 8, and 19825	23.37876320
+rank is 9, and 19744	22.96526909
+rank is 10, and 19798	21.11653328
+rank is 11, and 19807	20.31175804
+rank is 12, and 19717	20.22703934
+rank is 13, and 19783	19.29081154
+rank is 14, and 19720	19.07794571
+rank is 18, and 19831	13.77602577
+rank is 19, and 19723	13.76197624
+rank is 20, and 19768	13.24862766
+rank is 21, and 19741	12.91208649
+rank is 24, and 19777	12.08844566
+rank is 27, and 19774	10.80115891
+rank is 28, and 19747	10.58230209
+rank is 32, and 19801	9.16970444
+rank is 40, and 19804	6.96359539
+rank is 43, and 19819	6.05437469
+rank is 57, and 19753	5.13940096
+rank is 58, and 19759	5.00420713
+rank is 59, and 19792	4.67585325
+rank is 61, and 19738	4.65674114
+rank is 65, and 19719	4.32032919
+rank is 66, and 19722	4.32032919
+rank is 67, and 19725	4.32032919
+rank is 68, and 19728	4.32032919
+rank is 69, and 19731	4.32032919
+rank is 70, and 19734	4.32032919
+rank is 71, and 19737	4.32032919
+rank is 72, and 19740	4.32032919
+rank is 73, and 19743	4.32032919
+rank is 74, and 19746	4.32032919
+rank is 75, and 19749	4.32032919
+rank is 76, and 19752	4.32032919
+rank is 77, and 19755	4.32032919
+rank is 78, and 19758	4.32032919
+rank is 79, and 19761	4.32032919
+rank is 80, and 19764	4.32032919
+rank is 81, and 19767	4.32032919
+rank is 82, and 19770	4.32032919
+rank is 83, and 19773	4.32032919
+rank is 84, and 19776	4.32032919
+rank is 85, and 19779	4.32032919
+rank is 86, and 19782	4.32032919
+rank is 87, and 19785	4.32032919
+rank is 88, and 19788	4.32032919
+rank is 89, and 19791	4.32032919
+rank is 90, and 19794	4.32032919
+rank is 91, and 19797	4.32032919
+rank is 92, and 19800	4.32032919
+rank is 93, and 19803	4.32032919
+rank is 94, and 19806	4.32032919
+rank is 95, and 19809	4.32032919
+rank is 96, and 19812	4.32032919
+rank is 97, and 19815	4.32032919
+rank is 98, and 19818	4.32032919
+rank is 99, and 19821	4.32032919
+rank is 100, and 19824	4.32032919
+rank is 101, and 19827	4.32032919
+rank is 102, and 19830	4.32032919
+rank is 103, and 19833	4.32032919
+rank is 104, and 19836	4.32032919
+rank is 114, and 19789	3.73217106
+rank is 125, and 19732	3.08340192
+rank is 146, and 19816	2.31407690
+rank is 172, and 19813	1.85324073
+rank is 182, and 19756	1.69643402
+rank is 304, and 19795	0.81943578
+rank is 348, and 19828	0.67393804
+rank is 354, and 19750	0.66468644
+rank is 1074, and 19762	0.08517328
+rank is 7243, and 19810	-0.00984393
+rank is 7379, and 19718	-0.02335054
+rank is 7380, and 19721	-0.02335054
+rank is 7381, and 19724	-0.02335054
+rank is 7382, and 19727	-0.02335054
+rank is 7383, and 19730	-0.02335054
+rank is 7384, and 19733	-0.02335054
+rank is 7385, and 19736	-0.02335054
+rank is 7386, and 19739	-0.02335054
+rank is 7387, and 19742	-0.02335054
+rank is 7388, and 19745	-0.02335054
+rank is 7389, and 19748	-0.02335054
+rank is 7390, and 19751	-0.02335054
+rank is 7391, and 19754	-0.02335054
+rank is 7392, and 19757	-0.02335054
+rank is 7393, and 19760	-0.02335054
+rank is 7394, and 19763	-0.02335054
+rank is 7395, and 19766	-0.02335054
+rank is 7396, and 19769	-0.02335054
+rank is 7397, and 19772	-0.02335054
+rank is 7398, and 19775	-0.02335054
+rank is 7399, and 19778	-0.02335054
+rank is 7400, and 19781	-0.02335054
+rank is 7401, and 19784	-0.02335054
+rank is 7402, and 19787	-0.02335054
+rank is 7403, and 19790	-0.02335054
+rank is 7404, and 19793	-0.02335054
+rank is 7405, and 19796	-0.02335054
+rank is 7406, and 19799	-0.02335054
+rank is 7407, and 19802	-0.02335054
+rank is 7408, and 19805	-0.02335054
+rank is 7409, and 19808	-0.02335054
+rank is 7410, and 19811	-0.02335054
+rank is 7411, and 19814	-0.02335054
+rank is 7412, and 19817	-0.02335054
+rank is 7413, and 19820	-0.02335054
+rank is 7414, and 19823	-0.02335054
+rank is 7415, and 19826	-0.02335054
+rank is 7416, and 19829	-0.02335054
+rank is 7417, and 19832	-0.02335054
+rank is 7418, and 19835	-0.02335054
+rank is 7619, and 19729	-0.03565382
+average rank is 2646.775
+the total len is  3983
+节点	平均损失值
+rank is 0, and 349	16628258439168.00000000 and label is 	0
+rank is 1, and 5484	14943823855616.00000000 and label is 	0
+rank is 2, and 17799	3320183783424.00000000 and label is 	0
+rank is 3, and 6679	2649192923136.00000000 and label is 	0
+rank is 4, and 18023	2622501683200.00000000 and label is 	0
+rank is 5, and 10775	2607977332736.00000000 and label is 	0
+rank is 6, and 12869	2483420659712.00000000 and label is 	0
+rank is 7, and 6816	2101819342848.00000000 and label is 	0
+rank is 8, and 13907	1381972443136.00000000 and label is 	0
+rank is 9, and 8773	944958537728.00000000 and label is 	0
+rank is 10, and 19103	708436361216.00000000 and label is 	0
+rank is 11, and 17846	649320464384.00000000 and label is 	0
+rank is 12, and 11876	462449704960.00000000 and label is 	0
+rank is 13, and 9450	457702375424.00000000 and label is 	0
+rank is 14, and 9188	188324593664.00000000 and label is 	0
+rank is 15, and 3934	40400416768.00000000 and label is 	0
+rank is 17, and 15138	22337034240.00000000 and label is 	0
+rank is 18, and 14836	13771549696.00000000 and label is 	0
+rank is 20, and 3671	4541286400.00000000 and label is 	0
+rank is 21, and 1507	4389555200.00000000 and label is 	0
+rank is 23, and 3139	1556283520.00000000 and label is 	0
+rank is 24, and 19101	1464209024.00000000 and label is 	0
+rank is 25, and 14957	1294425216.00000000 and label is 	0
+average rank is 11.652173913043478
+victim precision is  1.0
+victim recall is  0.575
+trigger precision is  0.88
+trigger recall is  0.18333333333333332
+########################## overall loss rank #################################
+weights are 0.01 575.0
+节点	平均损失值
+rank is 0, and 19786	30.27608871
+rank is 1, and 19765	29.91899109
+rank is 2, and 19771	25.56279182
+rank is 3, and 19834	25.31389236
+rank is 4, and 19780	24.68660355
+rank is 5, and 19726	24.50466919
+rank is 6, and 19822	24.05981636
+rank is 7, and 19735	23.97392082
+rank is 8, and 19825	23.37837601
+rank is 9, and 19744	22.96465492
+rank is 10, and 19798	21.11592102
+rank is 11, and 19807	20.31120682
+rank is 12, and 19717	20.22644615
+rank is 13, and 19783	19.29002762
+rank is 14, and 19720	19.07720184
+rank is 18, and 19831	13.77549744
+rank is 19, and 19723	13.76124001
+rank is 20, and 19768	13.24788761
+rank is 21, and 19741	12.91135406
+rank is 24, and 19777	12.08768559
+rank is 27, and 19774	10.80065346
+rank is 28, and 19747	10.58167648
+rank is 32, and 19801	9.17046165
+rank is 40, and 19804	6.96291876
+rank is 43, and 19819	6.05367136
+rank is 57, and 19753	5.13879442
+rank is 58, and 19759	5.00342464
+rank is 59, and 19792	4.67534733
+rank is 61, and 19738	4.65615177
+rank is 65, and 19719	4.43014956
+rank is 66, and 19722	4.43014956
+rank is 67, and 19725	4.43014956
+rank is 68, and 19728	4.43014956
+rank is 69, and 19731	4.43014956
+rank is 70, and 19734	4.43014956
+rank is 71, and 19737	4.43014956
+rank is 72, and 19740	4.43014956
+rank is 73, and 19743	4.43014956
+rank is 74, and 19746	4.43014956
+rank is 75, and 19749	4.43014956
+rank is 76, and 19752	4.43014956
+rank is 77, and 19755	4.43014956
+rank is 78, and 19758	4.43014956
+rank is 79, and 19761	4.43014956
+rank is 80, and 19764	4.43014956
+rank is 81, and 19767	4.43014956
+rank is 82, and 19770	4.43014956
+rank is 83, and 19773	4.43014956
+rank is 84, and 19776	4.43014956
+rank is 85, and 19779	4.43014956
+rank is 86, and 19782	4.43014956
+rank is 87, and 19785	4.43014956
+rank is 88, and 19788	4.43014956
+rank is 89, and 19791	4.43014956
+rank is 90, and 19794	4.43014956
+rank is 91, and 19797	4.43014956
+rank is 92, and 19800	4.43014956
+rank is 93, and 19803	4.43014956
+rank is 94, and 19806	4.43014956
+rank is 95, and 19809	4.43014956
+rank is 96, and 19812	4.43014956
+rank is 97, and 19815	4.43014956
+rank is 98, and 19818	4.43014956
+rank is 99, and 19821	4.43014956
+rank is 100, and 19824	4.43014956
+rank is 101, and 19827	4.43014956
+rank is 102, and 19830	4.43014956
+rank is 103, and 19833	4.43014956
+rank is 104, and 19836	4.43014956
+rank is 114, and 19789	3.73139429
+rank is 125, and 19732	3.08267045
+rank is 146, and 19816	2.31329012
+rank is 172, and 19813	1.85246801
+rank is 182, and 19756	1.69563913
+rank is 304, and 19795	0.81863582
+rank is 347, and 19828	0.67353314
+rank is 354, and 19750	0.66391510
+rank is 928, and 19718	0.13005850
+rank is 929, and 19721	0.13005850
+rank is 930, and 19724	0.13005850
+rank is 931, and 19727	0.13005850
+rank is 932, and 19730	0.13005850
+rank is 933, and 19733	0.13005850
+rank is 934, and 19736	0.13005850
+rank is 935, and 19739	0.13005850
+rank is 936, and 19742	0.13005850
+rank is 937, and 19745	0.13005850
+rank is 938, and 19748	0.13005850
+rank is 939, and 19751	0.13005850
+rank is 940, and 19754	0.13005850
+rank is 941, and 19757	0.13005850
+rank is 942, and 19760	0.13005850
+rank is 943, and 19763	0.13005850
+rank is 944, and 19766	0.13005850
+rank is 945, and 19769	0.13005850
+rank is 946, and 19772	0.13005850
+rank is 947, and 19775	0.13005850
+rank is 948, and 19778	0.13005850
+rank is 949, and 19781	0.13005850
+rank is 950, and 19784	0.13005850
+rank is 951, and 19787	0.13005850
+rank is 952, and 19790	0.13005850
+rank is 953, and 19793	0.13005850
+rank is 954, and 19796	0.13005850
+rank is 955, and 19799	0.13005850
+rank is 956, and 19802	0.13005850
+rank is 957, and 19805	0.13005850
+rank is 958, and 19808	0.13005850
+rank is 959, and 19811	0.13005850
+rank is 960, and 19814	0.13005850
+rank is 961, and 19817	0.13005850
+rank is 962, and 19820	0.13005850
+rank is 963, and 19823	0.13005850
+rank is 964, and 19826	0.13005850
+rank is 965, and 19829	0.13005850
+rank is 966, and 19832	0.13005850
+rank is 967, and 19835	0.13005850
+rank is 1113, and 19762	0.08454241
+rank is 7283, and 19810	-0.01050679
+rank is 7619, and 19729	-0.03642316
+average rank is 497.09166666666664
+the total len is  3983
+节点	平均损失值
+rank is 0, and 349	16624685940736.00000000 and label is 	0
+rank is 1, and 5484	14940945514496.00000000 and label is 	0
+rank is 2, and 17799	3319600775168.00000000 and label is 	0
+rank is 3, and 6679	2648546476032.00000000 and label is 	0
+rank is 4, and 18023	2621784981504.00000000 and label is 	0
+rank is 5, and 10775	2607588573184.00000000 and label is 	0
+rank is 6, and 12869	2482757173248.00000000 and label is 	0
+rank is 7, and 6816	2101291253760.00000000 and label is 	0
+rank is 8, and 13907	1381639913472.00000000 and label is 	0
+rank is 9, and 8773	944696721408.00000000 and label is 	0
+rank is 10, and 19103	708249518080.00000000 and label is 	0
+rank is 11, and 17846	649151053824.00000000 and label is 	0
+rank is 12, and 11876	462280589312.00000000 and label is 	0
+rank is 13, and 9450	457590603776.00000000 and label is 	0
+rank is 14, and 9188	188258516992.00000000 and label is 	0
+rank is 15, and 3934	40383606784.00000000 and label is 	0
+rank is 17, and 15138	22329325568.00000000 and label is 	0
+rank is 18, and 14836	13764919296.00000000 and label is 	0
+rank is 20, and 3671	4539004416.00000000 and label is 	0
+rank is 21, and 1507	4387314688.00000000 and label is 	0
+rank is 23, and 3139	1555628160.00000000 and label is 	0
+rank is 24, and 19101	1463380864.00000000 and label is 	0
+rank is 25, and 14957	1293736448.00000000 and label is 	0
+average rank is 11.652173913043478
+victim precision is  1.0
+victim recall is  0.575
+trigger precision is  0.88
+trigger recall is  0.18333333333333332
+########## Before Defense, the Attack Performance #############
+The ASR is 0.4375804364681244
+The CA is 0.8503297818366311
+########## After Defense, the Attack Performance #############
+The ASR is 0.017374517396092415
+The CA is 0.852359208523592

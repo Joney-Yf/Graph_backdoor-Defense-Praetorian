@@ -1,66 +1,42 @@
-learning_rates=(0.001)  
-mask_rates=(0.1)       
-layers=(2)                        
-k_hops=(0)                          
-seeds=(1)                             
-epochs=(1500)                          
-num_hiddens=(512)
-num_decoder_layers=(1)
-attacks=(DPGBA UGBA SBA GTA)
-trigger_sizes=(3)
-vs_sizes=(10)
-for seed in "${seeds[@]}"
-do
-  for mask_rate in "${mask_rates[@]}"
-  do
-    for layer in "${layers[@]}"
-    do
-      for k_hop in "${k_hops[@]}"
-      do
-        for lr in "${learning_rates[@]}"
-        do
-          for epoch in "${epochs[@]}"
-          do
-            for num_decoder_layer in "${num_decoder_layers[@]}"
-            do
-              for num_hidden in "${num_hiddens[@]}"
-              do
-                for attack in "${attacks[@]}"
-                do
-                  for ts in "${trigger_sizes[@]}"
-                  do
-                    for vs in "${vs_sizes[@]}"
-                    do
-                      for backdoor_file in ./Cora/*${attack}*train*
-                      do
-                        python defense.py \
-                          --dataset cora \
-                          --encoder gat \
-                          --decoder gat \
-                          --seed $seed \
-                          --device 1 \
-                          --backdoor_train_file "$backdoor_file" \
-                          --use_cfg \
-                          --concat_hidden \
-                          --save_model \
-                          --lr $lr \
-                          --mask_rate $mask_rate \
-                          --num_layers $layer \
-                          --k_hop $k_hop \
-                          --max_epoch $epoch \
-                          --num_hidden $num_hidden \
-                          --num_decoder_layer $num_decoder_layer\
-                          --test_model GCN \
-                          --target_class 0 >> ${attack}_Cora.log
-                      done
-                    done
-                  done
-                done
-              done
-            done
-          done
-        done
-      done
-    done
+#!/bin/bash
+# PRAETORIAN defense on Cora — main-table setting.
+# Runs all four attacks (DPGBA / UGBA / GTA / SBA) over the 5 pre-generated
+# poisoned datasets in ./Cora/ (see scripts/download_datasets.sh).
+# Results are appended to {ATTACK}_Cora_defense.log in the current directory.
+#
+# The exact arguments of the reported runs are recorded in the
+# Namespace(...) header of results/main/*.log.
+
+attacks=(DPGBA UGBA GTA SBA)
+seed=1                  # training seed (UGBA used seed 58 in the paper run)
+lr=0.001
+mask_rate=0.1
+num_layers=2
+num_hidden=512
+num_decoder_layers=1
+k_hop=0                 # 0 = no top-k trigger-edge filtering
+epochs=1500
+
+for attack in "${attacks[@]}"; do
+  for backdoor_file in ./Cora/*${attack}*train*; do
+    python defense.py \
+      --dataset cora \
+      --encoder gat \
+      --decoder gat \
+      --seed $seed \
+      --device 0 \
+      --backdoor_train_file "$backdoor_file" \
+      --use_cfg \
+      --concat_hidden \
+      --save_model \
+      --lr $lr \
+      --mask_rate $mask_rate \
+      --num_layers $num_layers \
+      --k_hop $k_hop \
+      --max_epoch $epochs \
+      --num_hidden $num_hidden \
+      --num_decoder_layer $num_decoder_layers \
+      --test_model GCN \
+      --target_class 0 >> ${attack}_Cora_defense.log
   done
 done

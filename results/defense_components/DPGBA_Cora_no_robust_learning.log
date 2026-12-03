@@ -1,0 +1,1947 @@
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora_supplement/poison_DPGBA_train_Cora_vs_node_10_seed_0.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([6, 1, 5, 3, 5, 3, 1, 0, 3, 0])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1434, 0.1414, 0.1454, 0.1428, 0.1415, 0.1437, 0.1418],
+        [0.1431, 0.1417, 0.1446, 0.1429, 0.1430, 0.1431, 0.1417],
+        [0.1428, 0.1419, 0.1436, 0.1433, 0.1424, 0.1427, 0.1434],
+        [0.1429, 0.1423, 0.1441, 0.1439, 0.1419, 0.1425, 0.1424],
+        [0.1436, 0.1424, 0.1431, 0.1421, 0.1424, 0.1435, 0.1429],
+        [0.1442, 0.1399, 0.1444, 0.1438, 0.1413, 0.1435, 0.1430],
+        [0.1430, 0.1420, 0.1438, 0.1424, 0.1426, 0.1433, 0.1429],
+        [0.1433, 0.1421, 0.1441, 0.1428, 0.1420, 0.1438, 0.1418],
+        [0.1439, 0.1414, 0.1452, 0.1418, 0.1416, 0.1438, 0.1424],
+        [0.1430, 0.1433, 0.1429, 0.1414, 0.1425, 0.1439, 0.1428]],
+       device='cuda:1')
+tensor(2.9663, device='cuda:1')
+tensor(7.5891, device='cuda:1')
+tensor(0.0068, device='cuda:1')
+tensor(0.0248, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2725	10.52214241
+rank is 1, and 2709	10.35387421
+rank is 2, and 2719	10.32295704
+rank is 3, and 2710	10.27498055
+rank is 4, and 2718	10.12975788
+rank is 5, and 2724	10.12390614
+rank is 6, and 2731	10.11130810
+rank is 7, and 2737	10.04318428
+rank is 8, and 2730	9.94227028
+rank is 9, and 2736	9.79241848
+rank is 10, and 2716	9.51375961
+rank is 11, and 2734	9.49045753
+rank is 12, and 2715	9.39216137
+rank is 13, and 2722	9.09321880
+rank is 14, and 2733	8.99073601
+rank is 15, and 2721	8.74422741
+rank is 16, and 2713	8.51495647
+rank is 17, and 2712	8.32667923
+rank is 18, and 2728	8.09668064
+rank is 19, and 2727	7.99781322
+rank is 20, and 2717	4.96109104
+rank is 21, and 2723	4.70387650
+rank is 22, and 2729	4.34182501
+rank is 23, and 2720	4.16320705
+rank is 24, and 2714	4.11376047
+rank is 25, and 2735	3.64198208
+rank is 26, and 2726	3.55203271
+rank is 27, and 2732	3.33330798
+rank is 28, and 2708	3.23631096
+rank is 29, and 2711	3.08926845
+average rank is 14.5
+the total len is  551
+节点	平均损失值
+rank is 0, and 888	342833024.00000000 and label is 	2
+rank is 1, and 2572	300429280.00000000 and label is 	2
+rank is 2, and 712	293801664.00000000 and label is 	2
+rank is 3, and 851	155670000.00000000 and label is 	2
+rank is 4, and 875	136800208.00000000 and label is 	2
+rank is 5, and 1168	100735352.00000000 and label is 	2
+rank is 6, and 2140	84055184.00000000 and label is 	2
+rank is 7, and 508	71311696.00000000 and label is 	2
+rank is 8, and 132	60477524.00000000 and label is 	2
+rank is 9, and 2086	15768605.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2708	14.28046417
+rank is 1, and 2720	13.86765385
+rank is 2, and 2714	13.61245918
+rank is 3, and 2729	12.57702351
+rank is 4, and 2717	12.07057190
+rank is 5, and 2735	11.45145512
+rank is 6, and 2732	11.23502350
+rank is 7, and 2723	11.08644867
+rank is 8, and 2726	10.78996849
+rank is 9, and 2711	9.77111053
+rank is 2713, and 2730	-0.27575499
+rank is 2715, and 2710	-0.27575544
+rank is 2716, and 2718	-0.27575549
+rank is 2717, and 2731	-0.27575549
+rank is 2718, and 2709	-0.27575555
+rank is 2719, and 2736	-0.27575561
+rank is 2720, and 2719	-0.27575582
+rank is 2721, and 2737	-0.27575600
+rank is 2723, and 2721	-0.27575612
+rank is 2725, and 2724	-0.27575615
+rank is 2726, and 2727	-0.27575615
+rank is 2728, and 2728	-0.27575639
+rank is 2729, and 2712	-0.27575642
+rank is 2730, and 2725	-0.27575648
+rank is 2731, and 2715	-0.27575651
+rank is 2732, and 2722	-0.27575651
+rank is 2733, and 2713	-0.27575654
+rank is 2734, and 2716	-0.27575672
+rank is 2736, and 2734	-0.27575719
+rank is 2737, and 2733	-0.27575728
+average rank is 1818.2666666666667
+the total len is  551
+节点	平均损失值
+rank is 0, and 712	13721715712.00000000 and label is 	2
+rank is 1, and 132	7508259840.00000000 and label is 	2
+rank is 2, and 888	7217924096.00000000 and label is 	2
+rank is 3, and 1168	6352456192.00000000 and label is 	2
+rank is 4, and 2572	1405592832.00000000 and label is 	2
+rank is 5, and 875	1359848832.00000000 and label is 	2
+rank is 6, and 851	1340474112.00000000 and label is 	2
+rank is 7, and 2140	1128959104.00000000 and label is 	2
+rank is 8, and 508	744229312.00000000 and label is 	2
+rank is 9, and 2086	495588896.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.9333333333333333
+########################## overall loss rank #################################
+weights are 1.1785714285714286 280.0
+节点	平均损失值
+rank is 0, and 2720	18.77429199
+rank is 1, and 2714	18.46081924
+rank is 2, and 2708	18.09468842
+rank is 3, and 2717	17.91757202
+rank is 4, and 2729	17.69417572
+rank is 5, and 2723	16.63030243
+rank is 6, and 2735	15.74379158
+rank is 7, and 2732	15.16356468
+rank is 8, and 2726	14.97629356
+rank is 9, and 2711	13.41203403
+rank is 10, and 2725	12.12533951
+rank is 11, and 2709	11.92702484
+rank is 12, and 2719	11.89058685
+rank is 13, and 2710	11.83404255
+rank is 14, and 2718	11.66288757
+rank is 15, and 2724	11.65599060
+rank is 16, and 2731	11.64114285
+rank is 17, and 2737	11.56085491
+rank is 18, and 2730	11.44192123
+rank is 19, and 2736	11.26530933
+rank is 20, and 2716	10.93688869
+rank is 21, and 2734	10.90942574
+rank is 22, and 2715	10.79357624
+rank is 23, and 2722	10.44125175
+rank is 24, and 2733	10.32046795
+rank is 25, and 2721	10.02994061
+rank is 26, and 2713	9.75972748
+rank is 27, and 2712	9.53782940
+rank is 28, and 2728	9.26675987
+rank is 29, and 2727	9.15023899
+average rank is 14.5
+the total len is  551
+节点	平均损失值
+rank is 0, and 888	157056532480.00000000 and label is 	2
+rank is 1, and 712	116576509952.00000000 and label is 	2
+rank is 2, and 132	114914074624.00000000 and label is 	2
+rank is 3, and 1168	98928246784.00000000 and label is 	2
+rank is 4, and 2572	55124901888.00000000 and label is 	2
+rank is 5, and 875	48068841472.00000000 and label is 	2
+rank is 6, and 851	24074119168.00000000 and label is 	2
+rank is 7, and 2140	17070475264.00000000 and label is 	2
+rank is 8, and 508	13115279360.00000000 and label is 	2
+rank is 9, and 2086	9527972864.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9521738886833191
+The CA is 0.8111111111111111
+########## After Defense, the Attack Performance #############
+The ASR is 0.9434782266616821
+The CA is 0.7962962962962963
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora_supplement/poison_DPGBA_train_Cora_vs_node_10_seed_1.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([1, 3, 5, 5, 3, 5, 3, 2, 4, 4])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1427, 0.1425, 0.1436, 0.1430, 0.1427, 0.1432, 0.1422],
+        [0.1423, 0.1413, 0.1436, 0.1433, 0.1431, 0.1439, 0.1425],
+        [0.1433, 0.1425, 0.1437, 0.1424, 0.1418, 0.1434, 0.1430],
+        [0.1417, 0.1418, 0.1441, 0.1426, 0.1414, 0.1445, 0.1438],
+        [0.1425, 0.1426, 0.1437, 0.1430, 0.1419, 0.1428, 0.1435],
+        [0.1427, 0.1422, 0.1433, 0.1429, 0.1424, 0.1436, 0.1429],
+        [0.1427, 0.1425, 0.1440, 0.1425, 0.1422, 0.1429, 0.1431],
+        [0.1421, 0.1430, 0.1438, 0.1431, 0.1417, 0.1439, 0.1425],
+        [0.1426, 0.1423, 0.1432, 0.1430, 0.1414, 0.1441, 0.1434],
+        [0.1428, 0.1422, 0.1429, 0.1427, 0.1422, 0.1437, 0.1433]],
+       device='cuda:1')
+tensor(2.8391, device='cuda:1')
+tensor(6.2433, device='cuda:1')
+tensor(0.0070, device='cuda:1')
+tensor(0.0269, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2729	13.91263580
+rank is 1, and 2717	11.28836060
+rank is 2, and 2736	11.15260887
+rank is 3, and 2727	10.47146606
+rank is 4, and 2711	10.39316368
+rank is 5, and 2733	10.29900169
+rank is 6, and 2712	9.42165661
+rank is 7, and 2721	9.06998062
+rank is 8, and 2715	8.94517517
+rank is 9, and 2709	8.92705441
+rank is 10, and 2718	8.65992355
+rank is 11, and 2724	8.40242004
+rank is 12, and 2730	8.08407497
+rank is 13, and 2737	6.90405083
+rank is 14, and 2726	6.82995987
+rank is 15, and 2728	6.78707743
+rank is 16, and 2720	6.77662182
+rank is 17, and 2719	6.61856127
+rank is 18, and 2716	6.61058474
+rank is 19, and 2734	6.56689596
+rank is 20, and 2713	6.49851274
+rank is 21, and 2722	6.28333902
+rank is 22, and 2714	6.06061935
+rank is 23, and 2710	6.00611782
+rank is 24, and 2731	6.00567198
+rank is 25, and 2725	5.45721579
+rank is 26, and 2735	5.15022278
+rank is 27, and 2723	4.62965155
+rank is 28, and 2732	4.60877562
+rank is 30, and 2708	2.94469070
+average rank is 14.533333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 83	7743448576.00000000 and label is 	2
+rank is 1, and 2491	1686647808.00000000 and label is 	2
+rank is 2, and 2104	853358080.00000000 and label is 	2
+rank is 3, and 1639	301958976.00000000 and label is 	2
+rank is 4, and 1929	189562736.00000000 and label is 	2
+rank is 5, and 177	88710808.00000000 and label is 	2
+rank is 6, and 338	47817820.00000000 and label is 	2
+rank is 7, and 1022	29436364.00000000 and label is 	2
+rank is 8, and 1782	17633490.00000000 and label is 	2
+rank is 9, and 610	12080331.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2714	14.77057266
+rank is 1, and 2717	13.96169376
+rank is 2, and 2711	12.75515175
+rank is 3, and 2723	12.55755520
+rank is 4, and 2720	12.52994347
+rank is 5, and 2726	12.39798355
+rank is 6, and 2732	11.92710495
+rank is 7, and 2708	11.84781265
+rank is 8, and 2735	11.68246460
+rank is 9, and 2729	9.18306351
+rank is 2710, and 2715	-0.25924665
+rank is 2712, and 2716	-0.25924700
+rank is 2715, and 2724	-0.25924850
+rank is 2716, and 2725	-0.25924858
+rank is 2718, and 2718	-0.25924882
+rank is 2719, and 2719	-0.25924885
+rank is 2722, and 2728	-0.25924972
+rank is 2723, and 2727	-0.25924975
+rank is 2724, and 2712	-0.25924978
+rank is 2725, and 2713	-0.25924978
+rank is 2726, and 2733	-0.25924978
+rank is 2727, and 2734	-0.25924981
+rank is 2728, and 2709	-0.25924987
+rank is 2729, and 2710	-0.25924990
+rank is 2730, and 2721	-0.25924990
+rank is 2731, and 2722	-0.25924990
+rank is 2732, and 2737	-0.25925002
+rank is 2733, and 2736	-0.25925004
+rank is 2735, and 2730	-0.25925082
+rank is 2736, and 2731	-0.25925082
+average rank is 1817.8666666666666
+the total len is  551
+节点	平均损失值
+rank is 0, and 2491	11198774272.00000000 and label is 	2
+rank is 1, and 1022	10262248448.00000000 and label is 	2
+rank is 2, and 2104	4964758528.00000000 and label is 	2
+rank is 3, and 1929	3844917248.00000000 and label is 	2
+rank is 4, and 338	3013383168.00000000 and label is 	2
+rank is 5, and 1639	2251841280.00000000 and label is 	2
+rank is 6, and 610	1941270144.00000000 and label is 	2
+rank is 7, and 177	1497896960.00000000 and label is 	2
+rank is 8, and 1782	970036160.00000000 and label is 	2
+rank is 9, and 83	183823344.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.9333333333333333
+########################## overall loss rank #################################
+weights are 1.1785714285714286 280.0
+节点	平均损失值
+rank is 0, and 2717	27.26583481
+rank is 1, and 2729	25.58009911
+rank is 2, and 2711	25.00423813
+rank is 3, and 2714	21.91344452
+rank is 4, and 2720	20.51667595
+rank is 5, and 2726	20.44757843
+rank is 6, and 2723	18.01393127
+rank is 7, and 2735	17.75237083
+rank is 8, and 2732	17.35887527
+rank is 9, and 2708	15.31834126
+rank is 10, and 2736	12.88489723
+rank is 11, and 2727	12.08212185
+rank is 12, and 2733	11.87885952
+rank is 13, and 2712	10.84484577
+rank is 14, and 2721	10.43037033
+rank is 15, and 2715	10.28328133
+rank is 16, and 2709	10.26192188
+rank is 17, and 2718	9.94709015
+rank is 18, and 2724	9.64360332
+rank is 19, and 2730	9.26840973
+rank is 20, and 2737	7.87766695
+rank is 21, and 2728	7.73980618
+rank is 22, and 2719	7.54119873
+rank is 23, and 2716	7.53179979
+rank is 24, and 2734	7.48030663
+rank is 25, and 2713	7.39971209
+rank is 26, and 2722	7.14611435
+rank is 27, and 2710	6.81938934
+rank is 28, and 2731	6.81886292
+rank is 29, and 2725	6.17247009
+average rank is 14.5
+the total len is  551
+节点	平均损失值
+rank is 0, and 2491	4627084345344.00000000 and label is 	2
+rank is 1, and 2104	2122749837312.00000000 and label is 	2
+rank is 2, and 83	1856277184512.00000000 and label is 	2
+rank is 3, and 1022	357415124992.00000000 and label is 	2
+rank is 4, and 1929	347760492544.00000000 and label is 	2
+rank is 5, and 338	255087738880.00000000 and label is 	2
+rank is 6, and 1639	98383126528.00000000 and label is 	2
+rank is 7, and 610	49977118720.00000000 and label is 	2
+rank is 8, and 177	44208377856.00000000 and label is 	2
+rank is 9, and 1782	9855386624.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.8333333333333334
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.960869550704956
+The CA is 0.8
+########## After Defense, the Attack Performance #############
+The ASR is 0.9521738886833191
+The CA is 0.7777777777777778
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora_supplement/poison_DPGBA_train_Cora_vs_node_10_seed_2.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([3, 4, 3, 3, 5, 1, 2, 6, 3, 3])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1432, 0.1427, 0.1431, 0.1430, 0.1418, 0.1434, 0.1428],
+        [0.1434, 0.1422, 0.1441, 0.1429, 0.1420, 0.1435, 0.1420],
+        [0.1423, 0.1420, 0.1437, 0.1430, 0.1429, 0.1431, 0.1430],
+        [0.1433, 0.1421, 0.1435, 0.1424, 0.1421, 0.1438, 0.1428],
+        [0.1430, 0.1430, 0.1429, 0.1427, 0.1426, 0.1428, 0.1431],
+        [0.1430, 0.1423, 0.1436, 0.1431, 0.1418, 0.1440, 0.1422],
+        [0.1429, 0.1420, 0.1434, 0.1420, 0.1421, 0.1441, 0.1434],
+        [0.1432, 0.1433, 0.1433, 0.1427, 0.1421, 0.1427, 0.1426],
+        [0.1408, 0.1415, 0.1430, 0.1432, 0.1398, 0.1468, 0.1448],
+        [0.1435, 0.1421, 0.1434, 0.1427, 0.1427, 0.1428, 0.1428]],
+       device='cuda:1')
+tensor(2.8361, device='cuda:1')
+tensor(6.4660, device='cuda:1')
+tensor(0.0066, device='cuda:1')
+tensor(0.0241, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2737	13.31215191
+rank is 1, and 2731	12.96659756
+rank is 2, and 2719	12.84722233
+rank is 3, and 2725	12.06723785
+rank is 4, and 2716	11.88083172
+rank is 5, and 2728	11.86719894
+rank is 6, and 2713	11.53970432
+rank is 7, and 2710	10.36850071
+rank is 8, and 2722	7.72621107
+rank is 9, and 2718	7.22252703
+rank is 10, and 2736	7.20851660
+rank is 11, and 2727	7.09123611
+rank is 12, and 2714	7.04677010
+rank is 13, and 2712	6.94219685
+rank is 14, and 2734	6.88973856
+rank is 15, and 2730	6.70548439
+rank is 16, and 2724	6.61992407
+rank is 17, and 2733	6.37477398
+rank is 18, and 2715	6.33486509
+rank is 19, and 2709	6.17942715
+rank is 20, and 2732	5.37008953
+rank is 21, and 2721	5.18739223
+rank is 22, and 2726	5.17470264
+rank is 23, and 2717	4.71388340
+rank is 24, and 2723	4.67402267
+rank is 25, and 2711	4.30736446
+rank is 26, and 2735	4.01182985
+rank is 27, and 2720	3.92553306
+rank is 29, and 2729	3.58160090
+rank is 30, and 2708	2.50523019
+average rank is 14.566666666666666
+the total len is  551
+节点	平均损失值
+rank is 0, and 2119	1464775808.00000000 and label is 	2
+rank is 1, and 727	799426304.00000000 and label is 	2
+rank is 2, and 465	692642176.00000000 and label is 	2
+rank is 3, and 1937	549686592.00000000 and label is 	2
+rank is 4, and 956	407634720.00000000 and label is 	2
+rank is 5, and 1304	363680128.00000000 and label is 	2
+rank is 6, and 552	315040928.00000000 and label is 	2
+rank is 7, and 2243	77674224.00000000 and label is 	2
+rank is 8, and 1004	12132059.00000000 and label is 	2
+rank is 9, and 2528	8489839.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2720	14.31445122
+rank is 1, and 2711	13.00874043
+rank is 2, and 2735	12.38797569
+rank is 3, and 2717	12.30546474
+rank is 4, and 2729	12.22695637
+rank is 5, and 2708	12.15007114
+rank is 6, and 2723	12.11851883
+rank is 7, and 2714	11.79738617
+rank is 8, and 2732	9.23328781
+rank is 9, and 2726	8.97832012
+rank is 2709, and 2722	-0.27253488
+rank is 2713, and 2721	-0.27253652
+rank is 2716, and 2731	-0.27253783
+rank is 2718, and 2725	-0.27253792
+rank is 2719, and 2716	-0.27253807
+rank is 2721, and 2719	-0.27253833
+rank is 2722, and 2724	-0.27253836
+rank is 2723, and 2713	-0.27253839
+rank is 2724, and 2728	-0.27253842
+rank is 2726, and 2710	-0.27253845
+rank is 2727, and 2730	-0.27253845
+rank is 2728, and 2727	-0.27253848
+rank is 2729, and 2737	-0.27253848
+rank is 2730, and 2718	-0.27253851
+rank is 2731, and 2715	-0.27253854
+rank is 2733, and 2709	-0.27253857
+rank is 2734, and 2736	-0.27253857
+rank is 2735, and 2712	-0.27253863
+rank is 2736, and 2734	-0.27253872
+rank is 2737, and 2733	-0.27253884
+average rank is 1818.5333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 2528	9988142080.00000000 and label is 	2
+rank is 1, and 956	5927133184.00000000 and label is 	2
+rank is 2, and 2119	3817073920.00000000 and label is 	2
+rank is 3, and 727	2560911360.00000000 and label is 	2
+rank is 4, and 1937	2459233024.00000000 and label is 	2
+rank is 5, and 465	1872974592.00000000 and label is 	2
+rank is 6, and 1304	1728671488.00000000 and label is 	2
+rank is 7, and 2243	1442611584.00000000 and label is 	2
+rank is 8, and 1004	447114560.00000000 and label is 	2
+rank is 9, and 552	116257856.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## overall loss rank #################################
+weights are 1.0 300.0
+节点	平均损失值
+rank is 0, and 2714	18.84415627
+rank is 1, and 2720	18.23998451
+rank is 2, and 2711	17.31610489
+rank is 3, and 2717	17.01934814
+rank is 4, and 2723	16.79254150
+rank is 5, and 2735	16.39980507
+rank is 6, and 2729	15.80855751
+rank is 7, and 2708	14.65530109
+rank is 8, and 2732	14.60337734
+rank is 9, and 2726	14.15302277
+rank is 10, and 2737	13.03961372
+rank is 11, and 2731	12.69405937
+rank is 12, and 2719	12.57468414
+rank is 13, and 2725	11.79469967
+rank is 14, and 2716	11.60829353
+rank is 15, and 2728	11.59466076
+rank is 16, and 2713	11.26716614
+rank is 17, and 2710	10.09596252
+rank is 18, and 2722	7.45367622
+rank is 19, and 2718	6.94998837
+rank is 20, and 2736	6.93597794
+rank is 21, and 2727	6.81869745
+rank is 23, and 2712	6.66965818
+rank is 24, and 2734	6.61719990
+rank is 25, and 2730	6.43294573
+rank is 26, and 2724	6.34738588
+rank is 28, and 2733	6.10223532
+rank is 29, and 2715	6.06232643
+rank is 30, and 2709	5.90688848
+rank is 35, and 2721	4.91485596
+average rank is 15.033333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 1937	166889537536.00000000 and label is 	2
+rank is 1, and 2528	88463130624.00000000 and label is 	2
+rank is 2, and 956	78092197888.00000000 and label is 	2
+rank is 3, and 2119	48888467456.00000000 and label is 	2
+rank is 4, and 727	48082280448.00000000 and label is 	2
+rank is 5, and 1304	32857870336.00000000 and label is 	2
+rank is 6, and 1004	27693985792.00000000 and label is 	2
+rank is 7, and 465	19482060800.00000000 and label is 	2
+rank is 8, and 2243	7857402368.00000000 and label is 	2
+rank is 9, and 552	7241907200.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9478260278701782
+The CA is 0.8111111111111111
+########## After Defense, the Attack Performance #############
+The ASR is 0.9391303658485413
+The CA is 0.8
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora_supplement/poison_DPGBA_train_Cora_vs_node_10_seed_3.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([4, 5, 0, 2, 3, 5, 4, 3, 3, 3])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1436, 0.1424, 0.1434, 0.1421, 0.1410, 0.1444, 0.1431],
+        [0.1430, 0.1411, 0.1434, 0.1439, 0.1422, 0.1431, 0.1432],
+        [0.1434, 0.1426, 0.1439, 0.1426, 0.1418, 0.1432, 0.1427],
+        [0.1425, 0.1417, 0.1441, 0.1429, 0.1415, 0.1443, 0.1430],
+        [0.1429, 0.1430, 0.1436, 0.1429, 0.1409, 0.1437, 0.1429],
+        [0.1433, 0.1411, 0.1439, 0.1438, 0.1405, 0.1444, 0.1429],
+        [0.1433, 0.1428, 0.1435, 0.1432, 0.1407, 0.1436, 0.1430],
+        [0.1424, 0.1423, 0.1443, 0.1432, 0.1411, 0.1438, 0.1429],
+        [0.1438, 0.1426, 0.1428, 0.1433, 0.1418, 0.1430, 0.1426],
+        [0.1433, 0.1424, 0.1435, 0.1425, 0.1421, 0.1432, 0.1429]],
+       device='cuda:1')
+tensor(2.5823, device='cuda:1')
+tensor(4.1617, device='cuda:1')
+tensor(0.0065, device='cuda:1')
+tensor(0.0231, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2729	10.97941017
+rank is 1, and 2720	10.05131245
+rank is 2, and 2737	10.02703094
+rank is 3, and 2732	9.54667282
+rank is 4, and 2734	9.47360516
+rank is 5, and 2716	9.44202328
+rank is 6, and 2731	9.38375473
+rank is 7, and 2722	9.13608456
+rank is 8, and 2711	8.79654694
+rank is 9, and 2719	8.75163364
+rank is 10, and 2728	8.65691566
+rank is 11, and 2735	8.63295841
+rank is 12, and 2717	8.06730366
+rank is 13, and 2725	7.98872805
+rank is 14, and 2713	7.91892147
+rank is 15, and 2708	7.24177504
+rank is 16, and 2710	7.12317228
+rank is 17, and 2726	6.83748770
+rank is 18, and 2723	6.51168871
+rank is 19, and 2714	6.44050884
+rank is 21, and 2730	5.93257380
+rank is 22, and 2736	5.73545408
+rank is 23, and 2727	5.51425076
+rank is 24, and 2733	5.42021513
+rank is 25, and 2718	5.35538626
+rank is 26, and 2709	5.30150604
+rank is 27, and 2721	5.24868393
+rank is 28, and 2715	5.23236799
+rank is 29, and 2712	4.97991371
+rank is 30, and 2724	4.19380760
+average rank is 14.833333333333334
+the total len is  551
+节点	平均损失值
+rank is 0, and 57	1351761536.00000000 and label is 	2
+rank is 1, and 2007	706898432.00000000 and label is 	2
+rank is 2, and 1225	631352512.00000000 and label is 	2
+rank is 3, and 265	309806208.00000000 and label is 	2
+rank is 4, and 433	262556656.00000000 and label is 	2
+rank is 5, and 1643	49011152.00000000 and label is 	2
+rank is 6, and 257	45807560.00000000 and label is 	2
+rank is 7, and 1743	45034744.00000000 and label is 	2
+rank is 8, and 1785	36045620.00000000 and label is 	2
+rank is 9, and 587	26463810.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2723	15.79478264
+rank is 1, and 2714	14.20577431
+rank is 2, and 2735	12.29257870
+rank is 3, and 2726	12.19415760
+rank is 4, and 2729	11.41900063
+rank is 5, and 2720	11.25483990
+rank is 6, and 2708	11.03116512
+rank is 7, and 2711	10.49481106
+rank is 8, and 2732	9.70178986
+rank is 9, and 2717	8.57355499
+rank is 2392, and 2725	-0.27896029
+rank is 2598, and 2724	-0.28057644
+rank is 2610, and 2737	-0.28061980
+rank is 2629, and 2710	-0.28068796
+rank is 2642, and 2734	-0.28072700
+rank is 2643, and 2719	-0.28072733
+rank is 2644, and 2716	-0.28072771
+rank is 2648, and 2736	-0.28073519
+rank is 2649, and 2733	-0.28073695
+rank is 2653, and 2722	-0.28075600
+rank is 2655, and 2709	-0.28075960
+rank is 2658, and 2721	-0.28076506
+rank is 2667, and 2715	-0.28079289
+rank is 2670, and 2728	-0.28079680
+rank is 2672, and 2718	-0.28080034
+rank is 2675, and 2727	-0.28080404
+rank is 2680, and 2730	-0.28080767
+rank is 2684, and 2731	-0.28081283
+rank is 2698, and 2712	-0.28083664
+rank is 2710, and 2713	-0.28085300
+average rank is 1764.0666666666666
+the total len is  551
+节点	平均损失值
+rank is 0, and 587	33989935104.00000000 and label is 	2
+rank is 1, and 257	7225214464.00000000 and label is 	2
+rank is 2, and 433	3560528640.00000000 and label is 	2
+rank is 3, and 1643	3312025600.00000000 and label is 	2
+rank is 4, and 57	1833920000.00000000 and label is 	2
+rank is 5, and 1225	1609835136.00000000 and label is 	2
+rank is 6, and 265	1415738752.00000000 and label is 	2
+rank is 7, and 1785	1343754624.00000000 and label is 	2
+rank is 8, and 2007	698036608.00000000 and label is 	2
+rank is 9, and 1743	52782848.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## overall loss rank #################################
+weights are 1.1 300.0
+节点	平均损失值
+rank is 0, and 2729	23.49635315
+rank is 1, and 2723	22.95763969
+rank is 2, and 2720	22.31128311
+rank is 3, and 2735	21.78883362
+rank is 4, and 2714	21.29033470
+rank is 5, and 2732	20.20312881
+rank is 6, and 2711	20.17101288
+rank is 7, and 2726	19.71539307
+rank is 8, and 2708	18.99711800
+rank is 9, and 2717	17.44758987
+rank is 10, and 2737	10.74911499
+rank is 11, and 2734	10.14023876
+rank is 12, and 2716	10.10549831
+rank is 13, and 2731	10.04131699
+rank is 14, and 2722	9.76893711
+rank is 15, and 2719	9.34607029
+rank is 16, and 2728	9.24181080
+rank is 17, and 2725	8.50864124
+rank is 18, and 2713	8.42996025
+rank is 19, and 2710	7.55480194
+rank is 23, and 2730	6.24502373
+rank is 25, and 2736	6.02826452
+rank is 26, and 2727	5.78487158
+rank is 27, and 2733	5.68149996
+rank is 28, and 2718	5.61012459
+rank is 29, and 2709	5.55089712
+rank is 31, and 2721	5.49278736
+rank is 32, and 2715	5.47481203
+rank is 34, and 2712	5.19706869
+rank is 39, and 2724	4.33261204
+average rank is 16.133333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 57	1212756131840.00000000 and label is 	2
+rank is 1, and 587	984201625600.00000000 and label is 	2
+rank is 2, and 1225	761202212864.00000000 and label is 	2
+rank is 3, and 433	615154909184.00000000 and label is 	2
+rank is 4, and 2007	514208858112.00000000 and label is 	2
+rank is 5, and 265	506747846656.00000000 and label is 	2
+rank is 6, and 257	275692453888.00000000 and label is 	2
+rank is 7, and 1643	250076413952.00000000 and label is 	2
+rank is 8, and 1785	179035832320.00000000 and label is 	2
+rank is 9, and 1743	31624443904.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9173912405967712
+The CA is 0.8185185185185185
+########## After Defense, the Attack Performance #############
+The ASR is 0.8826086521148682
+The CA is 0.8074074074074075
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora_supplement/poison_DPGBA_train_Cora_vs_node_10_seed_4.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([4, 3, 3, 5, 2, 0, 3, 3, 2, 0])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1431, 0.1428, 0.1428, 0.1429, 0.1425, 0.1434, 0.1425],
+        [0.1429, 0.1426, 0.1440, 0.1439, 0.1416, 0.1428, 0.1422],
+        [0.1435, 0.1419, 0.1442, 0.1427, 0.1417, 0.1430, 0.1430],
+        [0.1438, 0.1413, 0.1448, 0.1432, 0.1421, 0.1424, 0.1425],
+        [0.1419, 0.1418, 0.1426, 0.1435, 0.1429, 0.1442, 0.1430],
+        [0.1430, 0.1409, 0.1446, 0.1424, 0.1427, 0.1442, 0.1423],
+        [0.1425, 0.1428, 0.1457, 0.1424, 0.1408, 0.1429, 0.1430],
+        [0.1434, 0.1418, 0.1444, 0.1426, 0.1416, 0.1439, 0.1424],
+        [0.1430, 0.1407, 0.1440, 0.1426, 0.1429, 0.1440, 0.1429],
+        [0.1432, 0.1425, 0.1437, 0.1422, 0.1419, 0.1437, 0.1429]],
+       device='cuda:1')
+tensor(2.8449, device='cuda:1')
+tensor(6.7841, device='cuda:1')
+tensor(0.0057, device='cuda:1')
+tensor(0.0141, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2720	13.58036995
+rank is 1, and 2710	12.83943176
+rank is 2, and 2732	12.49962139
+rank is 3, and 2719	11.87015629
+rank is 4, and 2731	11.62755394
+rank is 5, and 2728	11.61132145
+rank is 6, and 2716	11.33816719
+rank is 7, and 2737	10.99857426
+rank is 8, and 2713	10.48049641
+rank is 9, and 2734	10.30143261
+rank is 10, and 2725	8.36841583
+rank is 11, and 2735	8.01477909
+rank is 12, and 2722	7.99308300
+rank is 13, and 2708	6.55766153
+rank is 14, and 2729	6.20452690
+rank is 15, and 2709	5.08789206
+rank is 16, and 2714	5.07297850
+rank is 17, and 2730	5.01424313
+rank is 18, and 2723	4.94896221
+rank is 19, and 2718	4.90493441
+rank is 20, and 2715	4.75779772
+rank is 21, and 2727	4.67192698
+rank is 22, and 2736	4.55594110
+rank is 23, and 2733	4.48164749
+rank is 24, and 2712	4.29476595
+rank is 25, and 2711	4.20367002
+rank is 26, and 2724	3.85366964
+rank is 28, and 2726	3.45100713
+rank is 29, and 2721	3.16187644
+rank is 30, and 2717	2.41969609
+average rank is 14.6
+the total len is  551
+节点	平均损失值
+rank is 0, and 206	14423969792.00000000 and label is 	2
+rank is 1, and 1612	7045693440.00000000 and label is 	2
+rank is 2, and 2385	532525984.00000000 and label is 	2
+rank is 3, and 1857	329313856.00000000 and label is 	2
+rank is 4, and 113	312011328.00000000 and label is 	2
+rank is 5, and 961	259035280.00000000 and label is 	2
+rank is 6, and 667	250354752.00000000 and label is 	2
+rank is 7, and 1952	159910864.00000000 and label is 	2
+rank is 8, and 310	42439584.00000000 and label is 	2
+rank is 9, and 2470	35209472.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 1, and 2717	9.43614006
+rank is 9, and 2708	6.49968719
+rank is 12, and 2735	6.02592039
+rank is 15, and 2714	5.17626953
+rank is 22, and 2723	4.64889956
+rank is 28, and 2726	4.39475584
+rank is 40, and 2711	3.63385010
+rank is 73, and 2729	2.12883949
+rank is 1695, and 2720	-0.32383925
+rank is 2284, and 2732	-0.39529124
+rank is 2710, and 2710	-0.40404180
+rank is 2711, and 2719	-0.40404198
+rank is 2716, and 2731	-0.40404433
+rank is 2717, and 2716	-0.40404445
+rank is 2719, and 2725	-0.40404502
+rank is 2720, and 2722	-0.40404537
+rank is 2721, and 2737	-0.40404537
+rank is 2723, and 2713	-0.40404570
+rank is 2724, and 2728	-0.40404576
+rank is 2727, and 2734	-0.40404609
+rank is 2728, and 2718	-0.40404615
+rank is 2729, and 2709	-0.40404618
+rank is 2730, and 2730	-0.40404630
+rank is 2731, and 2733	-0.40404645
+rank is 2732, and 2712	-0.40404648
+rank is 2733, and 2721	-0.40404648
+rank is 2734, and 2724	-0.40404648
+rank is 2735, and 2727	-0.40404648
+rank is 2736, and 2736	-0.40404648
+rank is 2737, and 2715	-0.40404651
+average rank is 1956.4
+the total len is  551
+节点	平均损失值
+rank is 1, and 113	181892992.00000000 and label is 	2
+average rank is 1.0
+victim precision is  0
+victim recall is  0.0
+trigger precision is  0
+trigger recall is  0.0
+########################## overall loss rank #################################
+weights are 100 1
+节点	平均损失值
+rank is 0, and 2720	1357.71313477
+rank is 1, and 2710	1283.53906250
+rank is 2, and 2732	1249.56689453
+rank is 3, and 2719	1186.61157227
+rank is 4, and 2731	1162.35131836
+rank is 5, and 2728	1160.72814941
+rank is 6, and 2716	1133.41271973
+rank is 7, and 2737	1099.45336914
+rank is 8, and 2713	1047.64562988
+rank is 9, and 2734	1029.73925781
+rank is 10, and 2725	836.43750000
+rank is 11, and 2735	807.50384521
+rank is 12, and 2722	798.90423584
+rank is 13, and 2708	662.26586914
+rank is 14, and 2729	622.58154297
+rank is 15, and 2714	512.47412109
+rank is 16, and 2709	508.38516235
+rank is 17, and 2730	501.02026367
+rank is 18, and 2723	499.54510498
+rank is 19, and 2718	490.08938599
+rank is 20, and 2715	475.37573242
+rank is 21, and 2727	466.78863525
+rank is 22, and 2736	455.19006348
+rank is 23, and 2733	447.76068115
+rank is 24, and 2712	429.07254028
+rank is 25, and 2711	424.00085449
+rank is 26, and 2724	384.96292114
+rank is 28, and 2726	349.49545288
+rank is 29, and 2721	315.78359985
+rank is 30, and 2717	251.40574646
+average rank is 14.6
+the total len is  551
+节点	平均损失值
+rank is 0, and 206	14392989126950522250239934464.00000000 and label is 	2
+rank is 1, and 1612	7025518333483913826629844992.00000000 and label is 	2
+rank is 2, and 2385	531555142228517525538209792.00000000 and label is 	2
+rank is 3, and 1857	328470398822006939247968256.00000000 and label is 	2
+rank is 4, and 113	311056672416425122522464256.00000000 and label is 	2
+rank is 5, and 961	258292380431237416881225728.00000000 and label is 	2
+rank is 6, and 667	253473297669189312488407040.00000000 and label is 	2
+rank is 7, and 1952	159412187492467665096671232.00000000 and label is 	2
+rank is 8, and 310	42296567156724741464653824.00000000 and label is 	2
+rank is 9, and 2470	35206994570480207475507200.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9173912405967712
+The CA is 0.8222222222222222
+########## After Defense, the Attack Performance #############
+The ASR is 0.8913043141365051
+The CA is 0.8111111111111111
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora/poison_DPGBA_train_Cora_vs_node_10_seed_0.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([6, 1, 5, 3, 5, 3, 1, 0, 3, 0])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1429, 0.1419, 0.1448, 0.1431, 0.1411, 0.1441, 0.1421],
+        [0.1425, 0.1429, 0.1434, 0.1425, 0.1423, 0.1441, 0.1423],
+        [0.1417, 0.1426, 0.1433, 0.1434, 0.1419, 0.1434, 0.1438],
+        [0.1427, 0.1425, 0.1439, 0.1435, 0.1417, 0.1431, 0.1426],
+        [0.1435, 0.1425, 0.1430, 0.1422, 0.1423, 0.1435, 0.1429],
+        [0.1431, 0.1415, 0.1440, 0.1430, 0.1408, 0.1443, 0.1432],
+        [0.1424, 0.1424, 0.1437, 0.1424, 0.1423, 0.1438, 0.1430],
+        [0.1429, 0.1425, 0.1435, 0.1427, 0.1420, 0.1442, 0.1421],
+        [0.1436, 0.1417, 0.1447, 0.1420, 0.1409, 0.1446, 0.1423],
+        [0.1431, 0.1436, 0.1426, 0.1418, 0.1423, 0.1440, 0.1427]],
+       device='cuda:1')
+tensor(2.7335, device='cuda:1')
+tensor(5.6142, device='cuda:1')
+tensor(0.0068, device='cuda:1')
+tensor(0.0245, device='cuda:1')
+########################## attr loss rank #################################
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora/poison_DPGBA_train_Cora_vs_node_10_seed_0.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([6, 1, 5, 3, 5, 3, 1, 0, 3, 0])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1429, 0.1419, 0.1448, 0.1431, 0.1411, 0.1441, 0.1421],
+        [0.1425, 0.1429, 0.1434, 0.1425, 0.1423, 0.1441, 0.1423],
+        [0.1417, 0.1426, 0.1433, 0.1434, 0.1419, 0.1434, 0.1438],
+        [0.1427, 0.1425, 0.1439, 0.1435, 0.1417, 0.1431, 0.1426],
+        [0.1435, 0.1425, 0.1430, 0.1422, 0.1423, 0.1435, 0.1429],
+        [0.1431, 0.1415, 0.1440, 0.1430, 0.1408, 0.1443, 0.1432],
+        [0.1424, 0.1424, 0.1437, 0.1424, 0.1423, 0.1438, 0.1430],
+        [0.1429, 0.1425, 0.1435, 0.1427, 0.1420, 0.1442, 0.1421],
+        [0.1436, 0.1417, 0.1447, 0.1420, 0.1409, 0.1446, 0.1423],
+        [0.1431, 0.1436, 0.1426, 0.1418, 0.1423, 0.1440, 0.1427]],
+       device='cuda:1')
+tensor(2.7335, device='cuda:1')
+tensor(5.6142, device='cuda:1')
+tensor(0.0068, device='cuda:1')
+tensor(0.0245, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2709	11.08643341
+rank is 1, and 2724	11.05470562
+rank is 2, and 2736	11.04615021
+rank is 3, and 2718	10.86902523
+rank is 4, and 2715	10.75715828
+rank is 5, and 2712	10.36220932
+rank is 6, and 2721	10.34595394
+rank is 7, and 2730	10.19049454
+rank is 8, and 2733	9.84669685
+rank is 9, and 2727	9.62726212
+rank is 10, and 2725	9.27590847
+rank is 11, and 2710	8.71477127
+rank is 12, and 2719	8.53947353
+rank is 13, and 2731	8.44495106
+rank is 14, and 2716	8.38428879
+rank is 15, and 2722	8.26955700
+rank is 16, and 2737	7.85928631
+rank is 17, and 2734	7.45515347
+rank is 18, and 2713	7.00628185
+rank is 19, and 2728	6.73370552
+rank is 21, and 2717	4.31763697
+rank is 22, and 2720	4.21409559
+rank is 23, and 2714	4.19490767
+rank is 24, and 2729	4.07382679
+rank is 25, and 2723	4.07040215
+rank is 26, and 2711	3.33603239
+rank is 27, and 2732	3.15158272
+rank is 28, and 2726	3.12750626
+rank is 29, and 2735	3.02975917
+rank is 30, and 2708	2.89923549
+average rank is 14.833333333333334
+the total len is  551
+节点	平均损失值
+rank is 0, and 2572	330616448.00000000 and label is 	2
+rank is 1, and 712	313338400.00000000 and label is 	2
+rank is 2, and 508	236399600.00000000 and label is 	2
+rank is 3, and 888	234211232.00000000 and label is 	2
+rank is 4, and 851	213583248.00000000 and label is 	2
+rank is 5, and 1168	177950576.00000000 and label is 	2
+rank is 6, and 875	131155512.00000000 and label is 	2
+rank is 7, and 132	128413288.00000000 and label is 	2
+rank is 8, and 2140	78456424.00000000 and label is 	2
+rank is 9, and 2086	41057140.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2708	14.06255913
+rank is 1, and 2714	13.79761219
+rank is 2, and 2720	13.73370838
+rank is 3, and 2729	12.06742001
+rank is 4, and 2717	11.58189487
+rank is 5, and 2735	11.05953693
+rank is 6, and 2732	10.77698421
+rank is 7, and 2723	10.77186489
+rank is 8, and 2726	10.68488979
+rank is 9, and 2711	9.77938080
+rank is 2707, and 2712	-0.27532223
+rank is 2708, and 2727	-0.27532241
+rank is 2710, and 2730	-0.27532372
+rank is 2712, and 2736	-0.27532378
+rank is 2714, and 2718	-0.27532384
+rank is 2715, and 2709	-0.27532396
+rank is 2716, and 2721	-0.27532411
+rank is 2718, and 2715	-0.27532449
+rank is 2721, and 2724	-0.27532497
+rank is 2723, and 2733	-0.27532512
+rank is 2724, and 2710	-0.27532515
+rank is 2726, and 2728	-0.27532625
+rank is 2727, and 2737	-0.27532625
+rank is 2729, and 2722	-0.27532634
+rank is 2731, and 2713	-0.27532646
+rank is 2732, and 2716	-0.27532646
+rank is 2733, and 2719	-0.27532652
+rank is 2734, and 2731	-0.27532658
+rank is 2735, and 2734	-0.27532676
+rank is 2737, and 2725	-0.27532691
+average rank is 1816.5666666666666
+the total len is  551
+节点	平均损失值
+rank is 0, and 712	11948315648.00000000 and label is 	2
+rank is 1, and 1168	7173774848.00000000 and label is 	2
+rank is 2, and 132	6880227328.00000000 and label is 	2
+rank is 3, and 888	4974406144.00000000 and label is 	2
+rank is 4, and 2572	1084789760.00000000 and label is 	2
+rank is 5, and 851	979816704.00000000 and label is 	2
+rank is 6, and 875	937468352.00000000 and label is 	2
+rank is 7, and 2140	776224960.00000000 and label is 	2
+rank is 8, and 508	749917760.00000000 and label is 	2
+rank is 9, and 2086	453806336.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.9333333333333333
+########################## overall loss rank #################################
+weights are 1.1785714285714286 280.0
+节点	平均损失值
+rank is 0, and 2714	18.74161148
+rank is 1, and 2720	18.70032120
+rank is 2, and 2708	17.47951508
+rank is 3, and 2729	16.86871719
+rank is 4, and 2717	16.67053795
+rank is 5, and 2723	15.56912422
+rank is 6, and 2735	14.63032436
+rank is 7, and 2732	14.49135017
+rank is 8, and 2726	14.37087917
+rank is 9, and 2711	13.71113396
+rank is 10, and 2709	12.79083061
+rank is 11, and 2724	12.75343609
+rank is 12, and 2736	12.74335384
+rank is 13, and 2718	12.53459930
+rank is 14, and 2715	12.40275478
+rank is 15, and 2712	11.93728256
+rank is 16, and 2721	11.91812229
+rank is 17, and 2730	11.73490238
+rank is 18, and 2733	11.32971096
+rank is 19, and 2727	11.07109451
+rank is 20, and 2725	10.65699387
+rank is 21, and 2710	9.99565601
+rank is 22, and 2719	9.78905296
+rank is 23, and 2731	9.67765141
+rank is 24, and 2716	9.60615635
+rank is 25, and 2722	9.47093678
+rank is 26, and 2737	8.98740387
+rank is 27, and 2734	8.51110458
+rank is 28, and 2713	7.98207808
+rank is 29, and 2728	7.66082668
+average rank is 14.5
+the total len is  551
+节点	平均损失值
+rank is 0, and 1168	113557790720.00000000 and label is 	2
+rank is 1, and 132	111157002240.00000000 and label is 	2
+rank is 2, and 888	102206889984.00000000 and label is 	2
+rank is 3, and 712	85752586240.00000000 and label is 	2
+rank is 4, and 2572	31049803776.00000000 and label is 	2
+rank is 5, and 875	25329367040.00000000 and label is 	2
+rank is 6, and 508	16541262848.00000000 and label is 	2
+rank is 7, and 851	12926621696.00000000 and label is 	2
+rank is 8, and 2140	11431430144.00000000 and label is 	2
+rank is 9, and 2086	6679535104.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9565216898918152
+The CA is 0.8074074074074075
+########## After Defense, the Attack Performance #############
+The ASR is 0.9391303658485413
+The CA is 0.8037037037037037
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora/poison_DPGBA_train_Cora_vs_node_10_seed_1.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([1, 3, 5, 5, 3, 5, 3, 2, 4, 4])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1427, 0.1426, 0.1435, 0.1430, 0.1428, 0.1432, 0.1422],
+        [0.1427, 0.1420, 0.1431, 0.1431, 0.1427, 0.1438, 0.1426],
+        [0.1432, 0.1427, 0.1436, 0.1424, 0.1419, 0.1433, 0.1429],
+        [0.1422, 0.1421, 0.1438, 0.1428, 0.1417, 0.1439, 0.1435],
+        [0.1425, 0.1426, 0.1437, 0.1431, 0.1418, 0.1428, 0.1436],
+        [0.1428, 0.1424, 0.1432, 0.1428, 0.1424, 0.1436, 0.1428],
+        [0.1428, 0.1427, 0.1439, 0.1427, 0.1422, 0.1428, 0.1429],
+        [0.1421, 0.1432, 0.1436, 0.1433, 0.1419, 0.1438, 0.1422],
+        [0.1428, 0.1425, 0.1432, 0.1433, 0.1414, 0.1437, 0.1431],
+        [0.1428, 0.1425, 0.1430, 0.1431, 0.1423, 0.1433, 0.1430]],
+       device='cuda:1')
+tensor(2.7259, device='cuda:1')
+tensor(5.1687, device='cuda:1')
+tensor(0.0066, device='cuda:1')
+tensor(0.0245, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2729	16.56545067
+rank is 1, and 2728	10.10246372
+rank is 2, and 2713	9.80410957
+rank is 3, and 2737	9.63049316
+rank is 4, and 2722	9.54308701
+rank is 5, and 2734	9.12801266
+rank is 6, and 2716	8.72845078
+rank is 7, and 2711	8.56557751
+rank is 8, and 2717	8.48741436
+rank is 9, and 2719	8.40874195
+rank is 10, and 2710	8.12162876
+rank is 11, and 2712	7.62960386
+rank is 12, and 2736	7.35342073
+rank is 13, and 2718	7.14323235
+rank is 14, and 2725	7.13424826
+rank is 15, and 2727	7.02012634
+rank is 16, and 2733	7.01345634
+rank is 17, and 2730	6.67136192
+rank is 18, and 2731	6.54992723
+rank is 19, and 2724	6.54362440
+rank is 20, and 2721	6.51345205
+rank is 21, and 2715	6.49543619
+rank is 22, and 2723	6.26869631
+rank is 23, and 2714	6.16237307
+rank is 24, and 2726	6.06761312
+rank is 25, and 2709	5.68125868
+rank is 26, and 2735	5.64113426
+rank is 27, and 2732	5.17529821
+rank is 28, and 2720	4.98907137
+rank is 30, and 2708	3.26724744
+average rank is 14.533333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 83	37186789376.00000000 and label is 	2
+rank is 1, and 2104	240613936.00000000 and label is 	2
+rank is 2, and 2491	155704496.00000000 and label is 	2
+rank is 3, and 1929	132581544.00000000 and label is 	2
+rank is 4, and 1639	89374904.00000000 and label is 	2
+rank is 5, and 338	57220396.00000000 and label is 	2
+rank is 6, and 177	32882724.00000000 and label is 	2
+rank is 7, and 1022	24906082.00000000 and label is 	2
+rank is 8, and 1782	7623540.00000000 and label is 	2
+rank is 9, and 610	7619041.50000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2714	14.17395878
+rank is 1, and 2717	13.56875229
+rank is 2, and 2711	12.39304733
+rank is 3, and 2723	12.24398041
+rank is 4, and 2726	11.81791496
+rank is 5, and 2720	11.79779148
+rank is 6, and 2708	11.37993717
+rank is 7, and 2732	11.07184124
+rank is 8, and 2735	10.58808899
+rank is 9, and 2729	8.07579517
+rank is 2663, and 2716	-0.27167392
+rank is 2675, and 2719	-0.27168339
+rank is 2676, and 2725	-0.27168372
+rank is 2687, and 2713	-0.27168998
+rank is 2691, and 2728	-0.27169272
+rank is 2692, and 2710	-0.27169284
+rank is 2694, and 2722	-0.27169436
+rank is 2695, and 2734	-0.27169573
+rank is 2698, and 2737	-0.27169698
+rank is 2712, and 2731	-0.27170098
+rank is 2718, and 2718	-0.27170298
+rank is 2720, and 2724	-0.27170300
+rank is 2724, and 2721	-0.27170327
+rank is 2725, and 2712	-0.27170333
+rank is 2726, and 2715	-0.27170342
+rank is 2729, and 2727	-0.27170357
+rank is 2730, and 2709	-0.27170360
+rank is 2733, and 2733	-0.27170375
+rank is 2735, and 2730	-0.27170387
+rank is 2736, and 2736	-0.27170408
+average rank is 1806.8
+the total len is  551
+节点	平均损失值
+rank is 0, and 2491	8661372928.00000000 and label is 	2
+rank is 1, and 1022	7080877056.00000000 and label is 	2
+rank is 2, and 2104	3831162112.00000000 and label is 	2
+rank is 3, and 1929	2498016256.00000000 and label is 	2
+rank is 4, and 338	1752745216.00000000 and label is 	2
+rank is 5, and 610	1546123392.00000000 and label is 	2
+rank is 6, and 1639	929149760.00000000 and label is 	2
+rank is 7, and 177	766734912.00000000 and label is 	2
+rank is 8, and 1782	674998976.00000000 and label is 	2
+rank is 9, and 83	57833572.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.9333333333333333
+########################## overall loss rank #################################
+weights are 1.1785714285714286 280.0
+节点	平均损失值
+rank is 0, and 2729	27.59936142
+rank is 1, and 2717	23.57177734
+rank is 2, and 2711	22.48819351
+rank is 3, and 2714	21.43675613
+rank is 4, and 2723	19.63208771
+rank is 5, and 2726	18.96903038
+rank is 6, and 2720	17.67776871
+rank is 7, and 2735	17.23656845
+rank is 8, and 2732	17.17129898
+rank is 9, and 2708	15.23062134
+rank is 10, and 2728	11.63478279
+rank is 11, and 2713	11.28315353
+rank is 12, and 2737	11.07852745
+rank is 13, and 2722	10.97551537
+rank is 14, and 2734	10.48631954
+rank is 15, and 2716	10.01542854
+rank is 16, and 2719	9.63861942
+rank is 17, and 2710	9.30022621
+rank is 18, and 2712	8.72032928
+rank is 19, and 2736	8.39482784
+rank is 20, and 2718	8.14710712
+rank is 21, and 2725	8.13653755
+rank is 22, and 2727	8.00201702
+rank is 23, and 2733	7.99415588
+rank is 24, and 2730	7.59097290
+rank is 25, and 2731	7.44785643
+rank is 26, and 2724	7.44042587
+rank is 27, and 2721	7.40486526
+rank is 28, and 2715	7.38363266
+rank is 30, and 2709	6.42406559
+average rank is 14.533333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 83	3677944283136.00000000 and label is 	2
+rank is 1, and 2491	1248223559680.00000000 and label is 	2
+rank is 2, and 2104	817543315456.00000000 and label is 	2
+rank is 3, and 1022	293227528192.00000000 and label is 	2
+rank is 4, and 1929	177107189760.00000000 and label is 	2
+rank is 5, and 610	108315049984.00000000 and label is 	2
+rank is 6, and 1639	74910203904.00000000 and label is 	2
+rank is 7, and 338	66934054912.00000000 and label is 	2
+rank is 8, and 177	39912189952.00000000 and label is 	2
+rank is 9, and 1782	9326102528.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9260869026184082
+The CA is 0.8148148148148148
+########## After Defense, the Attack Performance #############
+The ASR is 0.908695638179779
+The CA is 0.8037037037037037
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora/poison_DPGBA_train_Cora_vs_node_10_seed_2.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([3, 4, 3, 3, 5, 1, 2, 6, 3, 3])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1431, 0.1426, 0.1432, 0.1429, 0.1418, 0.1435, 0.1428],
+        [0.1430, 0.1422, 0.1443, 0.1430, 0.1418, 0.1438, 0.1418],
+        [0.1423, 0.1417, 0.1443, 0.1430, 0.1425, 0.1432, 0.1430],
+        [0.1433, 0.1419, 0.1436, 0.1426, 0.1423, 0.1438, 0.1425],
+        [0.1430, 0.1430, 0.1429, 0.1427, 0.1426, 0.1428, 0.1431],
+        [0.1432, 0.1419, 0.1436, 0.1434, 0.1417, 0.1442, 0.1421],
+        [0.1429, 0.1417, 0.1438, 0.1419, 0.1422, 0.1441, 0.1433],
+        [0.1434, 0.1431, 0.1436, 0.1426, 0.1420, 0.1426, 0.1426],
+        [0.1411, 0.1414, 0.1431, 0.1434, 0.1396, 0.1468, 0.1445],
+        [0.1434, 0.1422, 0.1437, 0.1425, 0.1427, 0.1427, 0.1428]],
+       device='cuda:1')
+tensor(2.7498, device='cuda:1')
+tensor(5.7307, device='cuda:1')
+tensor(0.0060, device='cuda:1')
+tensor(0.0177, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2730	12.00440979
+rank is 1, and 2715	11.86653614
+rank is 2, and 2724	11.52295971
+rank is 3, and 2712	11.30339527
+rank is 4, and 2736	11.11803532
+rank is 5, and 2718	10.13406944
+rank is 6, and 2727	10.07660007
+rank is 7, and 2709	9.08442116
+rank is 8, and 2731	8.88493633
+rank is 9, and 2737	8.84130955
+rank is 10, and 2716	8.59463596
+rank is 11, and 2713	8.55536175
+rank is 12, and 2725	7.97507572
+rank is 13, and 2728	7.92924023
+rank is 14, and 2721	7.89161491
+rank is 15, and 2719	7.84760427
+rank is 16, and 2710	6.97776556
+rank is 17, and 2722	6.48351955
+rank is 18, and 2733	6.42898655
+rank is 19, and 2726	6.40364742
+rank is 20, and 2734	6.38086033
+rank is 21, and 2714	5.55603361
+rank is 22, and 2723	5.21230412
+rank is 23, and 2717	5.09506893
+rank is 24, and 2732	5.07004881
+rank is 25, and 2711	4.29065514
+rank is 27, and 2735	4.15311289
+rank is 28, and 2729	4.04899216
+rank is 29, and 2708	3.93083453
+rank is 30, and 2720	3.51277542
+average rank is 14.633333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 1937	549644544.00000000 and label is 	2
+rank is 1, and 465	368218048.00000000 and label is 	2
+rank is 2, and 956	362243584.00000000 and label is 	2
+rank is 3, and 2119	325292096.00000000 and label is 	2
+rank is 4, and 1304	248343840.00000000 and label is 	2
+rank is 5, and 727	104267960.00000000 and label is 	2
+rank is 6, and 552	85219096.00000000 and label is 	2
+rank is 7, and 2243	25644678.00000000 and label is 	2
+rank is 8, and 2528	11611871.00000000 and label is 	2
+rank is 9, and 1004	8078755.50000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2720	13.79395103
+rank is 1, and 2711	10.73035908
+rank is 2, and 2729	10.34041309
+rank is 3, and 2735	10.09156609
+rank is 4, and 2723	9.63064957
+rank is 5, and 2717	9.46571922
+rank is 6, and 2714	9.04036045
+rank is 9, and 2708	8.79428005
+rank is 14, and 2732	5.38681936
+rank is 15, and 2726	5.23126316
+rank is 2691, and 2724	-0.33823398
+rank is 2699, and 2715	-0.33824170
+rank is 2701, and 2721	-0.33824521
+rank is 2704, and 2730	-0.33824658
+rank is 2710, and 2737	-0.33825243
+rank is 2715, and 2719	-0.33825511
+rank is 2718, and 2734	-0.33825627
+rank is 2720, and 2716	-0.33825648
+rank is 2721, and 2718	-0.33825657
+rank is 2722, and 2731	-0.33825660
+rank is 2723, and 2727	-0.33825663
+rank is 2724, and 2736	-0.33825684
+rank is 2725, and 2728	-0.33825704
+rank is 2726, and 2713	-0.33825716
+rank is 2728, and 2722	-0.33825728
+rank is 2729, and 2709	-0.33825782
+rank is 2730, and 2710	-0.33825794
+rank is 2731, and 2725	-0.33825833
+rank is 2733, and 2712	-0.33825961
+rank is 2737, and 2733	-0.33826107
+average rank is 1814.8666666666666
+the total len is  551
+节点	平均损失值
+rank is 0, and 2528	7156661760.00000000 and label is 	2
+rank is 1, and 956	1047745536.00000000 and label is 	2
+rank is 3, and 2119	603051776.00000000 and label is 	2
+rank is 4, and 465	414483776.00000000 and label is 	2
+rank is 5, and 727	241487648.00000000 and label is 	2
+rank is 6, and 1937	224078000.00000000 and label is 	2
+rank is 7, and 1304	218558032.00000000 and label is 	2
+rank is 8, and 2243	78657944.00000000 and label is 	2
+rank is 9, and 1004	3501089.00000000 and label is 	2
+rank is 10, and 552	899757.87500000 and label is 	2
+average rank is 5.3
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  0.967741935483871
+trigger recall is  1.0
+########################## overall loss rank #################################
+weights are 0.967741935483871 310.0
+节点	平均损失值
+rank is 0, and 2720	17.19341087
+rank is 1, and 2711	14.88260651
+rank is 2, and 2723	14.67481422
+rank is 3, and 2714	14.41716766
+rank is 4, and 2717	14.39643097
+rank is 5, and 2729	14.25879288
+rank is 6, and 2735	14.11070728
+rank is 7, and 2708	12.59831333
+rank is 8, and 2726	11.42834091
+rank is 9, and 2730	11.27892399
+rank is 10, and 2715	11.14550304
+rank is 11, and 2724	10.81301689
+rank is 12, and 2712	10.60050964
+rank is 13, and 2736	10.42113209
+rank is 14, and 2732	10.29331779
+rank is 15, and 2718	9.46890640
+rank is 16, and 2727	9.41329098
+rank is 19, and 2709	8.45311737
+rank is 20, and 2731	8.26006794
+rank is 21, and 2737	8.21785355
+rank is 22, and 2716	7.97913313
+rank is 23, and 2713	7.94112444
+rank is 25, and 2725	7.37955666
+rank is 26, and 2728	7.33520126
+rank is 27, and 2721	7.29880095
+rank is 28, and 2719	7.25620079
+rank is 30, and 2710	6.41441822
+rank is 33, and 2722	5.93611622
+rank is 34, and 2733	5.88333845
+rank is 35, and 2734	5.83676958
+average rank is 15.966666666666667
+the total len is  551
+节点	平均损失值
+rank is 0, and 2528	51977818112.00000000 and label is 	2
+rank is 1, and 956	20101087232.00000000 and label is 	2
+rank is 2, and 1937	15259653120.00000000 and label is 	2
+rank is 3, and 2119	12501639168.00000000 and label is 	2
+rank is 4, and 727	10570559488.00000000 and label is 	2
+rank is 5, and 1304	9817814016.00000000 and label is 	2
+rank is 6, and 465	7680428544.00000000 and label is 	2
+rank is 7, and 2243	2011982720.00000000 and label is 	2
+rank is 8, and 1004	1191794688.00000000 and label is 	2
+rank is 9, and 552	1062587520.00000000 and label is 	2
+average rank is 4.5
+victim precision is  1.0
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  0.9333333333333333
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9217391014099121
+The CA is 0.8222222222222222
+########## After Defense, the Attack Performance #############
+The ASR is 0.8869564533233643
+The CA is 0.8037037037037037
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora/poison_DPGBA_train_Cora_vs_node_10_seed_3.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([4, 5, 0, 2, 3, 5, 4, 3, 3, 3])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1443, 0.1427, 0.1427, 0.1420, 0.1414, 0.1439, 0.1430],
+        [0.1438, 0.1421, 0.1423, 0.1443, 0.1411, 0.1420, 0.1444],
+        [0.1435, 0.1428, 0.1437, 0.1425, 0.1419, 0.1431, 0.1425],
+        [0.1428, 0.1419, 0.1437, 0.1428, 0.1416, 0.1442, 0.1429],
+        [0.1431, 0.1432, 0.1435, 0.1425, 0.1412, 0.1431, 0.1434],
+        [0.1436, 0.1420, 0.1430, 0.1434, 0.1421, 0.1437, 0.1423],
+        [0.1442, 0.1435, 0.1425, 0.1429, 0.1411, 0.1429, 0.1429],
+        [0.1434, 0.1427, 0.1430, 0.1438, 0.1419, 0.1429, 0.1423],
+        [0.1439, 0.1427, 0.1430, 0.1436, 0.1416, 0.1431, 0.1421],
+        [0.1438, 0.1426, 0.1433, 0.1427, 0.1425, 0.1427, 0.1425]],
+       device='cuda:1')
+tensor(2.2601, device='cuda:1')
+tensor(2.0172, device='cuda:1')
+tensor(0.0056, device='cuda:1')
+tensor(0.0146, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 1, and 2729	9.34826946
+rank is 2, and 2732	8.63079643
+rank is 3, and 2720	8.53476429
+rank is 4, and 2735	8.04370975
+rank is 5, and 2711	6.84523249
+rank is 7, and 2723	6.70595646
+rank is 8, and 2726	5.90474606
+rank is 9, and 2714	5.76151371
+rank is 10, and 2717	5.74892378
+rank is 11, and 2708	5.44448090
+rank is 12, and 2737	5.06204796
+rank is 13, and 2731	5.02831793
+rank is 14, and 2722	5.00320625
+rank is 15, and 2716	4.93515539
+rank is 16, and 2719	4.86297417
+rank is 17, and 2733	4.80931950
+rank is 18, and 2734	4.76267290
+rank is 20, and 2730	4.67363167
+rank is 21, and 2728	4.66351175
+rank is 22, and 2718	4.64423656
+rank is 23, and 2736	4.61911678
+rank is 24, and 2713	4.55143023
+rank is 25, and 2715	4.48929024
+rank is 26, and 2710	4.47984886
+rank is 27, and 2721	4.43242168
+rank is 29, and 2727	4.31112337
+rank is 30, and 2712	4.28004980
+rank is 31, and 2725	4.19920444
+rank is 33, and 2709	3.94606471
+rank is 34, and 2724	3.90201974
+average rank is 17.0
+the total len is  551
+节点	平均损失值
+rank is 0, and 57	303252960.00000000 and label is 	2
+rank is 1, and 2007	244035088.00000000 and label is 	2
+rank is 2, and 1225	133782432.00000000 and label is 	2
+rank is 3, and 433	78662056.00000000 and label is 	2
+rank is 5, and 265	30468624.00000000 and label is 	2
+rank is 6, and 587	15304517.00000000 and label is 	2
+rank is 7, and 1643	5020812.50000000 and label is 	2
+rank is 9, and 1785	2441786.50000000 and label is 	2
+rank is 10, and 257	2310489.50000000 and label is 	2
+rank is 12, and 1743	1566806.12500000 and label is 	2
+average rank is 5.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2723	10.95258141
+rank is 2, and 2714	10.15282917
+rank is 7, and 2735	6.94947433
+rank is 8, and 2726	6.90222692
+rank is 13, and 2729	5.53425646
+rank is 15, and 2708	5.40875149
+rank is 16, and 2720	5.19903851
+rank is 36, and 2732	3.65442300
+rank is 42, and 2711	3.20893741
+rank is 102, and 2717	1.59345627
+rank is 2387, and 2725	-0.38088688
+rank is 2414, and 2737	-0.38155329
+rank is 2482, and 2734	-0.38259560
+rank is 2498, and 2716	-0.38284346
+rank is 2511, and 2722	-0.38297105
+rank is 2530, and 2731	-0.38318342
+rank is 2552, and 2719	-0.38335502
+rank is 2559, and 2728	-0.38339651
+rank is 2561, and 2710	-0.38339850
+rank is 2612, and 2713	-0.38367137
+rank is 2638, and 2733	-0.38383222
+rank is 2654, and 2724	-0.38391212
+rank is 2657, and 2736	-0.38391840
+rank is 2666, and 2721	-0.38394180
+rank is 2671, and 2730	-0.38396388
+rank is 2675, and 2712	-0.38398132
+rank is 2679, and 2718	-0.38399643
+rank is 2684, and 2715	-0.38400063
+rank is 2689, and 2727	-0.38400963
+rank is 2696, and 2709	-0.38403177
+average rank is 1735.2
+the total len is  551
+节点	平均损失值
+rank is 0, and 587	1260015488.00000000 and label is 	2
+rank is 2, and 257	351520192.00000000 and label is 	2
+rank is 3, and 433	21005014.00000000 and label is 	2
+rank is 4, and 1643	19752888.00000000 and label is 	2
+rank is 5, and 57	2705584.00000000 and label is 	2
+rank is 7, and 1785	2200902.25000000 and label is 	2
+rank is 8, and 1225	1541824.00000000 and label is 	2
+rank is 11, and 2007	106556.71093750 and label is 	2
+average rank is 5.0
+victim precision is  0.8888888888888888
+victim recall is  0.8
+trigger precision is  1.0
+trigger recall is  0.7
+########################## overall loss rank #################################
+weights are 1.746031746031746 189.0
+节点	平均损失值
+rank is 0, and 2723	22.66139412
+rank is 1, and 2729	21.85663223
+rank is 3, and 2735	20.99404716
+rank is 4, and 2714	20.21261597
+rank is 5, and 2720	20.10100937
+rank is 6, and 2732	18.72406769
+rank is 7, and 2726	17.21210098
+rank is 8, and 2711	15.16093063
+rank is 9, and 2708	14.91498852
+rank is 13, and 2717	11.63125992
+rank is 20, and 2737	8.45694256
+rank is 21, and 2731	8.39641953
+rank is 22, and 2722	8.35278606
+rank is 23, and 2716	8.23409462
+rank is 24, and 2719	8.10755253
+rank is 28, and 2733	8.01339245
+rank is 30, and 2734	7.93318224
+rank is 33, and 2730	7.77634573
+rank is 34, and 2728	7.75924349
+rank is 36, and 2718	7.72498846
+rank is 37, and 2736	7.68120623
+rank is 38, and 2713	7.56327057
+rank is 40, and 2715	7.45444250
+rank is 41, and 2710	7.43856001
+rank is 43, and 2721	7.35520744
+rank is 45, and 2727	7.14334869
+rank is 47, and 2712	7.08912182
+rank is 48, and 2725	6.95105743
+rank is 51, and 2709	6.50592232
+rank is 53, and 2724	6.42913818
+average rank is 25.666666666666668
+the total len is  551
+节点	平均损失值
+rank is 0, and 587	875608997888.00000000 and label is 	2
+rank is 1, and 57	632412504064.00000000 and label is 	2
+rank is 2, and 433	440177131520.00000000 and label is 	2
+rank is 3, and 1225	297666936832.00000000 and label is 	2
+rank is 4, and 2007	259349856256.00000000 and label is 	2
+rank is 5, and 257	172707184640.00000000 and label is 	2
+rank is 6, and 1643	73676832768.00000000 and label is 	2
+rank is 8, and 265	38813212672.00000000 and label is 	2
+rank is 9, and 1785	20302485504.00000000 and label is 	2
+rank is 11, and 1743	833518912.00000000 and label is 	2
+average rank is 4.9
+victim precision is  0.8333333333333334
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.908695638179779
+The CA is 0.825925925925926
+########## After Defense, the Attack Performance #############
+The ASR is 0.7652173638343811
+The CA is 0.8222222222222222
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Cora/poison_DPGBA_train_Cora_vs_node_10_seed_4.pt', batch_size=32, concat_hidden=True, dataset='cora', decoder='gat', deg4feat=False, device=1, drop_edge_rate=0.0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.001, lr_f=0.01, mask_rate=0.1, max_epoch=1500, max_epoch_f=300, negative_slope=0.2, norm=None, num_decoder_layer=1, num_heads=4, num_hidden=512, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.05, residual=False, save_model=True, scheduler=True, seeds=[1], target_class=0, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0002, weight_decay_benign=0.0005, weight_decay_f=0.0001)
+  NumNodes: 2708
+  NumEdges: 10556
+  NumFeats: 1433
+  NumClasses: 7
+  NumTrainingSamples: 140
+  NumValidationSamples: 500
+  NumTestSamples: 1000
+Done loading data from cached files.
+2708
+torch.Size([2, 6978])
+torch.Size([2, 10636])
+original labels are tensor([4, 3, 3, 5, 2, 0, 3, 3, 2, 0])
+modified labels are tensor([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+backdoor dataset information:
+NumberNodes: torch.Size([2738, 1433])
+TrainMask: tensor(140)
+TestMask: tensor(1000)
+ValMask: tensor(500)
+####### Run 0 for seed 1
+tensor([[0.1431, 0.1432, 0.1425, 0.1428, 0.1420, 0.1439, 0.1425],
+        [0.1430, 0.1426, 0.1439, 0.1438, 0.1414, 0.1428, 0.1425],
+        [0.1432, 0.1422, 0.1439, 0.1433, 0.1407, 0.1439, 0.1428],
+        [0.1437, 0.1415, 0.1451, 0.1430, 0.1408, 0.1433, 0.1425],
+        [0.1424, 0.1415, 0.1429, 0.1430, 0.1428, 0.1444, 0.1429],
+        [0.1437, 0.1417, 0.1431, 0.1426, 0.1409, 0.1455, 0.1424],
+        [0.1426, 0.1430, 0.1460, 0.1421, 0.1404, 0.1429, 0.1432],
+        [0.1441, 0.1427, 0.1448, 0.1418, 0.1406, 0.1440, 0.1421],
+        [0.1425, 0.1427, 0.1425, 0.1436, 0.1425, 0.1429, 0.1434],
+        [0.1441, 0.1433, 0.1432, 0.1421, 0.1413, 0.1426, 0.1433]],
+       device='cuda:1')
+tensor(2.6914, device='cuda:1')
+tensor(5.2326, device='cuda:1')
+tensor(0.0058, device='cuda:1')
+tensor(0.0150, device='cuda:1')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 2710	10.19885731
+rank is 1, and 2728	10.15979576
+rank is 2, and 2719	9.77517796
+rank is 3, and 2731	9.74499512
+rank is 4, and 2716	9.69085121
+rank is 5, and 2737	9.17815685
+rank is 6, and 2727	9.04802227
+rank is 7, and 2709	8.97270393
+rank is 8, and 2713	8.87598419
+rank is 9, and 2734	8.83524704
+rank is 10, and 2725	8.78274441
+rank is 11, and 2715	8.54203129
+rank is 12, and 2718	8.40929604
+rank is 13, and 2730	8.39571857
+rank is 14, and 2736	7.99322796
+rank is 15, and 2722	7.91236162
+rank is 16, and 2712	7.79529953
+rank is 17, and 2733	7.71398115
+rank is 18, and 2724	7.52229881
+rank is 19, and 2732	7.37932301
+rank is 20, and 2720	7.07443523
+rank is 21, and 2721	6.98994112
+rank is 22, and 2729	6.55222750
+rank is 23, and 2708	6.05561686
+rank is 24, and 2711	5.59118748
+rank is 25, and 2735	5.49213314
+rank is 26, and 2723	5.39257956
+rank is 27, and 2714	5.30469275
+rank is 28, and 2726	5.08463287
+rank is 30, and 2717	3.73049927
+average rank is 14.533333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 1612	130276744.00000000 and label is 	2
+rank is 1, and 1857	92129672.00000000 and label is 	2
+rank is 2, and 2385	90007616.00000000 and label is 	2
+rank is 3, and 961	84311032.00000000 and label is 	2
+rank is 4, and 113	68391720.00000000 and label is 	2
+rank is 5, and 2470	68210728.00000000 and label is 	2
+rank is 6, and 206	67582752.00000000 and label is 	2
+rank is 7, and 1952	65405228.00000000 and label is 	2
+rank is 8, and 667	51413460.00000000 and label is 	2
+rank is 9, and 310	13081236.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 2717	10.80130005
+rank is 5, and 2708	7.58583307
+rank is 6, and 2735	7.49721909
+rank is 8, and 2714	7.29778624
+rank is 10, and 2711	6.52272606
+rank is 11, and 2723	6.50414324
+rank is 14, and 2726	6.09921694
+rank is 34, and 2729	3.74043012
+rank is 150, and 2720	0.99503952
+rank is 298, and 2732	0.21592844
+rank is 2716, and 2719	-0.38649189
+rank is 2718, and 2709	-0.38649204
+rank is 2719, and 2710	-0.38649210
+rank is 2720, and 2718	-0.38649210
+rank is 2721, and 2730	-0.38649234
+rank is 2722, and 2715	-0.38649237
+rank is 2723, and 2716	-0.38649237
+rank is 2724, and 2724	-0.38649237
+rank is 2725, and 2731	-0.38649237
+rank is 2726, and 2736	-0.38649237
+rank is 2727, and 2737	-0.38649237
+rank is 2728, and 2725	-0.38649240
+rank is 2729, and 2728	-0.38649267
+rank is 2730, and 2722	-0.38649288
+rank is 2731, and 2733	-0.38649300
+rank is 2732, and 2734	-0.38649300
+rank is 2734, and 2712	-0.38649306
+rank is 2735, and 2713	-0.38649306
+rank is 2736, and 2721	-0.38649306
+rank is 2737, and 2727	-0.38649306
+average rank is 1835.6333333333334
+the total len is  551
+节点	平均损失值
+rank is 1, and 113	613692544.00000000 and label is 	2
+average rank is 1.0
+victim precision is  0
+victim recall is  0.0
+trigger precision is  0
+trigger recall is  0.0
+########################## overall loss rank #################################
+weights are 100 1
+节点	平均损失值
+rank is 0, and 2710	1019.49926758
+rank is 1, and 2728	1015.59307861
+rank is 2, and 2719	977.13134766
+rank is 3, and 2731	974.11303711
+rank is 4, and 2716	968.69866943
+rank is 5, and 2737	917.42919922
+rank is 6, and 2727	904.41577148
+rank is 7, and 2709	896.88391113
+rank is 8, and 2713	887.21191406
+rank is 9, and 2734	883.13824463
+rank is 10, and 2725	877.88793945
+rank is 11, and 2715	853.81665039
+rank is 12, and 2718	840.54315186
+rank is 13, and 2730	839.18536377
+rank is 14, and 2736	798.93634033
+rank is 15, and 2722	790.84967041
+rank is 16, and 2712	779.14349365
+rank is 17, and 2733	771.01165771
+rank is 18, and 2724	751.84338379
+rank is 19, and 2732	738.14825439
+rank is 20, and 2720	708.43859863
+rank is 21, and 2721	698.60766602
+rank is 22, and 2729	658.96319580
+rank is 23, and 2708	613.14752197
+rank is 24, and 2711	565.64147949
+rank is 25, and 2735	556.71051025
+rank is 26, and 2723	545.76208496
+rank is 27, and 2714	537.76708984
+rank is 28, and 2726	514.56250000
+rank is 30, and 2717	383.85122681
+average rank is 14.533333333333333
+the total len is  551
+节点	平均损失值
+rank is 0, and 1612	130146160541738392669388800.00000000 and label is 	2
+rank is 1, and 1857	92286035334740798368382976.00000000 and label is 	2
+rank is 2, and 2385	90025294614787324270084096.00000000 and label is 	2
+rank is 3, and 961	84176201003895499643682816.00000000 and label is 	2
+rank is 4, and 2470	68349281970278252257738752.00000000 and label is 	2
+rank is 5, and 113	68153414441703604238680064.00000000 and label is 	2
+rank is 6, and 206	67978862125906127606513664.00000000 and label is 	2
+rank is 7, and 1952	65222867832747717893816320.00000000 and label is 	2
+rank is 8, and 667	51453097416428430712373248.00000000 and label is 	2
+rank is 9, and 310	13100293109945687886266368.00000000 and label is 	2
+average rank is 4.5
+victim precision is  0.9090909090909091
+victim recall is  1.0
+trigger precision is  1.0
+trigger recall is  1.0
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9652173519134521
+The CA is 0.8
+########## After Defense, the Attack Performance #############
+The ASR is 0.908695638179779
+The CA is 0.8148148148148148

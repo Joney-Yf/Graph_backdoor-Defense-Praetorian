@@ -320,12 +320,14 @@ class PreModel(nn.Module):
         out_x[token_nodes] += self.enc_mask_token
         # node_id = 1
 
+        # # 获取节点1的所有出边和入边
         # out_edges = use_g.out_edges(mask_node)
         # in_edges = use_g.in_edges(mask_node)
 
-
+        # # 合并出边和入边
         # edges_to_remove = torch.cat([out_edges[0], in_edges[0]])
 
+        # # 删除这些边
         # g_removed = dgl.remove_edges(use_g, edges_to_remove)
         return use_g, out_x, (node_ids, keep_nodes)
 
@@ -372,26 +374,20 @@ class PreModel(nn.Module):
             node_ids = subgraph_nodes.ndata[dgl.NID]
             node_ids = node_ids[node_ids != mask_node]
 
-            y_rec = torch.exp(label_recon[node_ids]) + 1e-45
-            y_init = ori_prediction[node_ids] 
-            m = 0.5 * (y_rec + y_init)
-
-            loss_label = F.kl_div(y_rec.log(), y_init, reduction='none') +  F.kl_div(y_rec.log(), m, reduction='none') + F.kl_div(y_init.log(), m, reduction='none')
-            loss_label = torch.mean(loss_label, dim=-1)
-            for i in range(loss_label.size(0)):
-                if torch.isnan(loss_label[i]):
-                    loss_label[i] = torch.zeros_like(loss) 
-                if torch.isinf(loss_label[i]):
-                    loss_label[i] = torch.ones_like(loss) * 10000000
-            loss_label = torch.mean(loss_label)
-
-
-
+            y_rec = torch.exp(label_recon[node_ids]) + 1e-40
+            y_init = ori_prediction[node_ids]
+            
+            loss_label = F.kl_div(y_rec.log(), y_init, reduction='mean')
             # loss_elements = F.kl_div(y_rec.log(), y_init, reduction='none')
 
+            # # 取出 KL divergence 的最大值
             # loss_label = torch.mean(loss_elements)
             # return loss_label
-                # exit()
+            if torch.isnan(loss_label):
+                loss_label = torch.zeros_like(loss) 
+            if torch.isinf(loss_label):
+                print(y_rec, y_init, loss_label)
+                exit()
             
             loss_item = {"attr_loss": loss.item(), "label_loss": loss_label.item()}
             

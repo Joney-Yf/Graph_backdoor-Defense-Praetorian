@@ -21,7 +21,7 @@ import json
 import dgl
 import torch.nn.functional as F
 from scipy.stats import skew, kurtosis
-import time
+
 def pretrain(model, graph, feat, label,optimizer, max_epoch, device, scheduler, num_classes, lr_f, weight_decay_f, max_epoch_f, linear_prob, logger=None):
     logging.info("start training..")
     graph = graph.to(device)
@@ -52,9 +52,9 @@ def pretrain(model, graph, feat, label,optimizer, max_epoch, device, scheduler, 
 
 def victim_node_selection(old_g, x, original_len, all_loss, attack_nodes, train_idx, labels, isolated_nodes):
     alpha = 1
-    max_iters = 2  #
+    max_iters = 2  # 最大迭代次数
     g = old_g.clone()
-    all_loss = torch.sqrt(torch.exp(torch.tensor(list(all_loss.values()),device = g.device))).pow(3)
+    all_loss = torch.sqrt(torch.exp(torch.tensor(list(all_loss.values()),device = g.device))).pow(9)
     g.ndata['feat'] = all_loss
     g = g.remove_self_loop()
     all_src, all_dst = g.edges()
@@ -78,6 +78,7 @@ def victim_node_selection(old_g, x, original_len, all_loss, attack_nodes, train_
     train_idx = train_idx.tolist()
     attack_nodes = attack_nodes.tolist()
     # src, dst= g.in_edges(1556)
+    # print("入度邻居的源节点:", src)
     # exit()
     print('the total len is ', len(train_idx))
     for i, value in enumerate(g.ndata['feat']):
@@ -87,10 +88,11 @@ def victim_node_selection(old_g, x, original_len, all_loss, attack_nodes, train_
     attack = {}
     for i in range(original_len,original_len+10000):
         attack[i] = 0
+    # 输出结果
     rank = []
     selected_nodes = []
     failed_count = 0
-    print("node\taverage")
+    print("节点\t平均损失值")
     target_label = 0
     threshold = 0
     for i, (node, avg_loss) in tqdm(enumerate(sorted_nodes)):
@@ -173,7 +175,7 @@ def node_rank(old_g, x,original_len, all_loss, attack_nodes, train_idx):
     rank = []
     selected_nodes = []
     failed_count = 0
-    print("node\taverage")
+    print("节点\t平均损失值")
     for i, (node, avg_loss) in tqdm(enumerate(sorted_nodes)):
         if node in attack:
             print(f"rank is {i}, and {node}\t{avg_loss:.8f}")
@@ -232,6 +234,7 @@ def victim_and_trigger_nodes_detection(args):
             scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=scheduler)
         else:
             scheduler = None
+            
         x = graph.ndata["feat"]
         y = graph.ndata["label"]
         if not load_model:
@@ -284,9 +287,8 @@ def victim_and_trigger_nodes_detection(args):
             file_name = args.backdoor_train_file.split('/')[-1]
             with open('loss_dict_{}.json'.format(file_name), 'w', encoding='utf-8') as f:
                 json.dump(save_loss_dict, f, ensure_ascii=False, indent=4)
-            
 
-        
+
         attr_loss = torch.tensor(list(attr_loss_valid.values()), device = x.device)
         attr_std = attr_loss.std()
         attr_mean = attr_loss.mean()
@@ -305,8 +307,9 @@ def victim_and_trigger_nodes_detection(args):
             data = np.asarray(data)
             n = len(data)
             s = skew(data)
-            k = kurtosis(data, fisher=True)  # fisher=True =>0
+            k = kurtosis(data, fisher=True)  # fisher=True => 正态分布的峰度为0
 
+            # 避免在极小样本量时出现除0错误或无意义结果
             if n < 4:
                 return np.nan
 
@@ -378,6 +381,7 @@ def victim_and_trigger_nodes_detection(args):
             node_with_loss[i] =  w_i * attr_loss_valid[i] +  label_loss_valid[i] 
         node_rank(graph, x,original_len,node_with_loss, attack_nodes,train_idx)
         selected_nodes, trigger_selection, target_label_overall = victim_node_selection(graph, x,original_len,node_with_loss, attack_nodes, train_idx, y, isolated_nodes)
+
         # print('########################## victim node selection #################################')
         # selected_nodes, trigger_selection = victim_node_selection(graph, x,original_len,node_with_loss, attack_nodes, train_idx, y, isolated_nodes)
     
@@ -391,7 +395,6 @@ def defense(args):
     backdoor_test_file = backdoor_train_file.replace('train', 'test')
     if 'DPGBA' in backdoor_train_file:
         args.target_class=2
-
 
     victim_nodes, trigger_selection, benign_graph = victim_and_trigger_nodes_detection(args)
 

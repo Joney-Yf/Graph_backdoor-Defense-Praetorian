@@ -1,0 +1,170 @@
+# PRAETORIAN
+
+Official PyTorch/DGL implementation of
+
+> **Trapping Attacker in Dilemma: Examining Internal Correlations and External Influences of Trigger for Defending GNN Backdoors**
+> Fan Yang, Binyan Xu, Di Tang, Kehuan Zhang
+> *Advances in Neural Information Processing Systems (NeurIPS 2026)*
+
+**[[Paper (arXiv)]](https://arxiv.org/abs/2605.08278)** · [[OpenReview]](https://openreview.net/forum?id=7xWSWpsU5J) · [[NeurIPS 2026 page]](https://neurips.cc/virtual/2026/poster/155149)
+
+This repository releases the **single-target-label** setting of the paper: the full PRAETORIAN defense pipeline, the poisoned benchmark datasets for four representative node-classification backdoor attacks (SBA, UGBA, GTA, DPGBA) on Cora and PubMed, and the raw logs of the reported experiments.
+
+## Overview
+
+GNN backdoor defenses that inspect specific subgraph patterns or node features can be circumvented by adaptive attackers. PRAETORIAN instead targets *intrinsic requirements* of an effective GNN backdoor: flipping a victim node's prediction requires substantial influence, so an attacker must either inject many trigger nodes or rely on a small set of highly influential ones. PRAETORIAN
+
+1. analyzes **internal correlations** within candidate trigger subgraphs to detect abnormally large injected structures, and
+2. quantifies **external node influence** to identify triggers with disproportionate impact,
+
+then removes the detected trigger structure and adversarially unlearns the victims during surrogate training. Across evaluations, PRAETORIAN reduces the average attack success rate (ASR) to **0.55%** with only a **0.68%** drop in clean accuracy (CA), while state-of-the-art defenses leave ASR ≥ 20% and a CA drop ≥ 3% under the same conditions; adaptive attackers are forced into an unfavorable efficacy–detectability trade-off (ASR ≥ 80% only with > 10% CA drop, or ASR capped at 18.1%).
+
+The defense is built on a GraphMAE-style masked autoencoding backbone (GAT encoder/decoder with the scaled cosine error loss) whose per-node reconstruction losses expose both signals.
+
+## News
+
+- **[2026-12]** v1.0.0 — full release of the single-label pipeline: defense & evaluation code, poisoned benchmark datasets (Cora & PubMed, 4 attacks × 5 seeds), and curated experiment logs.
+
+## Installation
+
+```bash
+git clone https://github.com/Joney-Yf/Graph_backdoor-Defense-Praetorian.git
+cd Graph_backdoor-Defense-Praetorian
+pip install -r requirements.txt
+```
+
+Requirements: Python ≥ 3.8 with a CUDA GPU. Core dependencies are `torch`, `dgl` (CUDA build) and `torch_geometric`. PRAETORIAN was tested with Python 3.8/3.9, PyTorch 1.12–1.13 and DGL 0.9.x on CUDA 11.x; see the [DGL docs](https://www.dgl.ai/pages/start.html) for the wheel matching your CUDA version. `deeprobust` and `torch_sparse` are only needed for the optional GNNGuard / RobustGCN baseline models.
+
+The first run on each dataset downloads the clean Cora/PubMed citation graphs through the standard DGL dataset loader automatically.
+
+## Datasets
+
+The pre-generated poisoned benchmark datasets are distributed as release assets (they do not live in the git tree):
+
+| Archive | Contents | Size |
+|---|---|---|
+| `praetorian_cora_datasets.tar.gz` | `Cora/` — 40 files, 4 attacks × 5 seeds × train/test | 76 MB |
+| `praetorian_pubmed_datasets.tar.gz` | `Pubmed/` — 40 files, 4 attacks × 5 seeds × train/test | 340 MB |
+
+File naming convention:
+
+```
+poison_{ATTACK}_{train|test}_{DATASET}_vs_node_{V}_seed_{S}.pt
+```
+
+- `ATTACK ∈ {SBA, UGBA, GTA, DPGBA}` — subgraph backdoor attack [Zhang *et al.*, 2021], UGBA [Dai *et al.*, 2024], GTA [Xi *et al.*, 2021], and the clean-label/label-conserving DPGBA variant
+- `V` — number of victim nodes in the training graph (10 for Cora, 40 for PubMed)
+- `S` — data-generation seed, 0–4
+
+Each `.pt` file is a tuple with the poisoned graph, features, labels, split indices and attack-node indices, produced under the attack protocols of the cited papers. Download and unpack with:
+
+```bash
+bash scripts/download_datasets.sh
+```
+
+which creates `./Cora/` and `./Pubmed/` at the repository root.
+
+## Quick start
+
+Defend against all four attacks on Cora (main-table setting; ~30–60 min per attack on a single GPU):
+
+```bash
+bash cora_defense.sh      # results are appended to {ATTACK}_Cora_defense.log
+```
+
+or on PubMed:
+
+```bash
+bash pubmed_defense.sh    # results are appended to {ATTACK}_Pubmed_defense.log
+```
+
+Each run prints, for every seed:
+
+- the victim/trigger detection precision and recall of both internal-correlation and external-influence rankings,
+- attack success rate (ASR) and clean accuracy (CA) of a surrogate GCN trained on the poisoned graph **before** defense,
+- ASR/CA **after** PRAETORIAN's adversarial unlearning and trigger-edge filtering.
+
+Summarize a log into mean metrics with:
+
+```bash
+python ASR_CA_extract.py --log_file SBA_Cora_defense.log
+```
+
+`ASR_CA_extract_Intra.py` / `ASR_CA_extract_Eternal.py` parse the same logs but read the internal-only / external-only ranking sections (the component ablations). See `scripts/` for the top-k filtering sweep used in the hyperparameter study.
+
+The exact arguments of every reported run (including per-run training seeds) are recorded in the `Namespace(...)` header of the corresponding log under `results/`.
+
+## Reproducing the paper
+
+| Experiment | Run | Logs |
+|---|---|---|
+| Main defense results | `cora_defense.sh`, `pubmed_defense.sh` | `results/main/` |
+| Surrogate model variants (GCN/GIN) | `--test_model` | `results/surrogate_models/` |
+| Unlearning / trigger-filtering components | — | `results/defense_components/` |
+| Internal-only vs external-only vs fixed weights | — | `results/component_analysis/` |
+| Baseline defenses & no-defense comparison | — | `results/baseline_comparison/` |
+| Top-k filter sweep (`k_hop` ∈ {1,3,5,7,10,15}) | `scripts/pubmed_filter_topk_sweep.sh` | `results/filter_top_k/` |
+| Clean-label attacks (trigger size / victim count) | — | `results/clean_label/` |
+| Adaptive attacks | — | `results/adaptive_attacks/` |
+| Independent supplementary runs | — | `results/supplementary_runs/` |
+| Weak-attacker → strong-attacker transfer | — | `results/transfer_weak_strong/` |
+| Other datasets (ogbn-arxiv, logs only) | — | `results/other_datasets/` |
+| Per-node loss dumps (re-analyze rankings without retraining) | — | `results/loss_dicts/` |
+
+## Repository structure
+
+```
+├── defense.py                  # PRAETORIAN: training, detection, unlearning, ASR/CA evaluation
+├── ASR_CA_extract.py           # log parser (full method)
+├── ASR_CA_extract_Intra.py     # log parser (internal correlation only)
+├── ASR_CA_extract_Eternal.py   # log parser (external influence only)
+├── cora_defense.sh             # one-command reproduction, Cora
+├── pubmed_defense.sh           # one-command reproduction, PubMed
+├── configs.yml                 # per-dataset GraphMAE hyperparameters
+├── graphmae/                   # masked-autoencoding backbone (models, dataset loading)
+├── benign_models/              # surrogate/baseline GNNs (GCN, GAT, GIN, SAGE, GNNGuard, RobustGCN) + GTA attack
+├── scripts/                    # dataset download & metric extraction helpers
+├── results/                    # curated logs and per-node loss dumps of reported experiments
+├── Cora/ · Pubmed/             # poisoned datasets (via scripts/download_datasets.sh)
+└── utils.py
+```
+
+## Citation
+
+If you find this useful, please cite:
+
+```bibtex
+@inproceedings{yang2026praetorian,
+  title     = {Trapping Attacker in Dilemma: Examining Internal Correlations and External Influences of Trigger for Defending GNN Backdoors},
+  author    = {Yang, Fan and Xu, Binyan and Tang, Di and Zhang, Kehuan},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}
+```
+
+## Acknowledgments
+
+This implementation builds on [GraphMAE](https://github.com/THUDM/GraphMAE) (THUDM) for the self-supervised backbone, and evaluates against attack protocols and baselines from the SBA, UGBA, GTA and DPGBA attack papers, [GNNGuard](https://github.com/dswell/GNNGuard) and [DeepRobust](https://github.com/DSE-MSU/DeepRobust). We thank their authors for open-sourcing their work.
+
+## License
+
+This repository is released under the MIT License (see [LICENSE](LICENSE)), which retains the original THUDM/GraphMAE notice for the derived components. Third-party datasets, libraries, and implementations remain under their own licenses and terms.
+
+### Third-party datasets and license / terms status
+
+The following public datasets are used only for academic benchmarking and reproducibility. Please cite the original dataset papers/sources when using this repository.
+
+| Dataset | Source used in this package | Citation / credit | License or terms status |
+|---|---|---|---|
+| Cora | LINQS citation-network benchmark, also available through common GNN dataset loaders | McCallum et al., *Automating the Construction of Internet Portals with Machine Learning*, 2000 | Publicly available; no explicit dataset license found in the original release metadata. Used as a standard academic benchmark with citation of the original source. |
+| PubMed / PubMed Diabetes | LINQS PubMed Diabetes citation-network benchmark | Sen et al., *Collective Classification in Network Data*, 2008 | Publicly available; no explicit dataset license found in the original release metadata. Used as a standard academic benchmark with citation of the original source. |
+| OGB-arxiv / ogbn-arxiv (logs only) | Open Graph Benchmark node-property prediction dataset | Hu et al., *Open Graph Benchmark: Datasets for Machine Learning on Graphs*, 2021 | ODC-BY; users should follow the OGB terms and attribution requirements. |
+| Flickr (not bundled) | GraphSAINT benchmark via DGL/PyG loaders | Zeng et al., *GraphSAINT*, 2020 | MIT-licensed repository; original Flickr content remains subject to its owners' licenses. |
+
+### Dataset handling policy
+
+- We use public benchmark data only for research and reproducibility.
+- We do not claim ownership of third-party datasets.
+- We do not use private, scraped, or human-subject data collected by the authors.
+- For datasets whose original release does not clearly state a license, we report that status explicitly and rely on the original public benchmark source and academic citation practice.
+- If redistribution terms are unclear for a downstream use case, download the dataset directly from the original source and comply with the original provider's terms.

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+
+# model weights & datasets (distributed via GitHub Releases)
+*.pt
+*.pth
+*.npy
+checkpoint.pt
+*.tar.gz
+
+# run outputs
+*.log
+!results/**/*.log
+logging_data/

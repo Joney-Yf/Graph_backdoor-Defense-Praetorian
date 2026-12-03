@@ -1,5 +1,14 @@
+# Core (tested with Python 3.8/3.9, CUDA 11.x)
+torch>=1.12
+dgl>=0.9
+torch_geometric
+scikit-learn
+scipy
 pyyaml
 tqdm
 tensorboardX
-scikit-learn
 ogb
+
+# Only needed for the optional GNNGuard / RobustGCN baseline models
+# deeprobust
+# torch_sparse

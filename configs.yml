@@ -99,7 +99,7 @@ ogbn-arxiv:
   lr_f: 0.01
   # num_hidden: 1024
   num_heads: 4
-  # weight_decay: 1e-5
+  weight_decay: 1e-5
   weight_decay_f: 5e-4
   # max_epoch: 1000
   max_epoch_f: 600
@@ -113,7 +113,7 @@ ogbn-arxiv:
   attn_drop: 0.1
   linear_prob: True
   loss_fn: sce
-  # replace_rate: 0.0
+  replace_rate: 0.0
   alpha_l: 3 # 2
   scheduler: True
   norm: layernorm

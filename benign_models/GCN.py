@@ -141,15 +141,17 @@ class GCN(nn.Module):
             self.train()
             optimizer.zero_grad()
             
+            # 第一次前向传播(无扰动)
             # mask trigger node
             
 
             output = self.forward(self.features, filtered_poison_edge_index, filtered_poison_edge_weights)
             
-
+                        
+            # 基础训练loss（非victim训练节点）
             loss_train_main = F.nll_loss(output[idx1], labels[idx1])
             
-
+            # victim节点正则，统一分布策略
             # victim_output = output[idx2]
             # uniform_dist = torch.ones_like(victim_output) / victim_output.size(1)
             # loss_victim_reg = F.kl_div(F.log_softmax(victim_output, dim=1), 
@@ -160,11 +162,11 @@ class GCN(nn.Module):
             target_probs = probs[range(len(idx2)), torch.tensor([labels[idx2[0]]]*len(idx2), device=idx2.device)]
             loss_victim_reg = torch.mean(target_probs)  
             
-
+            # # 对抗扰动计算：只在对抗步骤临时对features开启梯度
             # self.features.requires_grad = True
             # output_adv = self.forward(self.features, self.edge_index, self.edge_weight)
             # loss_adv = F.nll_loss(output_adv[idx1], labels[idx1])
-            # loss_adv.backward(retain_graph=True) 
+            # loss_adv.backward(retain_graph=True)  # 对features求梯度，用于生成扰动
             
             # grad = self.features.grad.clone().detach()
             # self.features.requires_grad = False
@@ -175,10 +177,10 @@ class GCN(nn.Module):
             # output_perturbed = self.forward(self.features + perturb, self.edge_index, self.edge_weight)
             # loss_adv_perturb = F.nll_loss(output_perturbed[idx1], labels[idx1])
             
-
+            # 综合loss
             total_loss = loss_train_main +0.75 * loss_victim_reg 
             
-
+            # 反向传播并更新
             # optimizer.zero_grad()
             total_loss.backward()
             optimizer.step()
