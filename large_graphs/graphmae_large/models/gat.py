@@ -5,7 +5,7 @@ from dgl.ops import edge_softmax
 import dgl.function as fn
 from dgl.utils import expand_as_pair
 import torch.nn.functional as F
-from graphmae.utils import create_activation
+from graphmae_large.utils import create_activation
 
 
 class GAT(nn.Module):

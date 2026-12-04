@@ -10,7 +10,7 @@ from .gat import GAT
 from .gcn import GCN
 from .dot_gat import DotGAT
 from .loss_func import sce_loss
-from graphmae.utils import create_norm, drop_edge
+from graphmae_large.utils import create_norm, drop_edge
 import dgl
 import torch.nn.functional as F
 
