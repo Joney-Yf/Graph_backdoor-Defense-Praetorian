@@ -19,6 +19,15 @@ and `arxiv_defense.sh`.
 - `benign_models/` — surrogate models revision used by the large-graph runs
 - `configs.yml` — per-dataset configs (Flickr / ogbn-arxiv blocks differ from the root file)
 
+## Per-node loss caches
+
+Scoring every node of a large graph requires one forward pass per node, so the
+reported runs reuse cached per-node losses. The caches for the reported runs
+ship in `../results/loss_dicts/` and `defense.py` picks them up automatically
+(watching the current directory first). If no cache exists for a given poisoned
+dataset, the losses are computed from scratch and cached to
+`loss_dict_{file}.pt.json` in the current directory for later reuse.
+
 ## Direct usage
 
 Run from this directory (data archives unpacked at the repository root):

@@ -22,6 +22,7 @@ import dgl
 import torch.nn.functional as F
 from scipy.stats import skew, kurtosis
 import time
+import os
 
 def pretrain(model, graph, feat, label,optimizer, max_epoch, device, scheduler, num_classes, lr_f, weight_decay_f, max_epoch_f, linear_prob, logger=None):
     logging.info("start training..")
@@ -364,43 +365,57 @@ def victim_and_trigger_nodes_detection(args):
         calculate_both_score_time_begin = time.time()
         x = graph.ndata["feat"]
         y = graph.ndata["label"]
-        # if not load_model:
-        #     model = pretrain(model, graph, x, y, optimizer, max_epoch, device, scheduler, num_classes, lr_f, weight_decay_f, max_epoch_f, linear_prob, logger)
-        #     model = model.cpu()
+        if not load_model:
+            model = pretrain(model, graph, x, y, optimizer, max_epoch, device, scheduler, num_classes, lr_f, weight_decay_f, max_epoch_f, linear_prob, logger)
+        else:
+            logging.info("Loading Model ... ")
+            model.load_state_dict(torch.load("checkpoint.pt"))
+        if save_model:
+            logging.info("Saving Model ...")
+            torch.save(model.state_dict(), "checkpoint.pt")
 
-        # if load_model:
-        #     logging.info("Loading Model ... ")
-        #     model.load_state_dict(torch.load("checkpoint.pt"))
-        # if save_model:
-        #     logging.info("Saveing Model ...")
-        #     torch.save(model.state_dict(), "checkpoint.pt")
-        
-        # model = model.to(device)
-        # model.eval()
+        model = model.to(device)
+        model.eval()
         x = x.to(device)
         graph = graph.to(device)
         y = graph.ndata['label'].to(device)
-        # rep, all_hidden = model.embed(graph, x)
-        # rep, label_all_hidden = model.embed_for_label_prediction(graph, x)
-        # ori_prediction =  torch.exp(model.get_label_prediction(graph,x))
-        # print(torch.exp(model.get_label_prediction(graph,x)[attack_nodes]))
+        rep, all_hidden = model.embed(graph, x)
+        rep, label_all_hidden = model.embed_for_label_prediction(graph, x)
+        ori_prediction =  torch.exp(model.get_label_prediction(graph,x))
         attr_loss_valid = {}
         label_loss_valid = {}
         tmp_g = graph.clone()
         # tmp_g = tmp_g.remove_self_loop()
         in_degrees = tmp_g.in_degrees()
-        out_degrees = tmp_g.out_degrees() 
+        out_degrees = tmp_g.out_degrees()
         save_loss_dict = {}
         isolated = (in_degrees == 1) & (out_degrees == 1)
         isolated_nodes = set(torch.nonzero(isolated).squeeze().tolist())
         if isinstance(isolated_nodes, int):
             isolated_nodes = set([isolated_nodes])
-        # with torch.no_grad():
-        #     for mask_node in tqdm(range(len(x))):
-        #         if mask_node in isolated_nodes:
-        #             continue
-        #         else:
-        #             loss_dict = get_anomalous_score_with_only_necessary_operations(model, all_hidden, label_all_hidden, x, graph, y, mask_node,ori_prediction)
+        # Per-node losses: reuse the shipped cache (results/loss_dicts/) when
+        # available so the reported rankings are reproduced exactly; otherwise
+        # compute them from scratch (slow on large graphs) and cache to disk.
+        file_name = args.backdoor_train_file.split('/')[-1]
+        loss_cache = 'loss_dict_{}.json'.format(file_name)
+        if not os.path.exists(loss_cache):
+            _repo_cache = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'loss_dicts', loss_cache)
+            if os.path.exists(_repo_cache):
+                loss_cache = _repo_cache
+        if os.path.exists(loss_cache):
+            logging.info("Loading cached per-node losses from {}".format(loss_cache))
+            with open(loss_cache, 'r', encoding='utf-8') as f:
+                save_loss_dict = json.load(f)
+        else:
+            logging.info("No cached per-node losses for {}; computing from scratch...".format(file_name))
+            with torch.no_grad():
+                for mask_node in tqdm(range(len(x))):
+                    if mask_node in isolated_nodes:
+                        continue
+                    save_loss_dict[str(mask_node)] = get_anomalous_score_with_only_necessary_operations(model, all_hidden, label_all_hidden, x, graph, y, mask_node, ori_prediction)
+            with open('loss_dict_{}.json'.format(file_name), 'w', encoding='utf-8') as f:
+                json.dump(save_loss_dict, f, ensure_ascii=False, indent=4)
+        print(save_loss_dict.keys())
         #         in_d = in_degrees[mask_node].item()
         #         out_d = out_degrees[mask_node].item()
         #         if in_d > 0:
@@ -420,10 +435,6 @@ def victim_and_trigger_nodes_detection(args):
         #     file_name = args.backdoor_train_file.split('/')[-1]
         #     with open('loss_dict_{}.json'.format(file_name), 'w', encoding='utf-8') as f:
         #         json.dump(save_loss_dict, f, ensure_ascii=False, indent=4)
-        file_name = args.backdoor_train_file.split('/')[-1]
-        with open('loss_dict_{}.json'.format(file_name), 'r', encoding='utf-8') as f:
-            save_loss_dict = json.load(f)
-        print(save_loss_dict.keys())
         with torch.no_grad():
             for mask_node in tqdm(range(len(x))):
                 if mask_node in isolated_nodes:

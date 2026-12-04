@@ -87,7 +87,11 @@ def load_dataset(dataset_name,backdoor_file):
         padding2 = torch.zeros(len(x)-original_len,dtype=torch.int, device=graph.device) + labels[attack][0]
         padding3 = torch.randint(0, 7, (len(x)-original_len,), dtype=torch.int,device=graph.device)
         backdoor_g = dgl.graph((edge_index[0], edge_index[1]), num_nodes=len(x))
-        backdoor_g.ndata['feat'] = scale_feats(x) 
+        # Keep the poisoned features raw: the clean ogbn-arxiv features are used
+        # as downloaded (scale_feats is commented out on the clean side above),
+        # and the shipped poison files store those same raw features. Scaling
+        # here would break the sanity-check asserts below.
+        backdoor_g.ndata['feat'] = x
         assert torch.equal(graph.ndata['feat'], backdoor_g.ndata['feat'][:original_len])
         assert torch.allclose(graph.ndata['feat'], backdoor_g.ndata['feat'][:original_len], atol=1e-8)
         print('original labels are', graph.ndata['label'][attack])
