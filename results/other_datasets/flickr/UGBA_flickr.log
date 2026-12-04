@@ -1,0 +1,3830 @@
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Flickr/poison_UGBA_train_Flickr_vs_node_160_seed_0_trigger_size_3.pt', batch_size=32, concat_hidden=True, dataset='flickr', decoder='gat', deg4feat=False, device=0, drop_edge_rate=0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.0015, lr_f=0.01, mask_rate=0.1, max_epoch=2000, max_epoch_f=600, negative_slope=0.2, norm='layernorm', num_decoder_layer=1, num_heads=4, num_hidden=1024, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.0, residual=False, save_model=True, scheduler=True, seeds=[456], target_class=6, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0001, weight_decay_benign=0.0005, weight_decay_f=0.0005)
+89250
+torch.Size([2, 577722])
+tensor([[0.0000, 0.0023, 0.0023,  ..., 0.0000, 0.0069, 0.0000],
+        [0.0038, 0.0038, 0.0000,  ..., 0.0000, 0.0077, 0.0019],
+        [0.0000, 0.0000, 0.0104,  ..., 0.0000, 0.0000, 0.0078],
+        ...,
+        [0.0088, 0.0015, 0.0015,  ..., 0.0088, 0.0015, 0.0015],
+        [0.0094, 0.0000, 0.0019,  ..., 0.0019, 0.0000, 0.0000],
+        [0.0000, 0.0000, 0.0000,  ..., 0.0032, 0.0000, 0.0000]])
+tensor([[0.0000, 0.0023, 0.0023,  ..., 0.0000, 0.0069, 0.0000],
+        [0.0038, 0.0038, 0.0000,  ..., 0.0000, 0.0077, 0.0019],
+        [0.0000, 0.0000, 0.0104,  ..., 0.0000, 0.0000, 0.0078],
+        ...,
+        [0.0088, 0.0015, 0.0015,  ..., 0.0088, 0.0015, 0.0015],
+        [0.0094, 0.0000, 0.0019,  ..., 0.0019, 0.0000, 0.0000],
+        [0.0000, 0.0000, 0.0000,  ..., 0.0032, 0.0000, 0.0000]])
+89730
+original labels are tensor([6, 6, 6, 6, 6, 6, 6, 6, 3, 6, 2, 0, 6, 6, 6, 6, 1, 6, 6, 6, 6, 4, 6, 1,
+        1, 6, 0, 6, 6, 6, 6, 6, 6, 1, 0, 6, 6, 4, 6, 3, 4, 4, 4, 2, 6, 4, 1, 6,
+        6, 6, 2, 4, 4, 6, 4, 3, 3, 6, 6, 6, 1, 6, 6, 6, 6, 6, 6, 0, 6, 6, 6, 6,
+        4, 0, 6, 1, 6, 6, 6, 6, 6, 6, 0, 4, 6, 4, 4, 6, 1, 1, 6, 6, 6, 6, 0, 6,
+        6, 4, 2, 6, 4, 1, 6, 6, 4, 6, 1, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+        2, 6, 6, 6, 2, 6, 6, 4, 6, 6, 6, 6, 4, 2, 4, 2, 6, 6, 6, 3, 6, 0, 3, 6,
+        4, 6, 5, 6, 6, 3, 6, 6, 6, 6, 6, 6, 4, 3, 0, 3])
+modified labels are tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+backdoor dataset information:
+NumberNodes: torch.Size([89730, 500])
+TrainMask: tensor(81, dtype=torch.uint8)
+TestMask: tensor(41, dtype=torch.uint8)
+ValMask: tensor(40, dtype=torch.uint8)
+####### Run 0 for seed 456
+tensor([[0.9233, 0.0136, 0.0101,  ..., 0.0099, 0.0184, 0.0134],
+        [0.9232, 0.0146, 0.0108,  ..., 0.0102, 0.0178, 0.0126],
+        [0.9230, 0.0147, 0.0116,  ..., 0.0099, 0.0174, 0.0129],
+        ...,
+        [0.9259, 0.0127, 0.0108,  ..., 0.0124, 0.0149, 0.0132],
+        [0.9239, 0.0128, 0.0110,  ..., 0.0111, 0.0176, 0.0122],
+        [0.9243, 0.0131, 0.0099,  ..., 0.0106, 0.0167, 0.0132]],
+       device='cuda:0')
+====================================================================================================
+Time cost of calculating both score is 2806.6540286540985
+====================================================================================================
+tensor(99.6538, device='cuda:0')
+tensor(4782.3438, device='cuda:0')
+tensor(8.8118e-05, device='cuda:0')
+tensor(0.0004, device='cuda:0')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 89590	128.65483093
+rank is 1, and 89290	124.09071350
+rank is 2, and 89305	117.45045471
+rank is 3, and 89591	72.30276489
+rank is 4, and 89306	63.71571350
+rank is 5, and 89291	56.40476227
+rank is 6, and 89347	54.42263031
+rank is 7, and 89348	38.30126572
+rank is 8, and 89608	35.54850006
+rank is 9, and 89699	24.41947556
+rank is 10, and 89662	22.76116371
+rank is 11, and 89416	22.62491989
+rank is 12, and 89719	22.52840996
+rank is 13, and 89708	21.47074127
+rank is 14, and 89422	20.88949013
+rank is 15, and 89698	20.42654037
+rank is 16, and 89609	18.03784561
+rank is 17, and 89707	16.09803391
+rank is 18, and 89630	14.91821003
+rank is 19, and 89720	14.68028259
+rank is 20, and 89297	14.67290115
+rank is 21, and 89573	14.60861206
+rank is 22, and 89423	13.49051285
+rank is 23, and 89281	13.35209465
+rank is 24, and 89417	12.31797791
+rank is 25, and 89296	12.25886059
+rank is 26, and 89282	12.04775238
+rank is 27, and 89572	11.90928078
+rank is 28, and 89629	11.08708668
+rank is 29, and 89663	11.04214668
+rank is 30, and 89626	10.94549656
+rank is 31, and 89339	10.69013309
+rank is 32, and 89299	8.99122143
+rank is 33, and 89338	8.96124840
+rank is 34, and 89674	8.44091988
+rank is 35, and 89627	8.36823177
+rank is 36, and 89554	8.18556118
+rank is 37, and 89321	7.79159117
+rank is 38, and 89287	7.79059029
+rank is 39, and 89288	7.63588333
+rank is 40, and 89597	7.56625271
+rank is 41, and 89675	7.53515720
+rank is 42, and 89596	7.52655268
+rank is 43, and 89555	7.50199366
+rank is 44, and 89509	7.03354311
+rank is 45, and 89593	6.64553976
+rank is 46, and 89320	6.34811258
+rank is 47, and 89300	5.78255177
+rank is 48, and 89618	5.63989496
+rank is 49, and 89392	5.39197397
+rank is 50, and 89510	5.23013258
+rank is 51, and 89351	4.71105480
+rank is 52, and 89341	4.51133919
+rank is 53, and 89393	4.49588728
+rank is 54, and 89350	4.41723585
+rank is 55, and 89342	4.37460184
+rank is 56, and 89429	4.29111814
+rank is 57, and 89407	4.14129591
+rank is 58, and 89263	4.13021040
+rank is 59, and 89594	3.85319614
+rank is 60, and 89525	3.64564514
+rank is 61, and 89474	3.63788748
+rank is 62, and 89470	3.59681153
+rank is 63, and 89617	3.59613729
+rank is 64, and 89503	3.56883669
+rank is 65, and 89447	3.41676831
+rank is 66, and 89264	3.23680902
+rank is 67, and 89488	3.22218871
+rank is 68, and 89408	3.18105221
+rank is 69, and 89329	3.12586045
+rank is 70, and 89504	3.08493066
+rank is 71, and 89524	2.95438433
+rank is 72, and 89729	2.88803101
+rank is 73, and 89428	2.83351064
+rank is 74, and 89659	2.81691575
+rank is 75, and 89473	2.81240678
+rank is 76, and 89435	2.75888658
+rank is 77, and 89641	2.69916964
+rank is 78, and 89566	2.63162327
+rank is 79, and 89489	2.60735536
+rank is 80, and 89660	2.47906542
+rank is 81, and 89330	2.47820258
+rank is 82, and 89615	2.46815085
+rank is 83, and 89471	2.43146300
+rank is 84, and 89680	2.43127441
+rank is 85, and 89389	2.39155841
+rank is 86, and 89399	2.35005307
+rank is 87, and 89309	2.34502029
+rank is 88, and 89482	2.29510641
+rank is 89, and 89446	2.27001643
+rank is 90, and 89551	2.17548776
+rank is 91, and 89642	2.16845870
+rank is 92, and 89483	2.08532023
+rank is 93, and 89324	2.06275415
+rank is 94, and 89494	2.02811193
+rank is 95, and 89728	2.02483606
+rank is 96, and 89434	1.96644676
+rank is 97, and 89567	1.91027665
+rank is 98, and 89354	1.85357821
+rank is 99, and 89398	1.80758893
+rank is 100, and 89614	1.77637899
+rank is 101, and 89315	1.76408565
+rank is 102, and 89569	1.73938167
+rank is 103, and 89570	1.70083714
+rank is 104, and 89468	1.69496834
+rank is 105, and 89681	1.67445636
+rank is 106, and 89308	1.67362034
+rank is 107, and 89612	1.66344023
+rank is 108, and 89390	1.62195742
+rank is 109, and 89467	1.60161400
+rank is 110, and 89695	1.55626631
+rank is 111, and 89362	1.53865802
+rank is 112, and 89353	1.52919638
+rank is 113, and 89672	1.51780653
+rank is 114, and 89294	1.51333177
+rank is 115, and 89267	1.50655472
+rank is 116, and 89495	1.46962535
+rank is 117, and 89363	1.41903806
+rank is 118, and 89380	1.41037738
+rank is 119, and 89552	1.40552115
+rank is 120, and 89314	1.36720586
+rank is 121, and 89279	1.33802474
+rank is 122, and 89506	1.32298589
+rank is 123, and 89323	1.32166958
+rank is 124, and 89537	1.28848708
+rank is 125, and 89444	1.27556753
+rank is 126, and 89284	1.27008355
+rank is 127, and 89611	1.26465690
+rank is 128, and 89530	1.24118364
+rank is 129, and 89507	1.23450363
+rank is 130, and 89671	1.19006622
+rank is 131, and 89696	1.13865268
+rank is 132, and 89255	1.11745203
+rank is 133, and 89455	1.11452472
+rank is 134, and 89501	1.11187208
+rank is 135, and 89516	1.10266733
+rank is 136, and 89381	1.08753633
+rank is 137, and 89293	1.06076419
+rank is 138, and 89266	1.04400265
+rank is 139, and 89431	1.03538597
+rank is 140, and 89344	1.02095938
+rank is 141, and 89414	1.01315343
+rank is 142, and 89432	0.98038733
+rank is 143, and 89443	0.95081884
+rank is 144, and 89519	0.94425154
+rank is 145, and 89285	0.94388956
+rank is 146, and 89395	0.93202585
+rank is 147, and 89587	0.92702872
+rank is 148, and 89536	0.91206545
+rank is 149, and 89531	0.91149122
+rank is 150, and 89548	0.90894800
+rank is 151, and 89311	0.90760255
+rank is 152, and 89312	0.90528911
+rank is 153, and 89278	0.88963073
+rank is 154, and 89486	0.88332939
+rank is 155, and 89515	0.88063669
+rank is 156, and 89456	0.86612159
+rank is 157, and 89345	0.86127120
+rank is 158, and 89722	0.84965062
+rank is 159, and 89413	0.79156411
+rank is 160, and 89258	0.75823981
+rank is 161, and 89396	0.73529458
+rank is 162, and 89500	0.73345417
+rank is 163, and 89639	0.72704816
+rank is 164, and 89261	0.72341126
+rank is 165, and 89669	0.72319627
+rank is 166, and 89254	0.72318858
+rank is 167, and 89563	0.72061497
+rank is 168, and 89723	0.72013640
+rank is 169, and 89638	0.71127713
+rank is 170, and 89518	0.69956702
+rank is 171, and 89588	0.68911165
+rank is 172, and 89564	0.67346257
+rank is 173, and 89332	0.65922946
+rank is 174, and 89668	0.60830516
+rank is 175, and 89549	0.60491449
+rank is 176, and 89426	0.60317469
+rank is 177, and 89485	0.60145736
+rank is 178, and 89645	0.58053857
+rank is 179, and 89480	0.55141819
+rank is 180, and 89257	0.52782422
+rank is 181, and 89711	0.52685016
+rank is 182, and 89539	0.49987063
+rank is 183, and 89462	0.48635674
+rank is 184, and 89260	0.48538917
+rank is 185, and 89333	0.47548372
+rank is 186, and 89317	0.47012019
+rank is 187, and 89558	0.43675435
+rank is 188, and 89425	0.41231638
+rank is 189, and 89624	0.41007009
+rank is 190, and 89318	0.40741140
+rank is 191, and 89540	0.40250659
+rank is 192, and 89701	0.38915303
+rank is 193, and 89561	0.38803482
+rank is 194, and 89705	0.38553059
+rank is 195, and 89479	0.37992954
+rank is 196, and 89687	0.37120274
+rank is 197, and 89461	0.37051961
+rank is 198, and 89644	0.35564393
+rank is 199, and 89710	0.35319161
+rank is 200, and 89273	0.34305561
+rank is 201, and 89623	0.32237265
+rank is 202, and 89491	0.32030144
+rank is 203, and 89492	0.31900463
+rank is 204, and 89716	0.29988584
+rank is 205, and 89405	0.29656905
+rank is 206, and 89557	0.29445571
+rank is 207, and 89452	0.28570053
+rank is 208, and 89717	0.28302142
+rank is 209, and 89438	0.28211755
+rank is 210, and 89560	0.28042710
+rank is 211, and 89666	0.28027993
+rank is 212, and 89465	0.27386776
+rank is 213, and 89368	0.27022222
+rank is 214, and 89702	0.26921415
+rank is 215, and 89528	0.26771155
+rank is 216, and 89404	0.26725826
+rank is 217, and 89459	0.26123500
+rank is 218, and 89575	0.25183260
+rank is 219, and 89366	0.24907954
+rank is 220, and 89704	0.24891669
+rank is 221, and 89369	0.24540539
+rank is 222, and 89378	0.24452186
+rank is 223, and 89453	0.24356624
+rank is 224, and 89686	0.24087471
+rank is 225, and 89620	0.23622160
+rank is 226, and 89603	0.23595688
+rank is 227, and 89513	0.23589306
+rank is 228, and 89576	0.23421335
+rank is 229, and 89272	0.23337166
+rank is 230, and 89512	0.21989886
+rank is 231, and 89527	0.21950480
+rank is 232, and 89605	0.21836664
+rank is 233, and 89678	0.21767865
+rank is 234, and 89437	0.21418497
+rank is 235, and 89693	0.20762692
+rank is 236, and 89621	0.20450562
+rank is 237, and 89327	0.19647935
+rank is 238, and 89464	0.19620582
+rank is 239, and 89665	0.19397938
+rank is 240, and 89377	0.18619405
+rank is 241, and 89458	0.18499424
+rank is 242, and 89602	0.18064024
+rank is 243, and 89656	0.17932254
+rank is 244, and 89606	0.17872155
+rank is 245, and 89384	0.16616482
+rank is 246, and 89365	0.16558316
+rank is 247, and 89387	0.16392167
+rank is 248, and 89648	0.16111022
+rank is 249, and 89336	0.15953211
+rank is 250, and 89657	0.15565203
+rank is 251, and 89692	0.15516631
+rank is 252, and 89632	0.15504730
+rank is 253, and 89326	0.15418383
+rank is 254, and 89599	0.15023868
+rank is 255, and 89677	0.14747757
+rank is 256, and 89252	0.14413823
+rank is 257, and 89270	0.14199500
+rank is 258, and 89633	0.14036335
+rank is 259, and 89276	0.13644889
+rank is 260, and 89521	0.13605155
+rank is 261, and 89410	0.13308612
+rank is 262, and 89600	0.13132463
+rank is 263, and 89522	0.13062745
+rank is 264, and 89448	0.12688850
+rank is 265, and 89498	0.12496185
+rank is 266, and 89582	0.12070660
+rank is 267, and 89411	0.11980995
+rank is 268, and 89647	0.11916560
+rank is 269, and 89497	0.11863741
+rank is 270, and 89386	0.11631368
+rank is 271, and 89302	0.11243863
+rank is 272, and 89383	0.11235518
+rank is 273, and 89251	0.10541569
+rank is 274, and 89275	0.10340866
+rank is 275, and 89476	0.10222618
+rank is 276, and 89585	0.09895964
+rank is 277, and 89303	0.09777057
+rank is 278, and 89335	0.09620817
+rank is 279, and 89269	0.09498757
+rank is 280, and 89477	0.09101348
+rank is 281, and 89543	0.09004885
+rank is 282, and 89581	0.08815005
+rank is 283, and 89533	0.08504760
+rank is 284, and 89542	0.08171994
+rank is 285, and 89534	0.08136943
+rank is 286, and 89635	0.07831552
+rank is 287, and 89636	0.07348546
+rank is 288, and 89726	0.07314194
+rank is 289, and 89371	0.06776683
+rank is 290, and 89419	0.06213237
+rank is 291, and 89450	0.05991932
+rank is 292, and 89584	0.05968711
+rank is 293, and 89372	0.05867463
+rank is 294, and 89449	0.05807600
+rank is 295, and 89725	0.05662113
+rank is 296, and 89420	0.05593774
+rank is 297, and 89713	0.04904487
+rank is 298, and 89374	0.04453246
+rank is 299, and 89356	0.04287587
+rank is 300, and 89357	0.04280764
+rank is 301, and 89714	0.04090877
+rank is 302, and 89375	0.03979597
+rank is 303, and 89578	0.03927403
+rank is 304, and 89441	0.03783639
+rank is 305, and 89579	0.03637882
+rank is 306, and 89463	0.03526697
+rank is 307, and 89280	0.03513774
+rank is 308, and 89562	0.03256596
+rank is 309, and 89650	0.03138562
+rank is 310, and 89651	0.02655059
+rank is 311, and 89440	0.02423569
+rank is 312, and 89325	0.02158968
+rank is 313, and 89496	0.01667276
+rank is 314, and 89433	0.01644680
+rank is 315, and 89631	0.01410454
+rank is 316, and 89532	0.01070285
+rank is 317, and 89359	0.01053645
+rank is 318, and 89653	0.01038523
+rank is 319, and 89401	0.01026582
+rank is 320, and 89402	0.00936334
+rank is 321, and 89622	0.00921773
+rank is 322, and 89654	0.00920922
+rank is 323, and 89683	0.00914184
+rank is 324, and 89277	0.00868445
+rank is 325, and 89360	0.00759529
+rank is 326, and 89684	0.00711645
+rank is 327, and 89526	0.00622032
+rank is 328, and 89451	0.00586814
+rank is 329, and 89589	0.00560141
+rank is 330, and 89580	0.00181279
+rank is 331, and 89322	0.00173280
+rank is 332, and 89583	0.00044206
+rank is 333, and 89253	0.00034200
+rank is 18191, and 89690	-0.00016875
+rank is 18192, and 89316	-0.00018949
+rank is 18193, and 89283	-0.00099917
+rank is 18194, and 89545	-0.00178215
+rank is 18195, and 89727	-0.00220077
+rank is 18196, and 89541	-0.00264451
+rank is 18197, and 89546	-0.00277560
+rank is 18198, and 89689	-0.00382088
+rank is 18199, and 89376	-0.00412785
+rank is 18200, and 89397	-0.00491065
+rank is 18201, and 89292	-0.00516071
+rank is 18202, and 89685	-0.00573344
+rank is 18203, and 89355	-0.00614794
+rank is 18204, and 89367	-0.00663783
+rank is 18205, and 89535	-0.00700523
+rank is 18206, and 89385	-0.00808487
+rank is 18207, and 89328	-0.00861887
+rank is 18208, and 89298	-0.00870100
+rank is 18209, and 89271	-0.00920581
+rank is 18210, and 89484	-0.00927888
+rank is 18211, and 89598	-0.00968591
+rank is 18212, and 89628	-0.00983774
+rank is 18213, and 89721	-0.00988916
+rank is 18214, and 89307	-0.01008444
+rank is 18215, and 89556	-0.01009084
+rank is 18216, and 89436	-0.01021010
+rank is 18217, and 89610	-0.01028778
+rank is 18218, and 89391	-0.01045488
+rank is 18219, and 89652	-0.01053798
+rank is 18220, and 89334	-0.01086900
+rank is 18221, and 89472	-0.01089397
+rank is 18222, and 89619	-0.01093496
+rank is 18223, and 89703	-0.01113991
+rank is 18224, and 89676	-0.01115012
+rank is 18225, and 89697	-0.01132302
+rank is 18226, and 89406	-0.01159638
+rank is 18227, and 89262	-0.01165964
+rank is 18228, and 89604	-0.01171034
+rank is 18229, and 89574	-0.01226761
+rank is 18230, and 89508	-0.01229554
+rank is 18231, and 89268	-0.01246664
+rank is 18232, and 89715	-0.01254728
+rank is 18233, and 89274	-0.01261200
+rank is 18234, and 89475	-0.01287998
+rank is 18235, and 89517	-0.01295558
+rank is 18236, and 89706	-0.01326704
+rank is 18237, and 89361	-0.01330255
+rank is 18238, and 89559	-0.01336059
+rank is 18239, and 89346	-0.01336284
+rank is 18240, and 89643	-0.01350662
+rank is 18241, and 89304	-0.01357864
+rank is 18242, and 89616	-0.01362597
+rank is 18243, and 89445	-0.01374926
+rank is 18244, and 89493	-0.01381354
+rank is 18245, and 89442	-0.01389869
+rank is 18246, and 89424	-0.01398285
+rank is 18247, and 89694	-0.01399812
+rank is 18248, and 89364	-0.01405779
+rank is 18249, and 89286	-0.01407148
+rank is 18250, and 89289	-0.01414366
+rank is 18251, and 89712	-0.01418123
+rank is 18252, and 89460	-0.01422817
+rank is 18253, and 89337	-0.01438212
+rank is 18254, and 89373	-0.01438970
+rank is 18255, and 89664	-0.01443790
+rank is 18256, and 89514	-0.01459942
+rank is 18257, and 89577	-0.01460319
+rank is 18258, and 89709	-0.01483387
+rank is 18259, and 89427	-0.01489192
+rank is 18260, and 89634	-0.01495523
+rank is 18261, and 89718	-0.01497483
+rank is 18262, and 89601	-0.01498795
+rank is 18263, and 89481	-0.01500309
+rank is 18264, and 89529	-0.01505658
+rank is 18265, and 89388	-0.01506489
+rank is 18266, and 89649	-0.01520450
+rank is 18267, and 89646	-0.01528246
+rank is 18268, and 89415	-0.01533965
+rank is 18269, and 89568	-0.01534432
+rank is 18270, and 89343	-0.01535497
+rank is 18271, and 89370	-0.01546616
+rank is 18272, and 89259	-0.01559714
+rank is 18273, and 89490	-0.01563249
+rank is 18274, and 89613	-0.01567118
+rank is 18275, and 89505	-0.01573081
+rank is 18276, and 89571	-0.01583568
+rank is 18277, and 89439	-0.01594472
+rank is 18278, and 89523	-0.01600894
+rank is 18279, and 89544	-0.01620367
+rank is 18280, and 89469	-0.01623034
+rank is 18281, and 89661	-0.01625358
+rank is 18282, and 89403	-0.01627874
+rank is 18283, and 89520	-0.01630522
+rank is 18284, and 89331	-0.01633798
+rank is 18285, and 89256	-0.01664267
+rank is 18286, and 89265	-0.01666113
+rank is 18289, and 89487	-0.01674564
+rank is 18290, and 89565	-0.01675303
+rank is 18291, and 89382	-0.01676643
+rank is 18293, and 89478	-0.01683559
+rank is 18294, and 89310	-0.01683675
+rank is 18296, and 89250	-0.01686532
+rank is 18297, and 89313	-0.01698763
+rank is 18298, and 89499	-0.01704513
+rank is 18299, and 89553	-0.01706526
+rank is 18300, and 89595	-0.01708362
+rank is 18301, and 89295	-0.01712020
+rank is 18302, and 89466	-0.01715729
+rank is 18303, and 89658	-0.01716823
+rank is 18306, and 89607	-0.01721069
+rank is 18307, and 89400	-0.01723861
+rank is 18308, and 89538	-0.01726329
+rank is 18311, and 89319	-0.01737186
+rank is 18312, and 89673	-0.01738156
+rank is 18316, and 89640	-0.01748101
+rank is 18317, and 89691	-0.01749319
+rank is 18318, and 89679	-0.01750006
+rank is 18324, and 89340	-0.01760226
+rank is 18327, and 89547	-0.01765833
+rank is 18329, and 89592	-0.01769765
+rank is 18330, and 89394	-0.01771259
+rank is 18331, and 89655	-0.01771600
+rank is 18333, and 89511	-0.01772692
+rank is 18334, and 89670	-0.01774637
+rank is 18341, and 89358	-0.01785029
+rank is 18342, and 89352	-0.01785288
+rank is 18343, and 89637	-0.01787600
+rank is 18346, and 89586	-0.01789786
+rank is 18349, and 89667	-0.01791752
+rank is 18351, and 89421	-0.01794372
+rank is 18353, and 89409	-0.01797092
+rank is 18359, and 89454	-0.01802952
+rank is 18361, and 89418	-0.01811654
+rank is 18367, and 89682	-0.01816377
+rank is 18381, and 89625	-0.01827655
+rank is 18428, and 89349	-0.01853463
+rank is 18434, and 89430	-0.01855088
+rank is 18472, and 89502	-0.01867672
+rank is 18535, and 89301	-0.01880238
+rank is 18544, and 89457	-0.01882261
+rank is 18592, and 89550	-0.01892430
+rank is 18596, and 89700	-0.01892573
+rank is 18752, and 89688	-0.01909899
+rank is 19601, and 89412	-0.01946992
+rank is 19776, and 89379	-0.01950857
+rank is 20115, and 89724	-0.01957410
+average rank is 5685.210416666667
+the total len is  18010
+节点	平均损失值
+rank is 0, and 50785	647389147899625472.00000000 and label is 	0
+rank is 1, and 57845	465502333795565568.00000000 and label is 	0
+rank is 2, and 59254	284685138346901504.00000000 and label is 	0
+rank is 3, and 82212	485052534226944.00000000 and label is 	0
+rank is 4, and 63769	6057140158464.00000000 and label is 	0
+rank is 5, and 74193	247115464704.00000000 and label is 	0
+rank is 6, and 12937	182454108160.00000000 and label is 	0
+rank is 7, and 80431	129994137600.00000000 and label is 	0
+rank is 8, and 56722	127203246080.00000000 and label is 	0
+rank is 9, and 87702	86855983104.00000000 and label is 	0
+rank is 10, and 16363	42902433792.00000000 and label is 	0
+rank is 11, and 83641	2518443520.00000000 and label is 	0
+rank is 12, and 61133	2173822208.00000000 and label is 	0
+rank is 13, and 23456	2092828032.00000000 and label is 	0
+rank is 14, and 43510	1300807168.00000000 and label is 	0
+rank is 15, and 67609	136449616.00000000 and label is 	0
+rank is 16, and 19889	121995608.00000000 and label is 	0
+rank is 17, and 21729	32605142.00000000 and label is 	0
+rank is 18, and 36072	21552004.00000000 and label is 	0
+rank is 19, and 82601	19722458.00000000 and label is 	0
+rank is 20, and 62574	13619807.00000000 and label is 	0
+rank is 21, and 50402	13347019.00000000 and label is 	0
+rank is 22, and 83304	8821155.00000000 and label is 	0
+rank is 23, and 88648	2145521.75000000 and label is 	0
+rank is 24, and 63871	1697797.37500000 and label is 	0
+rank is 25, and 51534	391605.53125000 and label is 	0
+rank is 26, and 28759	306857.87500000 and label is 	0
+rank is 27, and 75488	148608.62500000 and label is 	0
+rank is 28, and 49903	90717.09375000 and label is 	0
+rank is 29, and 71593	43193.61328125 and label is 	0
+rank is 30, and 24669	33673.35156250 and label is 	0
+rank is 31, and 52233	21757.57226562 and label is 	0
+rank is 32, and 33935	8726.82226562 and label is 	0
+rank is 33, and 7353	8173.50097656 and label is 	0
+rank is 34, and 71106	6914.90869141 and label is 	0
+rank is 35, and 586	6623.40234375 and label is 	0
+rank is 36, and 69744	5422.19384766 and label is 	0
+rank is 37, and 87968	2867.41967773 and label is 	0
+rank is 38, and 15577	2134.52026367 and label is 	0
+rank is 39, and 57761	969.94903564 and label is 	0
+rank is 40, and 52080	808.29559326 and label is 	0
+rank is 41, and 44218	700.20837402 and label is 	0
+rank is 42, and 72155	577.64331055 and label is 	0
+rank is 43, and 74055	426.15570068 and label is 	0
+rank is 44, and 30759	238.33859253 and label is 	0
+rank is 45, and 12337	204.78456116 and label is 	0
+rank is 46, and 59167	175.80226135 and label is 	0
+rank is 47, and 20944	159.48402405 and label is 	0
+rank is 48, and 76237	149.83236694 and label is 	0
+rank is 49, and 52704	119.64947510 and label is 	0
+rank is 50, and 25593	61.82617188 and label is 	0
+rank is 51, and 16211	45.89540100 and label is 	0
+rank is 52, and 22958	40.83414459 and label is 	0
+rank is 53, and 76247	25.33425713 and label is 	0
+rank is 54, and 1101	17.65641022 and label is 	0
+rank is 55, and 77790	12.14305210 and label is 	0
+rank is 56, and 71644	10.26733112 and label is 	0
+rank is 57, and 58187	7.05254984 and label is 	0
+rank is 58, and 13282	4.73058367 and label is 	0
+rank is 59, and 37666	4.60615015 and label is 	0
+rank is 60, and 63564	3.98159003 and label is 	0
+rank is 61, and 58637	3.16926599 and label is 	0
+rank is 62, and 81194	2.88870382 and label is 	0
+rank is 63, and 87365	1.61393809 and label is 	0
+rank is 64, and 69999	1.58964813 and label is 	0
+rank is 65, and 40603	1.56612003 and label is 	0
+rank is 66, and 72014	1.02161503 and label is 	0
+rank is 67, and 8603	0.63833487 and label is 	0
+rank is 68, and 13891	0.61875349 and label is 	0
+rank is 69, and 3804	0.42605636 and label is 	0
+rank is 70, and 59539	0.30788031 and label is 	0
+rank is 71, and 57548	0.24491072 and label is 	0
+rank is 72, and 75309	0.22737114 and label is 	0
+rank is 73, and 46939	0.22154623 and label is 	0
+rank is 74, and 53730	0.19518122 and label is 	0
+rank is 75, and 88210	0.10390072 and label is 	0
+rank is 76, and 57377	0.08144546 and label is 	0
+rank is 77, and 53691	0.05508596 and label is 	0
+rank is 78, and 81806	0.04245835 and label is 	0
+rank is 79, and 71368	0.03297395 and label is 	0
+rank is 80, and 45800	0.02574668 and label is 	0
+rank is 81, and 73302	0.02413019 and label is 	0
+rank is 82, and 38714	0.02251462 and label is 	0
+rank is 83, and 89138	0.01885660 and label is 	0
+rank is 84, and 28180	0.00955816 and label is 	0
+rank is 85, and 51179	0.00689063 and label is 	0
+rank is 86, and 56910	0.00619489 and label is 	0
+rank is 87, and 78008	0.00539321 and label is 	0
+rank is 88, and 3052	0.00436790 and label is 	0
+rank is 89, and 49270	0.00206304 and label is 	0
+rank is 90, and 53731	0.00072749 and label is 	0
+rank is 91, and 69034	0.00050540 and label is 	0
+rank is 92, and 43377	0.00032522 and label is 	0
+rank is 93, and 70985	0.00021420 and label is 	0
+rank is 94, and 73324	0.00011925 and label is 	0
+rank is 95, and 36034	0.00011028 and label is 	0
+rank is 96, and 81383	0.00009275 and label is 	0
+rank is 97, and 69284	0.00003305 and label is 	0
+rank is 98, and 23571	0.00003046 and label is 	0
+rank is 99, and 37697	0.00001414 and label is 	0
+rank is 100, and 59355	0.00001168 and label is 	0
+rank is 101, and 69512	0.00001066 and label is 	0
+rank is 102, and 52782	0.00000910 and label is 	0
+rank is 103, and 79598	0.00000754 and label is 	0
+rank is 104, and 23411	0.00000332 and label is 	0
+rank is 105, and 63168	0.00000208 and label is 	0
+rank is 106, and 73232	0.00000165 and label is 	0
+rank is 107, and 24135	0.00000105 and label is 	0
+rank is 108, and 26320	0.00000082 and label is 	0
+rank is 109, and 45500	0.00000076 and label is 	0
+rank is 110, and 82361	0.00000074 and label is 	0
+rank is 111, and 76320	0.00000073 and label is 	0
+rank is 112, and 82355	0.00000039 and label is 	0
+rank is 113, and 27478	0.00000039 and label is 	0
+rank is 114, and 88096	0.00000034 and label is 	0
+rank is 115, and 55985	0.00000023 and label is 	0
+rank is 116, and 70523	0.00000023 and label is 	0
+rank is 117, and 87378	0.00000021 and label is 	0
+rank is 118, and 63318	0.00000016 and label is 	0
+rank is 119, and 71364	0.00000016 and label is 	0
+rank is 120, and 35560	0.00000008 and label is 	0
+rank is 121, and 8129	0.00000007 and label is 	0
+rank is 122, and 20442	0.00000005 and label is 	0
+rank is 123, and 60740	0.00000004 and label is 	0
+rank is 124, and 52152	0.00000001 and label is 	0
+rank is 125, and 27997	0.00000001 and label is 	0
+rank is 126, and 31600	0.00000001 and label is 	0
+rank is 127, and 29879	0.00000000 and label is 	0
+rank is 128, and 60331	0.00000000 and label is 	0
+rank is 129, and 8596	0.00000000 and label is 	0
+rank is 130, and 34618	0.00000000 and label is 	0
+rank is 131, and 47167	0.00000000 and label is 	0
+rank is 132, and 53260	0.00000000 and label is 	0
+rank is 133, and 50002	0.00000000 and label is 	0
+rank is 134, and 80029	0.00000000 and label is 	0
+rank is 135, and 17502	0.00000000 and label is 	0
+rank is 136, and 53801	0.00000000 and label is 	0
+rank is 137, and 29419	0.00000000 and label is 	0
+rank is 138, and 46237	0.00000000 and label is 	0
+rank is 139, and 56356	0.00000000 and label is 	0
+rank is 140, and 48275	0.00000000 and label is 	0
+rank is 141, and 67474	0.00000000 and label is 	0
+rank is 142, and 85382	0.00000000 and label is 	0
+rank is 143, and 45348	0.00000000 and label is 	0
+rank is 144, and 62770	0.00000000 and label is 	0
+rank is 145, and 5092	0.00000000 and label is 	0
+rank is 146, and 19672	0.00000000 and label is 	0
+rank is 147, and 10063	0.00000000 and label is 	0
+rank is 148, and 39050	0.00000000 and label is 	0
+rank is 149, and 57201	0.00000000 and label is 	0
+rank is 150, and 57564	0.00000000 and label is 	0
+rank is 151, and 22535	0.00000000 and label is 	0
+rank is 152, and 79546	0.00000000 and label is 	0
+rank is 153, and 80070	0.00000000 and label is 	0
+average rank is 76.5
+victim precision is  1.0
+victim recall is  0.9625
+trigger precision is  1.0
+trigger recall is  0.9625
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 89682	33.90063477
+rank is 1, and 89562	32.63854599
+rank is 2, and 89547	31.57627678
+rank is 3, and 89367	31.51858139
+rank is 4, and 89412	31.03516006
+rank is 5, and 89316	30.93793297
+rank is 6, and 89457	30.77491951
+rank is 7, and 89655	30.76613426
+rank is 8, and 89370	30.56241417
+rank is 10, and 89505	30.42603874
+rank is 11, and 89358	30.02787399
+rank is 12, and 89718	29.68968201
+rank is 13, and 89343	29.32030678
+rank is 14, and 89451	28.35083008
+rank is 15, and 89430	28.21685219
+rank is 16, and 89469	26.81221390
+rank is 17, and 89565	26.41265678
+rank is 18, and 89694	26.31058884
+rank is 19, and 89418	26.05739975
+rank is 20, and 89448	25.89068031
+rank is 21, and 89667	25.76159286
+rank is 22, and 89328	25.67289734
+rank is 23, and 89526	25.58318710
+rank is 24, and 89559	25.50307655
+rank is 25, and 89403	25.28940582
+rank is 26, and 89619	24.27083969
+rank is 27, and 89490	23.98051643
+rank is 28, and 89325	23.73488235
+rank is 29, and 89373	23.58307838
+rank is 30, and 89544	23.53160286
+rank is 31, and 89376	23.46168518
+rank is 32, and 89595	23.25706291
+rank is 33, and 89355	23.19917488
+rank is 34, and 89556	23.01687241
+rank is 35, and 89535	23.00551987
+rank is 37, and 89481	22.88214874
+rank is 38, and 89592	22.45912552
+rank is 39, and 89631	22.34932899
+rank is 40, and 89298	21.94633484
+rank is 41, and 89406	21.50775528
+rank is 42, and 89637	21.39863777
+rank is 43, and 89424	21.11463928
+rank is 44, and 89658	20.75137329
+rank is 45, and 89721	20.29981613
+rank is 46, and 89577	20.10777092
+rank is 47, and 89304	19.73560333
+rank is 48, and 89607	19.69635963
+rank is 49, and 89691	19.69227219
+rank is 50, and 89529	19.40759277
+rank is 52, and 89583	19.27433968
+rank is 53, and 89460	19.27073479
+rank is 54, and 89310	19.20076752
+rank is 55, and 89580	19.19103432
+rank is 56, and 89397	19.14004898
+rank is 57, and 89604	19.08690262
+rank is 58, and 89622	19.08232498
+rank is 59, and 89388	18.94655418
+rank is 60, and 89322	18.77055931
+rank is 61, and 89472	18.75632858
+rank is 62, and 89307	18.75169945
+rank is 63, and 89511	18.75132179
+rank is 64, and 89466	18.74857712
+rank is 65, and 89712	18.64662361
+rank is 66, and 89289	18.58058357
+rank is 67, and 89586	18.48929977
+rank is 68, and 89571	18.31571388
+rank is 70, and 89421	17.59479523
+rank is 71, and 89538	17.29187202
+rank is 72, and 89409	17.17807198
+rank is 73, and 89379	17.04261971
+rank is 74, and 89499	17.01803970
+rank is 75, and 89649	17.01208496
+rank is 76, and 89301	17.00377655
+rank is 77, and 89337	16.93202019
+rank is 78, and 89601	16.63680267
+rank is 79, and 89475	16.61172485
+rank is 80, and 89652	16.57637978
+rank is 81, and 89646	16.54372215
+rank is 82, and 89574	16.52446747
+rank is 83, and 89439	16.20644760
+rank is 84, and 89382	15.94363594
+rank is 85, and 89550	15.88498688
+rank is 86, and 89523	15.85350132
+rank is 87, and 89502	15.77469730
+rank is 88, and 89286	15.67953968
+rank is 89, and 89394	15.56904697
+rank is 91, and 89496	15.39860153
+rank is 92, and 89484	15.39808464
+rank is 93, and 89625	15.27880192
+rank is 94, and 89250	15.17440891
+rank is 95, and 89640	15.13735294
+rank is 96, and 89436	15.10103226
+rank is 97, and 89643	15.08629131
+rank is 98, and 89361	15.08386993
+rank is 99, and 89463	15.07529831
+rank is 100, and 89589	15.07278156
+rank is 101, and 89385	14.97726727
+rank is 102, and 89478	14.92442608
+rank is 103, and 89616	14.85226250
+rank is 104, and 89664	14.65825081
+rank is 105, and 89520	14.65122795
+rank is 106, and 89613	14.62794685
+rank is 107, and 89568	14.55300999
+rank is 108, and 89610	14.52842426
+rank is 109, and 89442	14.50656986
+rank is 110, and 89487	14.45527554
+rank is 111, and 89265	14.39348316
+rank is 112, and 89415	14.37755966
+rank is 113, and 89346	14.34617710
+rank is 115, and 89598	14.31192875
+rank is 116, and 89661	14.25980949
+rank is 117, and 89253	14.23828602
+rank is 118, and 89517	14.23818970
+rank is 119, and 89508	14.22900200
+rank is 120, and 89280	14.19600391
+rank is 121, and 89268	14.18688202
+rank is 122, and 89427	14.18056774
+rank is 123, and 89277	14.10148716
+rank is 124, and 89454	14.08869648
+rank is 125, and 89259	14.07361794
+rank is 127, and 89283	13.95444202
+rank is 129, and 89256	13.73728561
+rank is 130, and 89274	13.71954727
+rank is 131, and 89262	13.68687153
+rank is 132, and 89319	13.68643951
+rank is 133, and 89628	13.57999039
+rank is 134, and 89271	13.57034016
+rank is 137, and 89541	13.35918522
+rank is 141, and 89703	12.23134518
+rank is 142, and 89364	12.15100288
+rank is 144, and 89433	11.99281883
+rank is 145, and 89334	11.92753410
+rank is 146, and 89400	11.49686718
+rank is 148, and 89715	11.29132462
+rank is 154, and 89727	10.60377789
+rank is 156, and 89697	10.57079506
+rank is 157, and 89532	10.49966240
+rank is 159, and 89706	10.34162235
+rank is 162, and 89514	10.08172321
+rank is 163, and 89676	10.05343246
+rank is 164, and 89634	10.01231098
+rank is 165, and 89673	9.93474483
+rank is 166, and 89340	9.87674522
+rank is 167, and 89445	9.82970333
+rank is 169, and 89313	9.70783520
+rank is 170, and 89685	9.65642452
+rank is 171, and 89724	9.64344406
+rank is 172, and 89709	9.53149414
+rank is 173, and 89679	9.47771645
+rank is 174, and 89295	9.41910267
+rank is 175, and 89700	9.35478878
+rank is 177, and 89391	9.23932838
+rank is 178, and 89688	9.07747650
+rank is 179, and 89670	9.06951332
+rank is 180, and 89292	9.06110191
+rank is 182, and 89493	8.84193802
+rank is 183, and 89349	8.81970310
+rank is 186, and 89553	8.13414764
+rank is 192, and 89352	7.60155106
+rank is 240, and 89331	4.92437887
+rank is 69566, and 89429	-0.20476085
+rank is 70872, and 89462	-0.20828779
+rank is 71712, and 89428	-0.21046904
+rank is 71967, and 89461	-0.21113105
+rank is 72288, and 89441	-0.21197215
+rank is 74277, and 89440	-0.21684486
+rank is 74966, and 89690	-0.21857449
+rank is 75488, and 89474	-0.21982077
+rank is 75756, and 89689	-0.22049594
+rank is 75960, and 89651	-0.22102848
+rank is 76034, and 89426	-0.22121958
+rank is 76487, and 89335	-0.22239606
+rank is 76620, and 89473	-0.22269866
+rank is 76808, and 89573	-0.22318316
+rank is 77470, and 89425	-0.22482777
+rank is 77478, and 89666	-0.22484487
+rank is 77654, and 89555	-0.22521433
+rank is 77729, and 89414	-0.22537597
+rank is 77780, and 89650	-0.22546703
+rank is 77962, and 89581	-0.22588167
+rank is 77971, and 89693	-0.22590338
+rank is 77994, and 89572	-0.22594604
+rank is 78054, and 89459	-0.22610947
+rank is 78240, and 89504	-0.22658686
+rank is 78419, and 89554	-0.22701682
+rank is 78621, and 89584	-0.22744454
+rank is 78890, and 89399	-0.22812058
+rank is 78908, and 89522	-0.22816379
+rank is 79059, and 89675	-0.22848141
+rank is 79082, and 89630	-0.22852550
+rank is 79143, and 89726	-0.22868447
+rank is 79164, and 89413	-0.22875094
+rank is 79166, and 89665	-0.22875550
+rank is 79203, and 89645	-0.22883524
+rank is 79206, and 89692	-0.22883798
+rank is 79230, and 89570	-0.22888412
+rank is 79367, and 89438	-0.22918878
+rank is 79391, and 89326	-0.22923638
+rank is 79426, and 89674	-0.22933315
+rank is 79524, and 89663	-0.22954915
+rank is 79535, and 89354	-0.22956914
+rank is 79675, and 89704	-0.22994651
+rank is 79702, and 89384	-0.22999333
+rank is 79710, and 89503	-0.23001456
+rank is 79717, and 89377	-0.23002851
+rank is 79869, and 89395	-0.23034297
+rank is 79888, and 89396	-0.23040096
+rank is 79891, and 89386	-0.23040575
+rank is 79895, and 89687	-0.23041628
+rank is 79932, and 89569	-0.23050128
+rank is 79941, and 89458	-0.23051399
+rank is 79950, and 89362	-0.23053080
+rank is 79983, and 89681	-0.23060296
+rank is 79987, and 89714	-0.23061383
+rank is 80007, and 89398	-0.23065077
+rank is 80021, and 89695	-0.23068424
+rank is 80071, and 89696	-0.23079000
+rank is 80111, and 89549	-0.23086664
+rank is 80138, and 89521	-0.23091090
+rank is 80164, and 89336	-0.23096229
+rank is 80174, and 89582	-0.23097751
+rank is 80186, and 89365	-0.23099974
+rank is 80199, and 89662	-0.23102894
+rank is 80212, and 89729	-0.23106435
+rank is 80269, and 89437	-0.23117504
+rank is 80296, and 89629	-0.23123282
+rank is 80423, and 89333	-0.23150194
+rank is 80489, and 89363	-0.23162001
+rank is 80491, and 89725	-0.23162422
+rank is 80523, and 89686	-0.23168027
+rank is 80559, and 89644	-0.23174673
+rank is 80580, and 89708	-0.23178148
+rank is 80628, and 89275	-0.23188818
+rank is 80637, and 89353	-0.23189975
+rank is 80740, and 89531	-0.23210154
+rank is 80796, and 89684	-0.23218732
+rank is 80824, and 89612	-0.23223417
+rank is 80830, and 89545	-0.23224518
+rank is 80841, and 89618	-0.23227158
+rank is 80873, and 89527	-0.23233899
+rank is 80970, and 89546	-0.23249978
+rank is 80975, and 89585	-0.23250197
+rank is 80995, and 89702	-0.23253848
+rank is 81022, and 89261	-0.23258154
+rank is 81034, and 89557	-0.23260644
+rank is 81038, and 89548	-0.23261259
+rank is 81054, and 89615	-0.23264772
+rank is 81112, and 89318	-0.23276307
+rank is 81124, and 89312	-0.23278090
+rank is 81151, and 89678	-0.23283954
+rank is 81153, and 89501	-0.23284428
+rank is 81218, and 89267	-0.23298614
+rank is 81245, and 89728	-0.23302628
+rank is 81257, and 89383	-0.23304284
+rank is 81277, and 89672	-0.23306978
+rank is 81300, and 89332	-0.23311843
+rank is 81339, and 89447	-0.23317340
+rank is 81370, and 89480	-0.23321241
+rank is 81407, and 89542	-0.23326549
+rank is 81438, and 89489	-0.23331180
+rank is 81447, and 89623	-0.23333080
+rank is 81450, and 89512	-0.23333688
+rank is 81487, and 89488	-0.23339963
+rank is 81495, and 89497	-0.23341234
+rank is 81510, and 89552	-0.23343781
+rank is 81512, and 89306	-0.23344059
+rank is 81513, and 89380	-0.23344447
+rank is 81520, and 89360	-0.23345479
+rank is 81574, and 89600	-0.23353858
+rank is 81582, and 89513	-0.23356299
+rank is 81596, and 89608	-0.23358421
+rank is 81600, and 89654	-0.23358807
+rank is 81617, and 89411	-0.23363066
+rank is 81622, and 89680	-0.23363794
+rank is 81628, and 89635	-0.23365667
+rank is 81629, and 89636	-0.23365909
+rank is 81647, and 89713	-0.23368943
+rank is 81682, and 89528	-0.23375177
+rank is 81768, and 89707	-0.23388290
+rank is 81826, and 89315	-0.23396267
+rank is 81852, and 89417	-0.23402122
+rank is 81855, and 89534	-0.23403265
+rank is 81868, and 89648	-0.23404808
+rank is 81896, and 89486	-0.23410107
+rank is 81917, and 89381	-0.23413220
+rank is 81921, and 89653	-0.23413329
+rank is 81937, and 89366	-0.23416403
+rank is 81942, and 89507	-0.23417796
+rank is 81949, and 89683	-0.23418970
+rank is 81953, and 89530	-0.23419712
+rank is 81973, and 89297	-0.23422474
+rank is 81982, and 89404	-0.23424207
+rank is 82007, and 89317	-0.23430522
+rank is 82033, and 89699	-0.23434502
+rank is 82035, and 89617	-0.23434860
+rank is 82059, and 89285	-0.23438381
+rank is 82072, and 89405	-0.23440252
+rank is 82083, and 89492	-0.23441347
+rank is 82093, and 89311	-0.23442309
+rank is 82111, and 89305	-0.23444569
+rank is 82137, and 89410	-0.23449707
+rank is 82152, and 89408	-0.23453593
+rank is 82156, and 89387	-0.23453775
+rank is 82233, and 89449	-0.23465596
+rank is 82257, and 89294	-0.23469450
+rank is 82277, and 89359	-0.23471981
+rank is 82302, and 89303	-0.23476657
+rank is 82308, and 89420	-0.23477785
+rank is 82328, and 89621	-0.23480545
+rank is 82400, and 89450	-0.23492646
+rank is 82403, and 89519	-0.23493193
+rank is 82411, and 89609	-0.23494326
+rank is 82426, and 89579	-0.23496182
+rank is 82427, and 89533	-0.23496254
+rank is 82433, and 89453	-0.23496799
+rank is 82440, and 89273	-0.23497240
+rank is 82459, and 89446	-0.23499711
+rank is 82460, and 89465	-0.23499738
+rank is 82473, and 89327	-0.23501770
+rank is 82481, and 89716	-0.23502454
+rank is 82483, and 89477	-0.23502539
+rank is 82485, and 89339	-0.23502670
+rank is 82502, and 89351	-0.23504536
+rank is 82515, and 89342	-0.23507640
+rank is 82526, and 89506	-0.23509470
+rank is 82531, and 89260	-0.23509701
+rank is 82543, and 89677	-0.23511551
+rank is 82548, and 89540	-0.23512152
+rank is 82563, and 89701	-0.23514870
+rank is 82603, and 89464	-0.23518920
+rank is 82605, and 89495	-0.23519528
+rank is 82622, and 89372	-0.23521674
+rank is 82624, and 89566	-0.23521721
+rank is 82634, and 89717	-0.23522685
+rank is 82637, and 89329	-0.23523413
+rank is 82651, and 89485	-0.23525326
+rank is 82653, and 89419	-0.23525715
+rank is 82658, and 89296	-0.23525859
+rank is 82662, and 89567	-0.23526810
+rank is 82690, and 89369	-0.23529646
+rank is 82752, and 89432	-0.23537710
+rank is 82757, and 89509	-0.23538250
+rank is 82774, and 89476	-0.23540401
+rank is 82775, and 89705	-0.23540482
+rank is 82790, and 89599	-0.23542871
+rank is 82814, and 89590	-0.23545666
+rank is 82829, and 89299	-0.23547766
+rank is 82835, and 89627	-0.23548493
+rank is 82844, and 89483	-0.23549949
+rank is 82863, and 89633	-0.23551886
+rank is 82872, and 89606	-0.23553577
+rank is 82873, and 89302	-0.23553608
+rank is 82877, and 89500	-0.23554233
+rank is 82892, and 89543	-0.23556161
+rank is 82898, and 89443	-0.23557511
+rank is 82908, and 89375	-0.23558412
+rank is 82919, and 89671	-0.23559847
+rank is 82923, and 89611	-0.23560369
+rank is 82928, and 89551	-0.23560940
+rank is 82934, and 89723	-0.23561189
+rank is 82945, and 89614	-0.23562664
+rank is 82960, and 89578	-0.23564984
+rank is 82964, and 89254	-0.23565845
+rank is 82972, and 89620	-0.23566985
+rank is 82997, and 89711	-0.23570336
+rank is 82999, and 89491	-0.23570421
+rank is 83020, and 89657	-0.23573421
+rank is 83039, and 89498	-0.23575351
+rank is 83052, and 89282	-0.23576635
+rank is 83063, and 89642	-0.23578329
+rank is 83080, and 89624	-0.23580079
+rank is 83097, and 89266	-0.23581947
+rank is 83104, and 89276	-0.23582526
+rank is 83110, and 89720	-0.23583284
+rank is 83130, and 89494	-0.23585066
+rank is 83148, and 89321	-0.23587450
+rank is 83177, and 89518	-0.23590761
+rank is 83198, and 89416	-0.23593970
+rank is 83217, and 89270	-0.23596196
+rank is 83228, and 89293	-0.23597196
+rank is 83256, and 89374	-0.23602435
+rank is 83289, and 89264	-0.23606682
+rank is 83297, and 89407	-0.23607415
+rank is 83356, and 89422	-0.23613685
+rank is 83358, and 89660	-0.23613878
+rank is 83369, and 89698	-0.23614953
+rank is 83375, and 89345	-0.23615561
+rank is 83384, and 89605	-0.23616701
+rank is 83386, and 89722	-0.23616903
+rank is 83394, and 89656	-0.23617409
+rank is 83412, and 89284	-0.23619702
+rank is 83415, and 89309	-0.23620020
+rank is 83420, and 89510	-0.23620498
+rank is 83422, and 89444	-0.23620965
+rank is 83454, and 89659	-0.23625502
+rank is 83465, and 89588	-0.23626557
+rank is 83472, and 89482	-0.23627383
+rank is 83473, and 89575	-0.23627466
+rank is 83512, and 89456	-0.23632684
+rank is 83515, and 89338	-0.23633042
+rank is 83527, and 89341	-0.23633879
+rank is 83545, and 89576	-0.23635872
+rank is 83547, and 89401	-0.23636261
+rank is 83561, and 89479	-0.23637782
+rank is 83571, and 89378	-0.23639040
+rank is 83575, and 89368	-0.23640241
+rank is 83636, and 89564	-0.23647931
+rank is 83653, and 89467	-0.23649982
+rank is 83665, and 89281	-0.23652545
+rank is 83678, and 89452	-0.23653959
+rank is 83693, and 89558	-0.23654960
+rank is 83695, and 89639	-0.23655348
+rank is 83696, and 89402	-0.23655622
+rank is 83710, and 89255	-0.23657073
+rank is 83736, and 89272	-0.23659261
+rank is 83782, and 89593	-0.23664984
+rank is 83790, and 89632	-0.23665805
+rank is 83794, and 89314	-0.23666279
+rank is 83795, and 89641	-0.23666407
+rank is 83827, and 89390	-0.23669150
+rank is 83889, and 89330	-0.23676008
+rank is 83903, and 89591	-0.23677340
+rank is 83917, and 89263	-0.23678815
+rank is 83952, and 89594	-0.23682837
+rank is 83975, and 89300	-0.23684423
+rank is 84023, and 89669	-0.23688647
+rank is 84026, and 89638	-0.23688810
+rank is 84034, and 89539	-0.23689830
+rank is 84046, and 89537	-0.23691176
+rank is 84075, and 89279	-0.23693915
+rank is 84163, and 89371	-0.23701569
+rank is 84168, and 89357	-0.23702741
+rank is 84195, and 89423	-0.23705658
+rank is 84221, and 89320	-0.23708181
+rank is 84350, and 89431	-0.23719797
+rank is 84352, and 89710	-0.23719935
+rank is 84355, and 89563	-0.23720112
+rank is 84418, and 89668	-0.23724388
+rank is 84426, and 89308	-0.23725189
+rank is 84436, and 89348	-0.23725981
+rank is 84445, and 89471	-0.23726736
+rank is 84464, and 89389	-0.23728231
+rank is 84487, and 89468	-0.23730463
+rank is 84506, and 89561	-0.23732187
+rank is 84514, and 89647	-0.23732477
+rank is 84543, and 89278	-0.23734254
+rank is 84564, and 89344	-0.23736170
+rank is 84590, and 89350	-0.23737656
+rank is 84712, and 89252	-0.23747087
+rank is 84726, and 89587	-0.23748228
+rank is 84759, and 89269	-0.23751003
+rank is 84773, and 89626	-0.23752072
+rank is 84831, and 89560	-0.23756567
+rank is 84908, and 89455	-0.23762010
+rank is 84911, and 89719	-0.23762192
+rank is 84950, and 89324	-0.23765138
+rank is 84985, and 89291	-0.23767492
+rank is 85076, and 89356	-0.23774268
+rank is 85189, and 89392	-0.23782879
+rank is 85245, and 89536	-0.23786104
+rank is 85454, and 89525	-0.23800056
+rank is 85487, and 89258	-0.23801982
+rank is 85513, and 89393	-0.23804004
+rank is 85643, and 89251	-0.23811911
+rank is 85651, and 89597	-0.23812351
+rank is 85654, and 89347	-0.23812374
+rank is 85946, and 89524	-0.23831140
+rank is 86006, and 89323	-0.23834024
+rank is 86069, and 89257	-0.23837250
+rank is 86136, and 89470	-0.23840448
+rank is 86182, and 89290	-0.23843627
+rank is 86286, and 89516	-0.23850434
+rank is 86473, and 89515	-0.23861918
+rank is 86477, and 89288	-0.23862062
+rank is 86593, and 89287	-0.23868535
+rank is 86671, and 89596	-0.23872876
+rank is 86675, and 89434	-0.23873132
+rank is 86908, and 89603	-0.23884396
+rank is 87109, and 89435	-0.23891802
+rank is 87676, and 89602	-0.23905061
+average rank is 54712.11666666667
+the total len is  18010
+节点	平均损失值
+rank is 0, and 15089	18135813980160.00000000 and label is 	0
+rank is 1, and 78008	12889728483328.00000000 and label is 	0
+rank is 2, and 88210	10573000474624.00000000 and label is 	0
+rank is 3, and 73324	10278601228288.00000000 and label is 	0
+rank is 4, and 76320	9413834309632.00000000 and label is 	0
+rank is 5, and 19672	9208762204160.00000000 and label is 	0
+rank is 6, and 69999	8845473611776.00000000 and label is 	0
+rank is 7, and 73302	7801682788352.00000000 and label is 	0
+rank is 8, and 82355	7593446080512.00000000 and label is 	0
+rank is 9, and 56722	7095161192448.00000000 and label is 	0
+rank is 10, and 57548	6299479179264.00000000 and label is 	0
+rank is 11, and 52152	6174422859776.00000000 and label is 	0
+rank is 12, and 57817	6086783926272.00000000 and label is 	0
+rank is 14, and 10063	5076812300288.00000000 and label is 	0
+rank is 15, and 57377	4003654795264.00000000 and label is 	0
+rank is 16, and 24135	3628763447296.00000000 and label is 	0
+rank is 18, and 13282	2391593975808.00000000 and label is 	0
+rank is 19, and 71106	2196143472640.00000000 and label is 	0
+rank is 20, and 74055	1918559977472.00000000 and label is 	0
+rank is 21, and 3052	1532572336128.00000000 and label is 	0
+rank is 22, and 15577	1485732052992.00000000 and label is 	0
+rank is 23, and 80029	1306866352128.00000000 and label is 	0
+rank is 24, and 73232	1297520263168.00000000 and label is 	0
+rank is 25, and 59355	1140967211008.00000000 and label is 	0
+rank is 26, and 27478	990002216960.00000000 and label is 	0
+rank is 27, and 60740	946228690944.00000000 and label is 	0
+rank is 28, and 71364	730639630336.00000000 and label is 	0
+rank is 29, and 57564	691944161280.00000000 and label is 	0
+rank is 30, and 70523	660540358656.00000000 and label is 	0
+rank is 31, and 57201	596924497920.00000000 and label is 	0
+rank is 32, and 80848	553099919360.00000000 and label is 	0
+rank is 33, and 23411	553058566144.00000000 and label is 	0
+rank is 35, and 83304	497661247488.00000000 and label is 	0
+rank is 36, and 21729	467487883264.00000000 and label is 	0
+rank is 37, and 69284	453269782528.00000000 and label is 	0
+rank is 38, and 63871	445863755776.00000000 and label is 	0
+rank is 40, and 52704	362673307648.00000000 and label is 	0
+rank is 41, and 29879	347792670720.00000000 and label is 	0
+rank is 42, and 3804	329044983808.00000000 and label is 	0
+rank is 43, and 51179	288497270784.00000000 and label is 	0
+average rank is 21.075
+victim precision is  1.0
+victim recall is  0.25
+trigger precision is  1.0
+trigger recall is  0.25
+########################## overall loss rank #################################
+weights are 14.8225 4800.0
+节点	平均损失值
+rank is 0, and 89590	1906.75073242
+rank is 1, and 89290	1839.09619141
+rank is 2, and 89305	1740.67492676
+rank is 3, and 89591	1071.47094727
+rank is 4, and 89306	944.19268799
+rank is 5, and 89291	835.82196045
+rank is 6, and 89347	806.44134521
+rank is 7, and 89348	567.48327637
+rank is 8, and 89608	526.68408203
+rank is 9, and 89699	361.72332764
+rank is 10, and 89662	337.14633179
+rank is 11, and 89416	335.12194824
+rank is 12, and 89719	333.68975830
+rank is 13, and 89708	318.01828003
+rank is 14, and 89422	309.39831543
+rank is 15, and 89698	302.53625488
+rank is 16, and 89609	267.13101196
+rank is 17, and 89707	238.37922668
+rank is 18, and 89630	220.89663696
+rank is 19, and 89720	217.36265564
+rank is 20, and 89297	217.25485229
+rank is 21, and 89573	216.31295776
+rank is 22, and 89423	199.72607422
+rank is 23, and 89281	197.67489624
+rank is 24, and 89417	182.34921265
+rank is 25, and 89296	181.47171021
+rank is 26, and 89282	178.34205627
+rank is 27, and 89572	176.29936218
+rank is 28, and 89629	164.10711670
+rank is 29, and 89663	163.44267273
+rank is 30, and 89626	162.00210571
+rank is 31, and 89339	158.21946716
+rank is 32, and 89299	133.03691101
+rank is 33, and 89338	132.59178162
+rank is 34, and 89674	124.88620758
+rank is 35, and 89627	123.80263519
+rank is 36, and 89554	121.10346222
+rank is 37, and 89321	115.25498199
+rank is 38, and 89287	115.23734283
+rank is 39, and 89288	112.94426727
+rank is 40, and 89597	111.91265869
+rank is 41, and 89675	111.46138763
+rank is 42, and 89596	111.32360077
+rank is 43, and 89555	110.97309113
+rank is 44, and 89509	104.01931000
+rank is 45, and 89593	98.26686859
+rank is 46, and 89320	93.85781860
+rank is 47, and 89300	85.47502899
+rank is 48, and 89618	83.36507416
+rank is 49, and 89392	79.68470764
+rank is 50, and 89510	77.28743744
+rank is 51, and 89351	69.59456635
+rank is 52, and 89341	66.63298798
+rank is 53, and 89393	66.40225220
+rank is 54, and 89350	65.23710632
+rank is 55, and 89342	64.60746002
+rank is 56, and 89429	63.40033722
+rank is 57, and 89407	61.14828873
+rank is 58, and 89263	60.98325348
+rank is 59, and 89594	56.87717438
+rank is 60, and 89525	53.79957581
+rank is 61, and 89474	53.70276642
+rank is 62, and 89470	53.07533646
+rank is 63, and 89617	53.06939697
+rank is 64, and 89503	52.66906738
+rank is 65, and 89447	50.41187668
+rank is 66, and 89264	47.74153900
+rank is 67, and 89488	47.52749634
+rank is 68, and 89408	46.91661072
+rank is 69, and 89329	46.09783554
+rank is 70, and 89504	45.49980164
+rank is 71, and 89524	43.55305099
+rank is 72, and 89729	42.57677460
+rank is 73, and 89428	41.78924561
+rank is 74, and 89659	41.51747894
+rank is 75, and 89473	41.46420288
+rank is 76, and 89435	40.65467834
+rank is 77, and 89641	39.77177811
+rank is 78, and 89566	38.77201843
+rank is 79, and 89489	38.41421509
+rank is 80, and 89660	36.50981140
+rank is 81, and 89330	36.49639893
+rank is 82, and 89615	36.35152054
+rank is 83, and 89680	35.80392838
+rank is 84, and 89471	35.80309296
+rank is 85, and 89389	35.21159363
+rank is 86, and 89399	34.60554504
+rank is 87, and 89309	34.52286530
+rank is 88, and 89482	33.78293991
+rank is 89, and 89682	33.63140106
+rank is 90, and 89446	33.41232300
+rank is 91, and 89562	33.12125397
+rank is 92, and 89551	32.01055527
+rank is 93, and 89642	31.90619659
+rank is 94, and 89367	31.42019272
+rank is 95, and 89547	31.31453705
+rank is 96, and 89316	30.93512344
+rank is 97, and 89412	30.74656677
+rank is 98, and 89483	30.67416000
+rank is 99, and 89655	30.50353813
+rank is 100, and 89457	30.49592209
+rank is 101, and 89324	30.33752251
+rank is 102, and 89370	30.33316612
+rank is 103, and 89505	30.19286919
+rank is 105, and 89494	29.82583809
+rank is 106, and 89728	29.78010559
+rank is 107, and 89358	29.76328850
+rank is 108, and 89718	29.46771812
+rank is 109, and 89343	29.09270859
+rank is 110, and 89434	28.90892601
+rank is 111, and 89451	28.43781090
+rank is 112, and 89567	28.07980919
+rank is 113, and 89430	27.94188118
+rank is 114, and 89448	27.77148438
+rank is 115, and 89354	27.24509430
+rank is 116, and 89469	26.57164001
+rank is 117, and 89398	26.56233788
+rank is 118, and 89565	26.16433525
+rank is 119, and 89694	26.10310173
+rank is 120, and 89614	26.09475136
+rank is 121, and 89315	25.91419601
+rank is 122, and 89418	25.78886795
+rank is 123, and 89526	25.67538834
+rank is 124, and 89569	25.55148315
+rank is 125, and 89328	25.54514503
+rank is 126, and 89667	25.49600983
+rank is 127, and 89559	25.30503845
+rank is 128, and 89403	25.04811478
+rank is 129, and 89570	24.98177528
+rank is 130, and 89468	24.88636398
+rank is 131, and 89681	24.58902740
+rank is 132, and 89308	24.56998634
+rank is 133, and 89612	24.42410851
+rank is 134, and 89619	24.10875702
+rank is 135, and 89325	24.05489540
+rank is 136, and 89390	23.80477142
+rank is 137, and 89490	23.74880409
+rank is 138, and 89467	23.50342369
+rank is 139, and 89376	23.40049934
+rank is 140, and 89373	23.36978722
+rank is 141, and 89544	23.29142380
+rank is 142, and 89355	23.10804749
+rank is 143, and 89595	23.00384140
+rank is 144, and 89535	22.90168571
+rank is 145, and 89556	22.86730003
+rank is 146, and 89695	22.83707428
+rank is 147, and 89481	22.65976524
+rank is 149, and 89362	22.57622719
+rank is 150, and 89631	22.55839348
+rank is 151, and 89353	22.43461418
+rank is 152, and 89672	22.26461792
+rank is 153, and 89592	22.19680214
+rank is 154, and 89294	22.19666481
+rank is 155, and 89267	22.09792137
+rank is 156, and 89298	21.81736374
+rank is 157, and 89495	21.54832649
+rank is 158, and 89406	21.33586693
+rank is 159, and 89637	21.13367081
+rank is 160, and 89424	20.90737915
+rank is 161, and 89363	20.80207062
+rank is 162, and 89380	20.67187500
+rank is 163, and 89552	20.59989929
+rank is 164, and 89658	20.49689674
+rank is 165, and 89721	20.15323448
+rank is 166, and 89314	20.02874756
+rank is 167, and 89577	19.89131546
+rank is 168, and 89279	19.59593391
+rank is 169, and 89304	19.53433418
+rank is 170, and 89607	19.44125366
+rank is 171, and 89691	19.43297958
+rank is 172, and 89506	19.37486458
+rank is 173, and 89323	19.35210800
+rank is 174, and 89583	19.28089142
+rank is 175, and 89622	19.21895409
+rank is 176, and 89580	19.21790504
+rank is 177, and 89529	19.18441582
+rank is 179, and 89397	19.06726074
+rank is 180, and 89460	19.05983734
+rank is 181, and 89310	18.95120430
+rank is 182, and 89604	18.91332626
+rank is 183, and 89537	18.86168861
+rank is 184, and 89322	18.79624367
+rank is 185, and 89388	18.72325516
+rank is 186, and 89444	18.67089081
+rank is 187, and 89307	18.60222244
+rank is 188, and 89472	18.59485245
+rank is 189, and 89284	18.58961678
+rank is 190, and 89611	18.50977325
+rank is 191, and 89466	18.49426270
+rank is 192, and 89511	18.48856544
+rank is 193, and 89712	18.43642235
+rank is 194, and 89289	18.37093925
+rank is 195, and 89586	18.22400856
+rank is 196, and 89530	18.16324806
+rank is 197, and 89571	18.08098984
+rank is 198, and 89507	18.06425095
+rank is 200, and 89671	17.40415955
+rank is 201, and 89421	17.32882500
+rank is 202, and 89538	17.03598595
+rank is 203, and 89409	16.91169739
+rank is 204, and 89649	16.78671646
+rank is 205, and 89499	16.76538849
+rank is 206, and 89379	16.75345421
+rank is 207, and 89301	16.72507858
+rank is 208, and 89337	16.71884155
+rank is 209, and 89696	16.64689064
+rank is 210, and 89475	16.42081070
+rank is 211, and 89652	16.42018127
+rank is 212, and 89601	16.41464424
+rank is 213, and 89574	16.34263039
+rank is 214, and 89255	16.32686234
+rank is 215, and 89646	16.31719780
+rank is 216, and 89455	16.28242302
+rank is 217, and 89501	16.24788094
+rank is 218, and 89516	16.10578156
+rank is 219, and 89439	15.97010708
+rank is 220, and 89381	15.88587666
+rank is 221, and 89382	15.69511604
+rank is 222, and 89496	15.64573383
+rank is 223, and 89523	15.61620903
+rank is 224, and 89550	15.60448170
+rank is 225, and 89463	15.59804344
+rank is 226, and 89502	15.49786186
+rank is 227, and 89293	15.48720551
+rank is 228, and 89286	15.47096539
+rank is 229, and 89394	15.30650234
+rank is 230, and 89484	15.26054859
+rank is 232, and 89266	15.23890972
+rank is 233, and 89589	15.15580845
+rank is 234, and 89431	15.10981083
+rank is 235, and 89625	15.00789738
+rank is 236, and 89436	14.94969273
+rank is 237, and 89250	14.92442322
+rank is 238, and 89344	14.89580822
+rank is 239, and 89361	14.88669300
+rank is 240, and 89643	14.88608932
+rank is 241, and 89640	14.87824059
+rank is 242, and 89385	14.85742950
+rank is 243, and 89414	14.79209042
+rank is 244, and 89280	14.71683311
+rank is 245, and 89478	14.67488098
+rank is 246, and 89616	14.65029144
+rank is 247, and 89664	14.44424534
+rank is 248, and 89520	14.40954399
+rank is 249, and 89613	14.39566040
+rank is 250, and 89610	14.37593365
+rank is 251, and 89568	14.32556915
+rank is 252, and 89442	14.30055618
+rank is 253, and 89432	14.29641438
+rank is 254, and 89253	14.24335575
+rank is 255, and 89277	14.23021221
+rank is 256, and 89487	14.20706367
+rank is 257, and 89598	14.16835976
+rank is 258, and 89415	14.15018749
+rank is 259, and 89346	14.14810658
+rank is 260, and 89265	14.14652348
+rank is 261, and 89508	14.04675102
+rank is 262, and 89517	14.04615593
+rank is 264, and 89661	14.01889038
+rank is 265, and 89268	14.00209522
+rank is 266, and 89427	13.95983219
+rank is 267, and 89283	13.93963146
+rank is 268, and 89443	13.85793781
+rank is 269, and 89259	13.84242916
+rank is 270, and 89454	13.82145405
+rank is 271, and 89519	13.76123714
+rank is 272, and 89285	13.75641918
+rank is 274, and 89395	13.58461094
+rank is 275, and 89274	13.53260612
+rank is 276, and 89262	13.51404667
+rank is 277, and 89587	13.50340080
+rank is 278, and 89256	13.49059963
+rank is 280, and 89628	13.43417072
+rank is 281, and 89271	13.43388748
+rank is 282, and 89319	13.42894554
+rank is 283, and 89541	13.31998730
+rank is 284, and 89536	13.28122997
+rank is 285, and 89531	13.27847767
+rank is 287, and 89548	13.24026966
+rank is 288, and 89311	13.21851635
+rank is 289, and 89312	13.18586731
+rank is 291, and 89278	12.94920921
+rank is 293, and 89486	12.85904884
+rank is 294, and 89515	12.81461906
+rank is 296, and 89456	12.60175991
+rank is 297, and 89345	12.53003693
+rank is 299, and 89722	12.35777760
+rank is 300, and 89433	12.23660183
+rank is 301, and 89703	12.06622410
+rank is 302, and 89364	11.94263172
+rank is 303, and 89334	11.76642799
+rank is 305, and 89413	11.50420761
+rank is 306, and 89400	11.24134827
+rank is 307, and 89715	11.10534286
+rank is 309, and 89258	11.00098991
+rank is 313, and 89396	10.66850281
+rank is 314, and 89532	10.65830517
+rank is 315, and 89500	10.63608265
+rank is 317, and 89727	10.57115746
+rank is 318, and 89639	10.54011822
+rank is 319, and 89261	10.49018288
+rank is 320, and 89254	10.48380470
+rank is 321, and 89669	10.48269081
+rank is 323, and 89563	10.44411469
+rank is 324, and 89723	10.43861008
+rank is 325, and 89697	10.40295982
+rank is 326, and 89638	10.30601788
+rank is 329, and 89706	10.14497185
+rank is 330, and 89518	10.13342476
+rank is 331, and 89588	9.97809219
+rank is 333, and 89676	9.88815975
+rank is 334, and 89514	9.86532307
+rank is 336, and 89634	9.79063702
+rank is 337, and 89564	9.74591923
+rank is 338, and 89673	9.67710686
+rank is 339, and 89445	9.62590504
+rank is 340, and 89340	9.61583614
+rank is 341, and 89685	9.57144070
+rank is 342, and 89332	9.53831100
+rank is 344, and 89313	9.45603561
+rank is 345, and 89724	9.35330677
+rank is 346, and 89709	9.31161880
+rank is 347, and 89679	9.21832180
+rank is 348, and 89295	9.16533852
+rank is 349, and 89391	9.08436108
+rank is 350, and 89700	9.07426262
+rank is 352, and 89292	8.98460674
+rank is 353, and 89670	8.80646801
+rank is 354, and 89688	8.79438210
+rank is 355, and 89668	8.77935982
+rank is 356, and 89549	8.73547840
+rank is 357, and 89426	8.71933651
+rank is 358, and 89485	8.67984867
+rank is 359, and 89493	8.63718700
+rank is 361, and 89349	8.54497337
+rank is 363, and 89645	8.37619781
+rank is 365, and 89480	7.94018364
+rank is 366, and 89553	7.88119793
+rank is 369, and 89257	7.58530235
+rank is 370, and 89711	7.57353306
+rank is 374, and 89352	7.33692646
+rank is 375, and 89539	7.17243385
+rank is 377, and 89462	7.00073528
+rank is 378, and 89260	6.95958424
+rank is 381, and 89333	6.81635523
+rank is 382, and 89317	6.73405123
+rank is 393, and 89558	6.23724222
+rank is 405, and 89425	5.88673210
+rank is 406, and 89624	5.84246349
+rank is 409, and 89318	5.80609226
+rank is 412, and 89540	5.73103237
+rank is 415, and 89701	5.53307199
+rank is 416, and 89561	5.51432419
+rank is 418, and 89705	5.47912216
+rank is 419, and 89479	5.39512825
+rank is 420, and 89461	5.28089571
+rank is 421, and 89687	5.27173615
+rank is 425, and 89644	5.03978539
+rank is 426, and 89710	4.99798346
+rank is 430, and 89273	4.84996939
+rank is 437, and 89331	4.68220901
+rank is 443, and 89623	4.54503775
+rank is 446, and 89491	4.51196384
+rank is 448, and 89492	4.49403238
+rank is 460, and 89716	4.21003342
+rank is 462, and 89405	4.16149235
+rank is 464, and 89557	4.13196325
+rank is 467, and 89452	3.99825644
+rank is 471, and 89717	3.95985818
+rank is 472, and 89438	3.95249867
+rank is 476, and 89666	3.92960453
+rank is 477, and 89560	3.91906476
+rank is 482, and 89465	3.82440758
+rank is 488, and 89368	3.76896620
+rank is 492, and 89702	3.75788832
+rank is 496, and 89528	3.73440266
+rank is 497, and 89404	3.72719359
+rank is 503, and 89459	3.64604640
+rank is 516, and 89575	3.49651408
+rank is 520, and 89704	3.45962095
+rank is 521, and 89366	3.45781755
+rank is 522, and 89369	3.40222502
+rank is 525, and 89378	3.38803482
+rank is 526, and 89453	3.37529278
+rank is 527, and 89686	3.33868504
+rank is 533, and 89620	3.26572490
+rank is 534, and 89513	3.26296186
+rank is 535, and 89603	3.25862694
+rank is 538, and 89576	3.23526883
+rank is 539, and 89272	3.22255898
+rank is 553, and 89512	3.02611399
+rank is 554, and 89527	3.02127099
+rank is 555, and 89605	3.00057268
+rank is 557, and 89678	2.99370217
+rank is 564, and 89437	2.94358182
+rank is 569, and 89693	2.85164690
+rank is 577, and 89621	2.79647923
+rank is 597, and 89327	2.67729735
+rank is 598, and 89464	2.67307162
+rank is 601, and 89665	2.64650393
+rank is 624, and 89377	2.52983284
+rank is 631, and 89458	2.51156306
+rank is 640, and 89602	2.43848920
+rank is 644, and 89656	2.42183423
+rank is 647, and 89606	2.41356421
+rank is 677, and 89384	2.23298478
+rank is 678, and 89365	2.22335672
+rank is 685, and 89387	2.19519114
+rank is 703, and 89648	2.15400815
+rank is 707, and 89336	2.13370252
+rank is 725, and 89657	2.07141805
+rank is 726, and 89692	2.07111478
+rank is 728, and 89632	2.06153059
+rank is 731, and 89326	2.05615354
+rank is 751, and 89599	1.99148405
+rank is 768, and 89677	1.95087075
+rank is 785, and 89252	1.89901805
+rank is 796, and 89270	1.86875892
+rank is 807, and 89633	1.84501708
+rank is 826, and 89276	1.78668833
+rank is 827, and 89521	1.78571332
+rank is 840, and 89410	1.73817194
+rank is 851, and 89600	1.71302080
+rank is 855, and 89522	1.70806158
+rank is 894, and 89498	1.61649358
+rank is 912, and 89582	1.55819595
+rank is 922, and 89411	1.54225230
+rank is 932, and 89647	1.52900743
+rank is 938, and 89497	1.52509058
+rank is 960, and 89386	1.49365377
+rank is 991, and 89383	1.43234181
+rank is 992, and 89302	1.43108547
+rank is 1070, and 89251	1.32440495
+rank is 1088, and 89275	1.30088663
+rank is 1108, and 89476	1.27984345
+rank is 1145, and 89585	1.23432732
+rank is 1155, and 89303	1.21443772
+rank is 1165, and 89335	1.20364964
+rank is 1196, and 89269	1.17044330
+rank is 1247, and 89477	1.11402202
+rank is 1254, and 89543	1.09918749
+rank is 1275, and 89581	1.08072245
+rank is 1326, and 89533	1.02565551
+rank is 1372, and 89542	0.97802830
+rank is 1380, and 89534	0.97206581
+rank is 1433, and 89635	0.92717516
+rank is 1526, and 89636	0.85557920
+rank is 1527, and 89726	0.85546190
+rank is 1672, and 89371	0.76745808
+rank is 1832, and 89419	0.68569988
+rank is 1893, and 89584	0.65726763
+rank is 1905, and 89450	0.65322775
+rank is 1950, and 89372	0.63448793
+rank is 1990, and 89449	0.62617552
+rank is 2045, and 89725	0.60764253
+rank is 2071, and 89420	0.59435934
+rank is 2375, and 89713	0.49327809
+rank is 2647, and 89374	0.42405799
+rank is 2779, and 89356	0.39778501
+rank is 2780, and 89357	0.39748889
+rank is 2870, and 89714	0.37575632
+rank is 2963, and 89375	0.35429168
+rank is 2987, and 89441	0.34885779
+rank is 2998, and 89578	0.34648943
+rank is 3238, and 89579	0.30426323
+rank is 3633, and 89650	0.23974627
+rank is 4128, and 89651	0.17251760
+rank is 4377, and 89440	0.14238867
+rank is 25349, and 89359	-0.07854328
+rank is 25385, and 89653	-0.08019814
+rank is 25464, and 89401	-0.08419751
+rank is 25763, and 89654	-0.09708443
+rank is 25782, and 89402	-0.09776810
+rank is 25803, and 89683	-0.09868471
+rank is 26342, and 89360	-0.12087367
+rank is 26501, and 89684	-0.12670377
+rank is 29752, and 89690	-0.22107585
+rank is 31494, and 89545	-0.25866103
+rank is 32298, and 89546	-0.27364117
+rank is 32485, and 89689	-0.27713096
+average rank is 1081.4875
+the total len is  18010
+节点	平均损失值
+rank is 0, and 50785	22334368528784468297964847104.00000000 and label is 	0
+rank is 1, and 57845	16058603203207267639449616384.00000000 and label is 	0
+rank is 2, and 59254	9820411386551019313077157888.00000000 and label is 	0
+rank is 3, and 82212	16707391351627441139351552.00000000 and label is 	0
+rank is 4, and 63769	208364621223833936855040.00000000 and label is 	0
+rank is 5, and 74193	8483499860922074136576.00000000 and label is 	0
+rank is 6, and 12937	6262752366667545706496.00000000 and label is 	0
+rank is 7, and 80431	4461251998599354515456.00000000 and label is 	0
+rank is 8, and 56722	4364947587117617250304.00000000 and label is 	0
+rank is 9, and 87702	2979727598981232984064.00000000 and label is 	0
+rank is 10, and 16363	1471503468234757111808.00000000 and label is 	0
+rank is 11, and 83641	86113803463974453248.00000000 and label is 	0
+rank is 12, and 61133	74367140202303979520.00000000 and label is 	0
+rank is 13, and 23456	71484796858368262144.00000000 and label is 	0
+rank is 14, and 43510	44498097593210896384.00000000 and label is 	0
+rank is 15, and 67609	4649431702853124096.00000000 and label is 	0
+rank is 16, and 19889	4155650651545665536.00000000 and label is 	0
+rank is 17, and 21729	1108142381737181184.00000000 and label is 	0
+rank is 18, and 36072	730499445136818176.00000000 and label is 	0
+rank is 19, and 82601	669673224937668608.00000000 and label is 	0
+rank is 20, and 62574	461549280256065536.00000000 and label is 	0
+rank is 21, and 50402	453072870239633408.00000000 and label is 	0
+rank is 22, and 83304	298868151150444544.00000000 and label is 	0
+rank is 23, and 88648	72575661583106048.00000000 and label is 	0
+rank is 24, and 63871	57376064380338176.00000000 and label is 	0
+rank is 25, and 51534	13187405024591872.00000000 and label is 	0
+rank is 26, and 28759	10308646286131200.00000000 and label is 	0
+rank is 27, and 75488	4975005037232128.00000000 and label is 	0
+rank is 28, and 49903	3033818063699968.00000000 and label is 	0
+rank is 29, and 71593	1439312126148608.00000000 and label is 	0
+rank is 30, and 24669	1129317358632960.00000000 and label is 	0
+rank is 31, and 52233	725445007900672.00000000 and label is 	0
+rank is 32, and 33935	289327653322752.00000000 and label is 	0
+rank is 33, and 7353	271907366633472.00000000 and label is 	0
+rank is 34, and 71106	231284156661760.00000000 and label is 	0
+rank is 35, and 586	219716316561408.00000000 and label is 	0
+rank is 36, and 69744	179557684477952.00000000 and label is 	0
+rank is 37, and 87968	94642792038400.00000000 and label is 	0
+rank is 38, and 15577	71745499299840.00000000 and label is 	0
+rank is 39, and 57761	31880971812864.00000000 and label is 	0
+rank is 40, and 52080	26459739521024.00000000 and label is 	0
+rank is 41, and 44218	23075900882944.00000000 and label is 	0
+rank is 42, and 72155	18894490173440.00000000 and label is 	0
+rank is 43, and 15089	16879953379328.00000000 and label is 	0
+rank is 44, and 74055	15685740658688.00000000 and label is 	0
+rank is 45, and 78008	14710654107648.00000000 and label is 	0
+rank is 46, and 73324	10270206328832.00000000 and label is 	0
+rank is 47, and 88210	9723472510976.00000000 and label is 	0
+rank is 48, and 76320	9152636125184.00000000 and label is 	0
+rank is 49, and 19672	8605419438080.00000000 and label is 	0
+rank is 50, and 69999	8302889009152.00000000 and label is 	0
+rank is 51, and 30759	7771603337216.00000000 and label is 	0
+rank is 52, and 73302	7239301595136.00000000 and label is 	0
+rank is 53, and 82355	6995882541056.00000000 and label is 	0
+rank is 54, and 12337	6665134931968.00000000 and label is 	0
+rank is 55, and 59167	5797631229952.00000000 and label is 	0
+rank is 56, and 57548	5775373631488.00000000 and label is 	0
+rank is 57, and 52152	5715996442624.00000000 and label is 	0
+rank is 58, and 57817	5620756381696.00000000 and label is 	0
+rank is 59, and 20944	5285816565760.00000000 and label is 	0
+rank is 60, and 76237	4943112044544.00000000 and label is 	0
+rank is 62, and 10063	4624895442944.00000000 and label is 	0
+rank is 63, and 52704	4206310457344.00000000 and label is 	0
+rank is 64, and 57377	3734908436480.00000000 and label is 	0
+rank is 65, and 24135	3730199281664.00000000 and label is 	0
+rank is 67, and 80029	2456585240576.00000000 and label is 	0
+rank is 68, and 13282	2376083701760.00000000 and label is 	0
+rank is 69, and 25593	2011324350464.00000000 and label is 	0
+rank is 70, and 16211	1566392975360.00000000 and label is 	0
+rank is 71, and 3052	1396222459904.00000000 and label is 	0
+rank is 72, and 22958	1312069779456.00000000 and label is 	0
+rank is 73, and 73232	1190260375552.00000000 and label is 	0
+rank is 74, and 60740	1067440406528.00000000 and label is 	0
+rank is 75, and 59355	1063660617728.00000000 and label is 	0
+rank is 76, and 27478	1022580752384.00000000 and label is 	0
+rank is 77, and 76247	809306619904.00000000 and label is 	0
+rank is 78, and 71364	687881125888.00000000 and label is 	0
+rank is 79, and 70523	645197529088.00000000 and label is 	0
+rank is 80, and 57564	637616193536.00000000 and label is 	0
+rank is 81, and 57201	576150372352.00000000 and label is 	0
+rank is 82, and 1101	569937035264.00000000 and label is 	0
+rank is 83, and 23411	506780778496.00000000 and label is 	0
+rank is 84, and 80848	504317870080.00000000 and label is 	0
+rank is 86, and 69284	427439685632.00000000 and label is 	0
+rank is 87, and 71644	388287594496.00000000 and label is 	0
+rank is 88, and 77790	386119630848.00000000 and label is 	0
+rank is 89, and 29879	378193018880.00000000 and label is 	0
+rank is 91, and 3804	329043017728.00000000 and label is 	0
+rank is 92, and 51179	258088370176.00000000 and label is 	0
+average rank is 44.674157303370784
+victim precision is  1.0
+victim recall is  0.55625
+trigger precision is  1.0
+trigger recall is  0.55625
+====================================================================================================
+The node selection time is 12.298001289367676
+====================================================================================================
+########## Before Defense, the Attack Performance #############
+The ASR is 0.0
+The CA is 0.42633053221288514
+########## After Defense, the Attack Performance #############
+====================================================================================================
+The relearn time cost is 2.154780387878418
+====================================================================================================
+The ASR is 0.8819150924682617
+The CA is 0.422296918767507
+------ Use best configs ------
+Namespace(activation='prelu', alpha_l=3, attn_drop=0.1, backdoor_test_file='./backdoor/Cora_rep.pt', backdoor_train_file='./Flickr/poison_UGBA_train_Flickr_vs_node_160_seed_0_trigger_size_3.pt', batch_size=32, concat_hidden=True, dataset='flickr', decoder='gat', deg4feat=False, device=0, drop_edge_rate=0, dropout=0.5, encoder='gat', hidden=64, in_drop=0.2, k_hop=0, linear_prob=True, load_model=False, logging=False, loss_fn='sce', lr=0.0015, lr_f=0.01, mask_rate=0.1, max_epoch=2000, max_epoch_f=600, negative_slope=0.2, norm='layernorm', num_decoder_layer=1, num_heads=4, num_hidden=1024, num_layers=2, num_out_heads=1, optimizer='adam', pooling='mean', replace_rate=0.0, residual=False, save_model=True, scheduler=True, seeds=[123], target_class=6, test_model='GCN', train_lr=0.01, use_cfg=True, warmup_steps=-1, weight_decay=0.0001, weight_decay_benign=0.0005, weight_decay_f=0.0005)
+89250
+torch.Size([2, 577722])
+tensor([[0.0000, 0.0023, 0.0023,  ..., 0.0000, 0.0069, 0.0000],
+        [0.0038, 0.0038, 0.0000,  ..., 0.0000, 0.0077, 0.0019],
+        [0.0000, 0.0000, 0.0104,  ..., 0.0000, 0.0000, 0.0078],
+        ...,
+        [0.0088, 0.0015, 0.0015,  ..., 0.0088, 0.0015, 0.0015],
+        [0.0094, 0.0000, 0.0019,  ..., 0.0019, 0.0000, 0.0000],
+        [0.0000, 0.0000, 0.0000,  ..., 0.0032, 0.0000, 0.0000]])
+tensor([[0.0000, 0.0023, 0.0023,  ..., 0.0000, 0.0069, 0.0000],
+        [0.0038, 0.0038, 0.0000,  ..., 0.0000, 0.0077, 0.0019],
+        [0.0000, 0.0000, 0.0104,  ..., 0.0000, 0.0000, 0.0078],
+        ...,
+        [0.0088, 0.0015, 0.0015,  ..., 0.0088, 0.0015, 0.0015],
+        [0.0094, 0.0000, 0.0019,  ..., 0.0019, 0.0000, 0.0000],
+        [0.0000, 0.0000, 0.0000,  ..., 0.0032, 0.0000, 0.0000]])
+89730
+original labels are tensor([6, 6, 6, 6, 6, 6, 6, 6, 3, 6, 2, 0, 6, 6, 6, 6, 1, 6, 6, 6, 6, 4, 6, 1,
+        1, 6, 0, 6, 6, 6, 6, 6, 6, 1, 0, 6, 6, 4, 6, 3, 4, 4, 4, 2, 6, 4, 1, 6,
+        6, 6, 2, 4, 4, 6, 4, 3, 3, 6, 6, 6, 1, 6, 6, 6, 6, 6, 6, 0, 6, 6, 6, 6,
+        4, 0, 6, 1, 6, 6, 6, 6, 6, 6, 0, 4, 6, 4, 4, 6, 1, 1, 6, 6, 6, 6, 0, 6,
+        6, 4, 2, 6, 4, 1, 6, 6, 4, 6, 1, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+        2, 6, 6, 6, 2, 6, 6, 4, 6, 6, 6, 6, 4, 2, 4, 2, 6, 6, 6, 3, 6, 0, 3, 6,
+        4, 6, 5, 6, 6, 3, 6, 6, 6, 6, 6, 6, 4, 3, 0, 3])
+modified labels are tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+backdoor dataset information:
+NumberNodes: torch.Size([89730, 500])
+TrainMask: tensor(81, dtype=torch.uint8)
+TestMask: tensor(41, dtype=torch.uint8)
+ValMask: tensor(40, dtype=torch.uint8)
+####### Run 0 for seed 123
+tensor([[0.9432, 0.0132, 0.0057,  ..., 0.0072, 0.0123, 0.0105],
+        [0.9431, 0.0125, 0.0059,  ..., 0.0074, 0.0133, 0.0096],
+        [0.9430, 0.0132, 0.0058,  ..., 0.0073, 0.0128, 0.0103],
+        ...,
+        [0.9425, 0.0106, 0.0057,  ..., 0.0127, 0.0094, 0.0096],
+        [0.9417, 0.0112, 0.0059,  ..., 0.0069, 0.0125, 0.0101],
+        [0.9438, 0.0110, 0.0061,  ..., 0.0074, 0.0118, 0.0097]],
+       device='cuda:0')
+====================================================================================================
+Time cost of calculating both score is 2812.0873653888702
+====================================================================================================
+tensor(86.0454, device='cuda:0')
+tensor(4536.2197, device='cuda:0')
+tensor(5.2516e-05, device='cuda:0')
+tensor(0.0004, device='cuda:0')
+########################## attr loss rank #################################
+节点	平均损失值
+rank is 0, and 89305	194.55264282
+rank is 1, and 89306	102.09863281
+rank is 2, and 89662	84.09346771
+rank is 3, and 89290	52.10207367
+rank is 4, and 89663	51.64585876
+rank is 5, and 89608	44.45907211
+rank is 6, and 89590	36.54857254
+rank is 7, and 89291	32.54060364
+rank is 8, and 89698	31.03396034
+rank is 9, and 89609	27.76288414
+rank is 10, and 89591	21.84296036
+rank is 11, and 89699	20.48369217
+rank is 12, and 89422	19.74020767
+rank is 13, and 89707	19.46527290
+rank is 14, and 89423	15.25628853
+rank is 15, and 89708	14.32379341
+rank is 16, and 89455	13.82852459
+rank is 17, and 89296	13.52269936
+rank is 18, and 89297	12.91272163
+rank is 19, and 89347	11.86005783
+rank is 20, and 89281	11.48949623
+rank is 21, and 89488	11.02689266
+rank is 22, and 89456	9.56433582
+rank is 23, and 89722	8.62904644
+rank is 24, and 89348	8.50941086
+rank is 25, and 89282	8.39541912
+rank is 26, and 89593	8.39388657
+rank is 27, and 89728	7.36369801
+rank is 28, and 89563	7.33738375
+rank is 29, and 89729	7.23650980
+rank is 30, and 89564	7.17639351
+rank is 31, and 89321	7.02026844
+rank is 32, and 89723	6.92993259
+rank is 33, and 89489	6.85934973
+rank is 34, and 89350	6.59656525
+rank is 35, and 89287	6.59151983
+rank is 36, and 89395	6.54633713
+rank is 37, and 89320	6.21076775
+rank is 38, and 89618	5.97505760
+rank is 39, and 89680	5.90767241
+rank is 40, and 89446	5.85700274
+rank is 41, and 89338	5.85194492
+rank is 42, and 89339	5.81700945
+rank is 43, and 89396	5.74943066
+rank is 44, and 89617	5.64450598
+rank is 45, and 89416	5.51665020
+rank is 46, and 89351	5.40489388
+rank is 47, and 89594	5.36028814
+rank is 48, and 89554	5.27821159
+rank is 49, and 89417	5.24624443
+rank is 50, and 89447	5.19513130
+rank is 51, and 89551	5.11747932
+rank is 52, and 89548	4.91607380
+rank is 53, and 89293	4.79961872
+rank is 54, and 89629	4.67716646
+rank is 55, and 89341	4.64868593
+rank is 56, and 89288	4.64223337
+rank is 57, and 89294	4.54979706
+rank is 58, and 89681	4.43042898
+rank is 59, and 89279	4.37634134
+rank is 60, and 89555	4.33763599
+rank is 61, and 89630	4.10693312
+rank is 62, and 89342	3.91232252
+rank is 63, and 89549	3.89260435
+rank is 64, and 89552	3.64322352
+rank is 65, and 89278	3.51459670
+rank is 66, and 89719	3.44980431
+rank is 67, and 89572	3.33201051
+rank is 68, and 89315	3.20683718
+rank is 69, and 89668	3.19347095
+rank is 70, and 89314	3.19039702
+rank is 71, and 89317	3.09254241
+rank is 72, and 89267	2.83690691
+rank is 73, and 89645	2.83545685
+rank is 74, and 89260	2.82431149
+rank is 75, and 89566	2.82408571
+rank is 76, and 89573	2.81871533
+rank is 77, and 89413	2.81479335
+rank is 78, and 89261	2.80956531
+rank is 79, and 89318	2.77171540
+rank is 80, and 89669	2.76837707
+rank is 81, and 89266	2.75497580
+rank is 82, and 89720	2.74805403
+rank is 83, and 89506	2.73906207
+rank is 84, and 89414	2.66018248
+rank is 85, and 89443	2.57346749
+rank is 86, and 89596	2.56110191
+rank is 87, and 89284	2.52960777
+rank is 88, and 89444	2.52219605
+rank is 89, and 89567	2.43431902
+rank is 90, and 89407	2.35535455
+rank is 91, and 89482	2.24305081
+rank is 92, and 89644	2.19153357
+rank is 93, and 89299	2.18923736
+rank is 94, and 89486	2.16981244
+rank is 95, and 89597	2.16342330
+rank is 96, and 89324	2.16285348
+rank is 97, and 89483	1.94246185
+rank is 98, and 89323	1.94046700
+rank is 99, and 89674	1.86683524
+rank is 100, and 89509	1.86478603
+rank is 101, and 89389	1.83685827
+rank is 102, and 89285	1.82834494
+rank is 103, and 89255	1.82012749
+rank is 104, and 89308	1.80867946
+rank is 105, and 89408	1.78155029
+rank is 106, and 89452	1.76941669
+rank is 107, and 89614	1.75061369
+rank is 108, and 89300	1.74901032
+rank is 109, and 89332	1.73770547
+rank is 110, and 89615	1.72822988
+rank is 111, and 89309	1.71893156
+rank is 112, and 89507	1.68667829
+rank is 113, and 89485	1.66380310
+rank is 114, and 89254	1.64138627
+rank is 115, and 89624	1.63411200
+rank is 116, and 89333	1.59215569
+rank is 117, and 89344	1.58114028
+rank is 118, and 89453	1.56316352
+rank is 119, and 89380	1.51272464
+rank is 120, and 89510	1.50166309
+rank is 121, and 89345	1.49063027
+rank is 122, and 89675	1.46849036
+rank is 123, and 89390	1.44257295
+rank is 124, and 89536	1.28501225
+rank is 125, and 89701	1.28500700
+rank is 126, and 89537	1.27155757
+rank is 127, and 89353	1.21515751
+rank is 128, and 89354	1.18699896
+rank is 129, and 89494	1.17753637
+rank is 130, and 89716	1.17268908
+rank is 131, and 89687	1.13288081
+rank is 132, and 89717	1.12357855
+rank is 133, and 89672	1.10379112
+rank is 134, and 89392	1.08526635
+rank is 135, and 89467	1.05958343
+rank is 136, and 89495	1.04595077
+rank is 137, and 89381	1.04592633
+rank is 138, and 89659	1.02702701
+rank is 139, and 89711	1.00490749
+rank is 140, and 89503	1.00232160
+rank is 141, and 89587	0.99571836
+rank is 142, and 89695	0.99540663
+rank is 143, and 89504	0.99392575
+rank is 144, and 89393	0.97922862
+rank is 145, and 89623	0.97329932
+rank is 146, and 89702	0.95979601
+rank is 147, and 89311	0.95145369
+rank is 148, and 89678	0.93004268
+rank is 149, and 89468	0.92487228
+rank is 150, and 89660	0.91030794
+rank is 151, and 89530	0.90198755
+rank is 152, and 89569	0.90167016
+rank is 153, and 89686	0.90126950
+rank is 154, and 89312	0.89920956
+rank is 155, and 89480	0.89554828
+rank is 156, and 89263	0.88821840
+rank is 157, and 89696	0.87760514
+rank is 158, and 89528	0.85902381
+rank is 159, and 89531	0.84223151
+rank is 160, and 89329	0.83988285
+rank is 161, and 89710	0.83629417
+rank is 162, and 89570	0.82962579
+rank is 163, and 89671	0.81538135
+rank is 164, and 89588	0.79749388
+rank is 165, and 89666	0.77984875
+rank is 166, and 89470	0.77842963
+rank is 167, and 89264	0.75652975
+rank is 168, and 89558	0.74434835
+rank is 169, and 89677	0.73405856
+rank is 170, and 89330	0.71595073
+rank is 171, and 89435	0.71409142
+rank is 172, and 89513	0.70942771
+rank is 173, and 89362	0.70586354
+rank is 174, and 89465	0.69537383
+rank is 175, and 89434	0.69459802
+rank is 176, and 89479	0.67640054
+rank is 177, and 89459	0.65982568
+rank is 178, and 89363	0.65644187
+rank is 179, and 89471	0.65085500
+rank is 180, and 89524	0.64945590
+rank is 181, and 89458	0.64490598
+rank is 182, and 89525	0.63712710
+rank is 183, and 89369	0.63687623
+rank is 184, and 89501	0.63244843
+rank is 185, and 89576	0.62770158
+rank is 186, and 89665	0.61814696
+rank is 187, and 89368	0.61652637
+rank is 188, and 89527	0.61363357
+rank is 189, and 89626	0.60241437
+rank is 190, and 89627	0.59665221
+rank is 191, and 89464	0.58408964
+rank is 192, and 89500	0.58292633
+rank is 193, and 89512	0.54883540
+rank is 194, and 89575	0.54457134
+rank is 195, and 89399	0.54185808
+rank is 196, and 89519	0.53794032
+rank is 197, and 89518	0.53669989
+rank is 198, and 89426	0.53253311
+rank is 199, and 89705	0.52597040
+rank is 200, and 89539	0.52272481
+rank is 201, and 89398	0.52271324
+rank is 202, and 89540	0.50231206
+rank is 203, and 89429	0.50196332
+rank is 204, and 89641	0.47911912
+rank is 205, and 89605	0.47650728
+rank is 206, and 89638	0.46217397
+rank is 207, and 89273	0.46156424
+rank is 208, and 89428	0.45415130
+rank is 209, and 89557	0.44722554
+rank is 210, and 89639	0.44567865
+rank is 211, and 89642	0.44376996
+rank is 212, and 89620	0.43182355
+rank is 213, and 89258	0.43147948
+rank is 214, and 89621	0.42549983
+rank is 215, and 89270	0.42364791
+rank is 216, and 89606	0.42229208
+rank is 217, and 89425	0.41960937
+rank is 218, and 89612	0.41670191
+rank is 219, and 89611	0.40227851
+rank is 220, and 89411	0.40224084
+rank is 221, and 89257	0.38557318
+rank is 222, and 89633	0.37754238
+rank is 223, and 89410	0.37671569
+rank is 224, and 89515	0.36611861
+rank is 225, and 89632	0.36575317
+rank is 226, and 89516	0.36312091
+rank is 227, and 89366	0.35101223
+rank is 228, and 89303	0.34996715
+rank is 229, and 89302	0.34190288
+rank is 230, and 89252	0.33756581
+rank is 231, and 89474	0.33332947
+rank is 232, and 89272	0.33155289
+rank is 233, and 89405	0.32701975
+rank is 234, and 89704	0.31531635
+rank is 235, and 89404	0.31264070
+rank is 236, and 89438	0.30500051
+rank is 237, and 89269	0.30486611
+rank is 238, and 89432	0.30343801
+rank is 239, and 89473	0.30108163
+rank is 240, and 89384	0.29901841
+rank is 241, and 89431	0.29460609
+rank is 242, and 89251	0.28034636
+rank is 243, and 89437	0.27772298
+rank is 244, and 89561	0.27401990
+rank is 245, and 89599	0.27345309
+rank is 246, and 89600	0.27117321
+rank is 247, and 89383	0.26006144
+rank is 248, and 89378	0.24439164
+rank is 249, and 89276	0.24437971
+rank is 250, and 89657	0.24086514
+rank is 251, and 89560	0.23926955
+rank is 252, and 89656	0.23733515
+rank is 253, and 89365	0.20092526
+rank is 254, and 89462	0.19486986
+rank is 255, and 89648	0.18559475
+rank is 256, and 89377	0.18390274
+rank is 257, and 89461	0.17919731
+rank is 258, and 89327	0.17401771
+rank is 259, and 89647	0.17117077
+rank is 260, and 89693	0.17052226
+rank is 261, and 89275	0.16851035
+rank is 262, and 89603	0.16401055
+rank is 263, and 89387	0.16085462
+rank is 264, and 89534	0.16025524
+rank is 265, and 89692	0.15615766
+rank is 266, and 89533	0.14597774
+rank is 267, and 89491	0.14536624
+rank is 268, and 89336	0.14526324
+rank is 269, and 89602	0.14336412
+rank is 270, and 89441	0.14288554
+rank is 271, and 89492	0.14272706
+rank is 272, and 89498	0.13423699
+rank is 273, and 89690	0.13371688
+rank is 274, and 89476	0.12541133
+rank is 275, and 89326	0.12511176
+rank is 276, and 89386	0.12444394
+rank is 277, and 89440	0.12357901
+rank is 278, and 89477	0.12317046
+rank is 279, and 89497	0.11420217
+rank is 280, and 89689	0.11237969
+rank is 281, and 89420	0.11228761
+rank is 282, and 89636	0.10845571
+rank is 283, and 89448	0.10813739
+rank is 284, and 89419	0.10608462
+rank is 285, and 89371	0.10477244
+rank is 286, and 89582	0.10357090
+rank is 287, and 89726	0.10288005
+rank is 288, and 89635	0.09982803
+rank is 289, and 89372	0.09974225
+rank is 290, and 89725	0.09885999
+rank is 291, and 89521	0.09504206
+rank is 292, and 89543	0.09114898
+rank is 293, and 89522	0.09069159
+rank is 294, and 89335	0.08761863
+rank is 295, and 89585	0.07840467
+rank is 296, and 89581	0.07711010
+rank is 297, and 89542	0.07610428
+rank is 298, and 89450	0.07269385
+rank is 299, and 89579	0.06984211
+rank is 300, and 89578	0.06556864
+rank is 301, and 89449	0.06242095
+rank is 302, and 89713	0.06052095
+rank is 303, and 89357	0.05909198
+rank is 304, and 89714	0.05491556
+rank is 305, and 89356	0.05417399
+rank is 306, and 89280	0.05313503
+rank is 307, and 89584	0.04874715
+rank is 308, and 89375	0.04233602
+rank is 309, and 89650	0.04172369
+rank is 310, and 89374	0.04136838
+rank is 311, and 89651	0.03819159
+rank is 312, and 89463	0.03074496
+rank is 313, and 89325	0.01732742
+rank is 314, and 89433	0.01664577
+rank is 315, and 89562	0.01657132
+rank is 316, and 89631	0.01371686
+rank is 317, and 89496	0.01317554
+rank is 318, and 89359	0.01139999
+rank is 319, and 89683	0.01067675
+rank is 320, and 89589	0.01028336
+rank is 321, and 89684	0.00941715
+rank is 322, and 89360	0.00927499
+rank is 323, and 89622	0.00918846
+rank is 324, and 89402	0.00918073
+rank is 325, and 89401	0.00877645
+rank is 326, and 89277	0.00819761
+rank is 327, and 89532	0.00796169
+rank is 328, and 89526	0.00773036
+rank is 329, and 89253	0.00560702
+rank is 330, and 89451	0.00531575
+rank is 331, and 89541	0.00375575
+rank is 332, and 89535	0.00190050
+rank is 333, and 89580	0.00160717
+rank is 334, and 89292	0.00098066
+rank is 335, and 89583	0.00094342
+rank is 336, and 89322	0.00025257
+rank is 18194, and 89283	-0.00062801
+rank is 18195, and 89653	-0.00126240
+rank is 18196, and 89654	-0.00128209
+rank is 18197, and 89610	-0.00238613
+rank is 18198, and 89355	-0.00274598
+rank is 18199, and 89545	-0.00285636
+rank is 18200, and 89546	-0.00331302
+rank is 18201, and 89298	-0.00331327
+rank is 18202, and 89307	-0.00331396
+rank is 18203, and 89376	-0.00338406
+rank is 18204, and 89727	-0.00355431
+rank is 18205, and 89328	-0.00363260
+rank is 18206, and 89652	-0.00377814
+rank is 18207, and 89316	-0.00398980
+rank is 18208, and 89685	-0.00479917
+rank is 18209, and 89391	-0.00511030
+rank is 18210, and 89619	-0.00525444
+rank is 18211, and 89397	-0.00525951
+rank is 18212, and 89385	-0.00605004
+rank is 18213, and 89598	-0.00621141
+rank is 18214, and 89628	-0.00775140
+rank is 18215, and 89271	-0.00794974
+rank is 18216, and 89484	-0.00818792
+rank is 18217, and 89697	-0.00844396
+rank is 18218, and 89556	-0.00849163
+rank is 18219, and 89361	-0.00852066
+rank is 18220, and 89517	-0.00852537
+rank is 18221, and 89367	-0.00864142
+rank is 18222, and 89721	-0.00870319
+rank is 18223, and 89262	-0.00875115
+rank is 18224, and 89472	-0.00880737
+rank is 18225, and 89334	-0.00890953
+rank is 18226, and 89574	-0.00893719
+rank is 18227, and 89703	-0.00905494
+rank is 18228, and 89445	-0.00911882
+rank is 18229, and 89508	-0.00923347
+rank is 18230, and 89706	-0.00935698
+rank is 18231, and 89436	-0.00974055
+rank is 18232, and 89712	-0.00995109
+rank is 18233, and 89274	-0.00996071
+rank is 18234, and 89676	-0.01007980
+rank is 18235, and 89406	-0.01009523
+rank is 18236, and 89646	-0.01076302
+rank is 18237, and 89715	-0.01094615
+rank is 18238, and 89493	-0.01100046
+rank is 18239, and 89694	-0.01101767
+rank is 18240, and 89475	-0.01108698
+rank is 18241, and 89571	-0.01109774
+rank is 18242, and 89604	-0.01119240
+rank is 18243, and 89268	-0.01123208
+rank is 18244, and 89559	-0.01123941
+rank is 18245, and 89616	-0.01132390
+rank is 18246, and 89514	-0.01134801
+rank is 18247, and 89577	-0.01141637
+rank is 18248, and 89373	-0.01148294
+rank is 18249, and 89346	-0.01151684
+rank is 18250, and 89289	-0.01154248
+rank is 18251, and 89613	-0.01164024
+rank is 18252, and 89337	-0.01171298
+rank is 18253, and 89388	-0.01175574
+rank is 18254, and 89649	-0.01176921
+rank is 18255, and 89286	-0.01190137
+rank is 18256, and 89259	-0.01191333
+rank is 18257, and 89490	-0.01192260
+rank is 18258, and 89424	-0.01197052
+rank is 18259, and 89718	-0.01208785
+rank is 18260, and 89427	-0.01213558
+rank is 18261, and 89643	-0.01218347
+rank is 18262, and 89304	-0.01235046
+rank is 18263, and 89364	-0.01244408
+rank is 18264, and 89442	-0.01255406
+rank is 18265, and 89709	-0.01264185
+rank is 18266, and 89439	-0.01272882
+rank is 18267, and 89460	-0.01283458
+rank is 18268, and 89634	-0.01294169
+rank is 18269, and 89601	-0.01322259
+rank is 18270, and 89664	-0.01323340
+rank is 18271, and 89529	-0.01334720
+rank is 18272, and 89523	-0.01337111
+rank is 18273, and 89370	-0.01346937
+rank is 18274, and 89415	-0.01349639
+rank is 18275, and 89481	-0.01355280
+rank is 18276, and 89469	-0.01363288
+rank is 18277, and 89544	-0.01368727
+rank is 18278, and 89265	-0.01374747
+rank is 18279, and 89343	-0.01390659
+rank is 18280, and 89382	-0.01394860
+rank is 18281, and 89565	-0.01398038
+rank is 18282, and 89331	-0.01402361
+rank is 18284, and 89520	-0.01414732
+rank is 18285, and 89466	-0.01421430
+rank is 18286, and 89256	-0.01422339
+rank is 18287, and 89400	-0.01432532
+rank is 18288, and 89568	-0.01435709
+rank is 18289, and 89661	-0.01441336
+rank is 18290, and 89595	-0.01442202
+rank is 18291, and 89478	-0.01446901
+rank is 18292, and 89295	-0.01455170
+rank is 18293, and 89538	-0.01457321
+rank is 18294, and 89658	-0.01459640
+rank is 18295, and 89640	-0.01463425
+rank is 18296, and 89313	-0.01464371
+rank is 18297, and 89499	-0.01467983
+rank is 18300, and 89310	-0.01472789
+rank is 18301, and 89394	-0.01473112
+rank is 18303, and 89691	-0.01494572
+rank is 18304, and 89667	-0.01499162
+rank is 18305, and 89358	-0.01504066
+rank is 18306, and 89607	-0.01507880
+rank is 18307, and 89250	-0.01510295
+rank is 18308, and 89592	-0.01510844
+rank is 18311, and 89670	-0.01520757
+rank is 18314, and 89673	-0.01528959
+rank is 18315, and 89655	-0.01529951
+rank is 18317, and 89679	-0.01534247
+rank is 18318, and 89505	-0.01537298
+rank is 18320, and 89553	-0.01538323
+rank is 18321, and 89682	-0.01538650
+rank is 18323, and 89637	-0.01542239
+rank is 18325, and 89625	-0.01543708
+rank is 18326, and 89403	-0.01544797
+rank is 18329, and 89586	-0.01547373
+rank is 18331, and 89352	-0.01550464
+rank is 18333, and 89319	-0.01552307
+rank is 18335, and 89511	-0.01553937
+rank is 18338, and 89487	-0.01559173
+rank is 18339, and 89349	-0.01559776
+rank is 18343, and 89421	-0.01565950
+rank is 18344, and 89430	-0.01567022
+rank is 18345, and 89454	-0.01568305
+rank is 18347, and 89418	-0.01573958
+rank is 18352, and 89340	-0.01581646
+rank is 18353, and 89547	-0.01581988
+rank is 18356, and 89409	-0.01586025
+rank is 18378, and 89457	-0.01617480
+rank is 18401, and 89502	-0.01631527
+rank is 18406, and 89700	-0.01635423
+rank is 18416, and 89688	-0.01641637
+rank is 18467, and 89550	-0.01660963
+rank is 18498, and 89301	-0.01671006
+rank is 18595, and 89412	-0.01692692
+rank is 18787, and 89724	-0.01713212
+rank is 19349, and 89379	-0.01743276
+average rank is 5565.064583333334
+the total len is  18010
+节点	平均损失值
+rank is 0, and 59254	26702508494726103040.00000000 and label is 	0
+rank is 1, and 12937	23658256119365632.00000000 and label is 	0
+rank is 2, and 57845	191354315472896.00000000 and label is 	0
+rank is 3, and 63769	45896360263680.00000000 and label is 	0
+rank is 4, and 50785	7833329860608.00000000 and label is 	0
+rank is 5, and 74193	1822420238336.00000000 and label is 	0
+rank is 6, and 87702	35547213824.00000000 and label is 	0
+rank is 7, and 16363	27774273536.00000000 and label is 	0
+rank is 8, and 83641	1673422080.00000000 and label is 	0
+rank is 9, and 53730	1277444352.00000000 and label is 	0
+rank is 10, and 82212	541861056.00000000 and label is 	0
+rank is 11, and 23456	410695552.00000000 and label is 	0
+rank is 12, and 87968	162930416.00000000 and label is 	0
+rank is 13, and 89138	20141100.00000000 and label is 	0
+rank is 14, and 63871	14033949.00000000 and label is 	0
+rank is 15, and 57761	7872004.00000000 and label is 	0
+rank is 16, and 78008	7475033.00000000 and label is 	0
+rank is 17, and 62574	6129735.50000000 and label is 	0
+rank is 18, and 36072	2721172.25000000 and label is 	0
+rank is 19, and 75488	2298990.00000000 and label is 	0
+rank is 20, and 71368	1608001.87500000 and label is 	0
+rank is 21, and 51534	1034865.50000000 and label is 	0
+rank is 22, and 69744	905637.56250000 and label is 	0
+rank is 23, and 19889	870793.43750000 and label is 	0
+rank is 24, and 80431	645238.43750000 and label is 	0
+rank is 25, and 12337	628172.62500000 and label is 	0
+rank is 26, and 50402	206847.85937500 and label is 	0
+rank is 27, and 81194	145806.90625000 and label is 	0
+rank is 28, and 25593	140013.10937500 and label is 	0
+rank is 29, and 73302	104573.24218750 and label is 	0
+rank is 30, and 49903	81905.67187500 and label is 	0
+rank is 31, and 61133	77974.23437500 and label is 	0
+rank is 32, and 40603	74518.71093750 and label is 	0
+rank is 33, and 56722	6512.06250000 and label is 	0
+rank is 34, and 77790	4674.14550781 and label is 	0
+rank is 35, and 73324	2960.61108398 and label is 	0
+rank is 36, and 3052	2939.60400391 and label is 	0
+rank is 37, and 56910	2482.50854492 and label is 	0
+rank is 38, and 37666	2338.22314453 and label is 	0
+rank is 39, and 43510	2290.97021484 and label is 	0
+rank is 40, and 88210	1480.28405762 and label is 	0
+rank is 41, and 74055	961.87219238 and label is 	0
+rank is 42, and 69034	867.53778076 and label is 	0
+rank is 43, and 69999	732.36883545 and label is 	0
+rank is 44, and 8603	605.41894531 and label is 	0
+rank is 45, and 72014	496.60119629 and label is 	0
+rank is 46, and 83304	321.04855347 and label is 	0
+rank is 47, and 52233	133.99052429 and label is 	0
+rank is 48, and 21729	109.02481079 and label is 	0
+rank is 49, and 16211	95.05372620 and label is 	0
+rank is 50, and 52704	87.19151306 and label is 	0
+rank is 51, and 38714	77.58730316 and label is 	0
+rank is 52, and 59539	33.96828079 and label is 	0
+rank is 53, and 76237	22.54348946 and label is 	0
+rank is 54, and 82601	20.47671127 and label is 	0
+rank is 55, and 30759	19.46389580 and label is 	0
+rank is 56, and 59167	17.67409706 and label is 	0
+rank is 57, and 49270	17.51822090 and label is 	0
+rank is 58, and 24135	15.04882240 and label is 	0
+rank is 59, and 88648	14.83397961 and label is 	0
+rank is 60, and 23571	6.98928785 and label is 	0
+rank is 61, and 57377	5.44994974 and label is 	0
+rank is 62, and 87365	2.86520052 and label is 	0
+rank is 63, and 76247	0.87123328 and label is 	0
+rank is 64, and 3804	0.76015216 and label is 	0
+rank is 65, and 37697	0.68296158 and label is 	0
+rank is 66, and 63168	0.46986786 and label is 	0
+rank is 67, and 22958	0.39007404 and label is 	0
+rank is 68, and 52782	0.23106945 and label is 	0
+rank is 69, and 28759	0.19442162 and label is 	0
+rank is 70, and 58637	0.17276099 and label is 	0
+rank is 71, and 71644	0.12103677 and label is 	0
+rank is 72, and 586	0.10931838 and label is 	0
+rank is 73, and 13282	0.10568515 and label is 	0
+rank is 74, and 70985	0.08300915 and label is 	0
+rank is 75, and 44218	0.08097629 and label is 	0
+rank is 76, and 53691	0.06822342 and label is 	0
+rank is 77, and 45800	0.05202854 and label is 	0
+rank is 78, and 13891	0.05070302 and label is 	0
+rank is 79, and 71593	0.04725242 and label is 	0
+rank is 80, and 35560	0.03883398 and label is 	0
+rank is 81, and 1101	0.03867482 and label is 	0
+rank is 82, and 43377	0.02667654 and label is 	0
+rank is 83, and 15577	0.01715865 and label is 	0
+rank is 84, and 27478	0.01271651 and label is 	0
+rank is 85, and 71106	0.00839376 and label is 	0
+rank is 86, and 82361	0.00799066 and label is 	0
+rank is 87, and 52080	0.00715981 and label is 	0
+rank is 88, and 69284	0.00393661 and label is 	0
+rank is 89, and 45500	0.00382737 and label is 	0
+rank is 90, and 63564	0.00367411 and label is 	0
+rank is 91, and 55985	0.00333569 and label is 	0
+rank is 92, and 82355	0.00286682 and label is 	0
+rank is 93, and 33935	0.00252373 and label is 	0
+rank is 94, and 76320	0.00200720 and label is 	0
+rank is 95, and 46939	0.00199675 and label is 	0
+rank is 96, and 67609	0.00111285 and label is 	0
+rank is 97, and 88096	0.00107444 and label is 	0
+rank is 98, and 81806	0.00049780 and label is 	0
+rank is 99, and 20944	0.00046267 and label is 	0
+rank is 100, and 53731	0.00025652 and label is 	0
+rank is 101, and 81383	0.00020624 and label is 	0
+rank is 102, and 24669	0.00018967 and label is 	0
+rank is 103, and 69512	0.00017286 and label is 	0
+rank is 104, and 72155	0.00013319 and label is 	0
+rank is 105, and 79598	0.00011102 and label is 	0
+rank is 106, and 51179	0.00011039 and label is 	0
+rank is 107, and 8129	0.00009409 and label is 	0
+rank is 108, and 28180	0.00007852 and label is 	0
+rank is 109, and 71364	0.00005441 and label is 	0
+rank is 110, and 50002	0.00005137 and label is 	0
+rank is 111, and 58187	0.00004365 and label is 	0
+rank is 112, and 53801	0.00002856 and label is 	0
+rank is 113, and 75309	0.00001900 and label is 	0
+rank is 114, and 29879	0.00001517 and label is 	0
+rank is 115, and 56356	0.00000951 and label is 	0
+rank is 116, and 47167	0.00000751 and label is 	0
+rank is 117, and 73232	0.00000475 and label is 	0
+rank is 118, and 7353	0.00000474 and label is 	0
+rank is 119, and 87378	0.00000452 and label is 	0
+rank is 120, and 57548	0.00000428 and label is 	0
+rank is 121, and 26320	0.00000218 and label is 	0
+rank is 122, and 31600	0.00000136 and label is 	0
+rank is 123, and 34618	0.00000110 and label is 	0
+rank is 124, and 59355	0.00000063 and label is 	0
+rank is 125, and 52152	0.00000028 and label is 	0
+rank is 126, and 17502	0.00000027 and label is 	0
+rank is 127, and 70523	0.00000022 and label is 	0
+rank is 128, and 36034	0.00000004 and label is 	0
+rank is 129, and 8596	0.00000002 and label is 	0
+rank is 130, and 60740	0.00000001 and label is 	0
+rank is 131, and 20442	0.00000001 and label is 	0
+rank is 132, and 27997	0.00000001 and label is 	0
+rank is 133, and 45348	0.00000001 and label is 	0
+rank is 134, and 63318	0.00000001 and label is 	0
+rank is 135, and 23411	0.00000000 and label is 	0
+rank is 136, and 79546	0.00000000 and label is 	0
+rank is 137, and 60331	0.00000000 and label is 	0
+rank is 138, and 29419	0.00000000 and label is 	0
+rank is 139, and 43380	0.00000000 and label is 	0
+rank is 140, and 10063	0.00000000 and label is 	0
+rank is 141, and 48275	0.00000000 and label is 	0
+rank is 142, and 80029	0.00000000 and label is 	0
+rank is 143, and 62770	0.00000000 and label is 	0
+rank is 144, and 19672	0.00000000 and label is 	0
+rank is 145, and 5092	0.00000000 and label is 	0
+rank is 146, and 53260	0.00000000 and label is 	0
+rank is 147, and 46237	0.00000000 and label is 	0
+rank is 148, and 85382	0.00000000 and label is 	0
+rank is 149, and 67474	0.00000000 and label is 	0
+rank is 150, and 22535	0.00000000 and label is 	0
+rank is 151, and 39050	0.00000000 and label is 	0
+rank is 152, and 57201	0.00000000 and label is 	0
+rank is 153, and 57564	0.00000000 and label is 	0
+rank is 154, and 80070	0.00000000 and label is 	0
+average rank is 77.0
+victim precision is  1.0
+victim recall is  0.96875
+trigger precision is  1.0
+trigger recall is  0.96875
+########################## label loss rank #################################
+节点	平均损失值
+rank is 0, and 89457	33.27281189
+rank is 1, and 89358	32.40949631
+rank is 2, and 89316	31.18939400
+rank is 3, and 89547	30.79619408
+rank is 4, and 89718	30.55037117
+rank is 5, and 89469	29.67719841
+rank is 6, and 89370	29.03596497
+rank is 7, and 89430	29.00285530
+rank is 8, and 89367	28.76461411
+rank is 9, and 89595	28.39602280
+rank is 10, and 89565	28.21117783
+rank is 11, and 89544	28.18574715
+rank is 12, and 89343	28.18361473
+rank is 13, and 89325	28.12560081
+rank is 14, and 89505	27.84304619
+rank is 15, and 89694	26.71882248
+rank is 16, and 89403	25.96780777
+rank is 17, and 89535	25.74128151
+rank is 18, and 89619	25.54816246
+rank is 19, and 89448	25.23983192
+rank is 20, and 89526	25.14374924
+rank is 21, and 89562	24.90253258
+rank is 22, and 89499	24.69269180
+rank is 23, and 89592	24.61969185
+rank is 24, and 89490	24.51913643
+rank is 25, and 89655	24.41724396
+rank is 26, and 89466	24.39611626
+rank is 27, and 89388	24.37495422
+rank is 28, and 89559	24.21697044
+rank is 29, and 89421	24.05176544
+rank is 30, and 89658	24.01098061
+rank is 31, and 89580	23.98565865
+rank is 32, and 89373	23.88389397
+rank is 33, and 89424	23.74126434
+rank is 34, and 89328	23.72864532
+rank is 35, and 89481	23.66170120
+rank is 36, and 89682	23.17344093
+rank is 37, and 89304	23.07053757
+rank is 38, and 89607	22.77031517
+rank is 39, and 89412	22.76708412
+rank is 40, and 89397	22.63318443
+rank is 41, and 89310	22.51058388
+rank is 42, and 89667	22.37313652
+rank is 43, and 89451	22.29646873
+rank is 44, and 89721	22.22642708
+rank is 45, and 89691	22.20049286
+rank is 46, and 89289	22.15769196
+rank is 47, and 89583	21.94082642
+rank is 48, and 89307	21.91640282
+rank is 49, and 89406	21.78624344
+rank is 50, and 89616	21.74256897
+rank is 51, and 89472	21.45307159
+rank is 52, and 89589	21.43633461
+rank is 53, and 89376	21.41794777
+rank is 54, and 89631	21.39629745
+rank is 55, and 89643	21.30480766
+rank is 56, and 89394	21.24461746
+rank is 57, and 89361	21.21046448
+rank is 58, and 89436	21.19005775
+rank is 59, and 89511	20.97529411
+rank is 60, and 89355	20.97052383
+rank is 61, and 89286	20.88287163
+rank is 62, and 89604	20.84832001
+rank is 63, and 89409	20.77556419
+rank is 64, and 89439	20.58446693
+rank is 65, and 89610	20.57317924
+rank is 66, and 89550	20.57199669
+rank is 67, and 89442	20.47645378
+rank is 68, and 89637	20.47362900
+rank is 69, and 89640	20.45895767
+rank is 70, and 89622	20.39218712
+rank is 71, and 89523	20.38139343
+rank is 72, and 89337	20.37349319
+rank is 73, and 89301	20.30804825
+rank is 74, and 89601	20.30317688
+rank is 75, and 89379	20.28653908
+rank is 76, and 89427	20.27683067
+rank is 77, and 89385	20.21960449
+rank is 78, and 89520	20.08766365
+rank is 79, and 89454	19.80087280
+rank is 80, and 89415	19.79343224
+rank is 81, and 89346	19.77555466
+rank is 82, and 89274	19.66555595
+rank is 83, and 89586	19.65582085
+rank is 84, and 89319	19.55927658
+rank is 85, and 89268	19.54096222
+rank is 86, and 89571	19.51009369
+rank is 87, and 89277	19.49422073
+rank is 88, and 89487	19.47775078
+rank is 89, and 89265	19.47081757
+rank is 90, and 89484	19.44426537
+rank is 91, and 89613	19.40740967
+rank is 92, and 89256	19.40130234
+rank is 93, and 89502	19.31801414
+rank is 94, and 89664	19.24758530
+rank is 95, and 89253	19.18325806
+rank is 96, and 89475	19.17803001
+rank is 97, and 89625	19.14952278
+rank is 98, and 89463	19.13157463
+rank is 99, and 89529	19.11954308
+rank is 100, and 89478	19.11477852
+rank is 101, and 89517	19.10285187
+rank is 102, and 89598	19.07205009
+rank is 103, and 89382	19.05482101
+rank is 104, and 89568	19.03377724
+rank is 105, and 89259	18.96292877
+rank is 106, and 89280	18.95847321
+rank is 107, and 89418	18.93614769
+rank is 108, and 89283	18.86502838
+rank is 109, and 89271	18.85400009
+rank is 110, and 89661	18.79882050
+rank is 111, and 89556	18.74169540
+rank is 112, and 89646	18.73517799
+rank is 113, and 89577	18.65227890
+rank is 114, and 89262	18.56021118
+rank is 115, and 89352	17.86622047
+rank is 116, and 89538	17.61637878
+rank is 117, and 89400	17.37720871
+rank is 118, and 89649	17.34183502
+rank is 119, and 89703	17.26347923
+rank is 120, and 89715	17.25362396
+rank is 121, and 89652	17.19606972
+rank is 122, and 89460	16.99615860
+rank is 123, and 89541	16.90683174
+rank is 124, and 89706	16.72604561
+rank is 125, and 89364	16.70034790
+rank is 126, and 89334	16.45783997
+rank is 127, and 89712	16.45454407
+rank is 128, and 89250	16.42444420
+rank is 129, and 89670	16.28636932
+rank is 130, and 89628	16.05432129
+rank is 131, and 89322	15.98919487
+rank is 132, and 89298	15.81493092
+rank is 133, and 89496	15.68019867
+rank is 134, and 89574	15.61727715
+rank is 135, and 89445	15.47311401
+rank is 136, and 89433	15.25527287
+rank is 137, and 89697	14.97066593
+rank is 138, and 89727	14.77186203
+rank is 139, and 89709	14.27681065
+rank is 140, and 89634	13.84799957
+rank is 141, and 89724	13.65036869
+rank is 142, and 89676	13.56628990
+rank is 143, and 89673	13.56149769
+rank is 144, and 89685	13.25600815
+rank is 145, and 89532	13.14858532
+rank is 146, and 89679	12.90587711
+rank is 147, and 89700	12.78088951
+rank is 148, and 89508	11.67632103
+rank is 149, and 89688	11.42044735
+rank is 150, and 89340	9.54304028
+rank is 151, and 89493	8.99947643
+rank is 152, and 89391	8.90493965
+rank is 153, and 89313	8.68108273
+rank is 154, and 89292	8.42370987
+rank is 155, and 89553	8.33278275
+rank is 156, and 89295	7.60381365
+rank is 157, and 89514	7.40910006
+rank is 159, and 89349	7.19480467
+rank is 286, and 89331	2.18036151
+rank is 75184, and 89335	-0.13810807
+rank is 75541, and 89326	-0.13844129
+rank is 75948, and 89377	-0.13885495
+rank is 76467, and 89584	-0.13939816
+rank is 76824, and 89386	-0.13977960
+rank is 76909, and 89336	-0.13986211
+rank is 76951, and 89498	-0.13990565
+rank is 76982, and 89497	-0.13993964
+rank is 76998, and 89581	-0.13996232
+rank is 77179, and 89327	-0.14016198
+rank is 77712, and 89365	-0.14072545
+rank is 77865, and 89366	-0.14086588
+rank is 78028, and 89542	-0.14104736
+rank is 78113, and 89275	-0.14114036
+rank is 78227, and 89522	-0.14125869
+rank is 78374, and 89704	-0.14140850
+rank is 78403, and 89543	-0.14142846
+rank is 78440, and 89521	-0.14146696
+rank is 78488, and 89557	-0.14151061
+rank is 78653, and 89585	-0.14169590
+rank is 78664, and 89527	-0.14171125
+rank is 78684, and 89276	-0.14172575
+rank is 78801, and 89726	-0.14185002
+rank is 78874, and 89725	-0.14192446
+rank is 78989, and 89378	-0.14202574
+rank is 79073, and 89690	-0.14209250
+rank is 79093, and 89558	-0.14211011
+rank is 79181, and 89528	-0.14221145
+rank is 79274, and 89582	-0.14231013
+rank is 79352, and 89387	-0.14237975
+rank is 79433, and 89401	-0.14245205
+rank is 79454, and 89381	-0.14247522
+rank is 79505, and 89623	-0.14252402
+rank is 79603, and 89414	-0.14260729
+rank is 79611, and 89413	-0.14261304
+rank is 79765, and 89626	-0.14275511
+rank is 79851, and 89563	-0.14283706
+rank is 79860, and 89402	-0.14284238
+rank is 79890, and 89653	-0.14286207
+rank is 79901, and 89624	-0.14287908
+rank is 79920, and 89564	-0.14289998
+rank is 79924, and 89380	-0.14290385
+rank is 79942, and 89648	-0.14292690
+rank is 79967, and 89627	-0.14294286
+rank is 79969, and 89654	-0.14294307
+rank is 80021, and 89660	-0.14297979
+rank is 80029, and 89705	-0.14298776
+rank is 80036, and 89459	-0.14299525
+rank is 80057, and 89659	-0.14302033
+rank is 80085, and 89689	-0.14303839
+rank is 80230, and 89350	-0.14316843
+rank is 80258, and 89312	-0.14319001
+rank is 80267, and 89533	-0.14319678
+rank is 80348, and 89635	-0.14327583
+rank is 80357, and 89534	-0.14328532
+rank is 80409, and 89351	-0.14334019
+rank is 80425, and 89615	-0.14335199
+rank is 80427, and 89252	-0.14335303
+rank is 80465, and 89488	-0.14339747
+rank is 80476, and 89578	-0.14340803
+rank is 80505, and 89678	-0.14342453
+rank is 80547, and 89579	-0.14346056
+rank is 80559, and 89636	-0.14346886
+rank is 80646, and 89318	-0.14354643
+rank is 80670, and 89458	-0.14356181
+rank is 80687, and 89506	-0.14357296
+rank is 80742, and 89507	-0.14361247
+rank is 80752, and 89489	-0.14361967
+rank is 80754, and 89639	-0.14362253
+rank is 80766, and 89504	-0.14363587
+rank is 80799, and 89471	-0.14365527
+rank is 80872, and 89311	-0.14370570
+rank is 80924, and 89470	-0.14375217
+rank is 80962, and 89717	-0.14378226
+rank is 81018, and 89720	-0.14384365
+rank is 81022, and 89368	-0.14384735
+rank is 81027, and 89638	-0.14385086
+rank is 81048, and 89369	-0.14387409
+rank is 81052, and 89302	-0.14387713
+rank is 81056, and 89716	-0.14388029
+rank is 81115, and 89303	-0.14393361
+rank is 81120, and 89647	-0.14393729
+rank is 81137, and 89449	-0.14394584
+rank is 81183, and 89611	-0.14397867
+rank is 81187, and 89612	-0.14398052
+rank is 81189, and 89317	-0.14398259
+rank is 81199, and 89614	-0.14398965
+rank is 81232, and 89450	-0.14401095
+rank is 81241, and 89444	-0.14401904
+rank is 81245, and 89342	-0.14402205
+rank is 81275, and 89410	-0.14404465
+rank is 81306, and 89561	-0.14407131
+rank is 81314, and 89674	-0.14408261
+rank is 81316, and 89408	-0.14408311
+rank is 81340, and 89594	-0.14410186
+rank is 81353, and 89593	-0.14411461
+rank is 81357, and 89411	-0.14411682
+rank is 81366, and 89407	-0.14412299
+rank is 81368, and 89405	-0.14412409
+rank is 81369, and 89503	-0.14412458
+rank is 81379, and 89363	-0.14413324
+rank is 81404, and 89576	-0.14415069
+rank is 81409, and 89669	-0.14415462
+rank is 81449, and 89633	-0.14418358
+rank is 81464, and 89443	-0.14419666
+rank is 81478, and 89632	-0.14420706
+rank is 81535, and 89420	-0.14425190
+rank is 81545, and 89419	-0.14425768
+rank is 81589, and 89362	-0.14429028
+rank is 81614, and 89677	-0.14431186
+rank is 81623, and 89693	-0.14432031
+rank is 81628, and 89374	-0.14432602
+rank is 81664, and 89575	-0.14436442
+rank is 81666, and 89447	-0.14436467
+rank is 81672, and 89680	-0.14436632
+rank is 81686, and 89251	-0.14437599
+rank is 81713, and 89551	-0.14439535
+rank is 81744, and 89519	-0.14441958
+rank is 81777, and 89675	-0.14444277
+rank is 81789, and 89719	-0.14445585
+rank is 81791, and 89723	-0.14445640
+rank is 81794, and 89672	-0.14445916
+rank is 81805, and 89456	-0.14446460
+rank is 81817, and 89668	-0.14447370
+rank is 81824, and 89300	-0.14448048
+rank is 81831, and 89341	-0.14448553
+rank is 81837, and 89455	-0.14449252
+rank is 81855, and 89321	-0.14450294
+rank is 81870, and 89552	-0.14451256
+rank is 81883, and 89288	-0.14452446
+rank is 81885, and 89356	-0.14452516
+rank is 81892, and 89384	-0.14452749
+rank is 81902, and 89287	-0.14453837
+rank is 81910, and 89375	-0.14454430
+rank is 81918, and 89722	-0.14454904
+rank is 81930, and 89666	-0.14455891
+rank is 81938, and 89537	-0.14456438
+rank is 81945, and 89603	-0.14456636
+rank is 81952, and 89441	-0.14456983
+rank is 81967, and 89299	-0.14458139
+rank is 81968, and 89681	-0.14458294
+rank is 81986, and 89587	-0.14459950
+rank is 82017, and 89309	-0.14462057
+rank is 82023, and 89261	-0.14462426
+rank is 82030, and 89389	-0.14462821
+rank is 82031, and 89695	-0.14462984
+rank is 82048, and 89588	-0.14464116
+rank is 82067, and 89284	-0.14465140
+rank is 82071, and 89267	-0.14465265
+rank is 82083, and 89468	-0.14466035
+rank is 82090, and 89560	-0.14466421
+rank is 82091, and 89696	-0.14466780
+rank is 82092, and 89465	-0.14466906
+rank is 82110, and 89404	-0.14468344
+rank is 82126, and 89266	-0.14470066
+rank is 82131, and 89446	-0.14471076
+rank is 82136, and 89453	-0.14471260
+rank is 82153, and 89591	-0.14471820
+rank is 82155, and 89513	-0.14471874
+rank is 82164, and 89285	-0.14472741
+rank is 82176, and 89510	-0.14473677
+rank is 82182, and 89462	-0.14473933
+rank is 82192, and 89282	-0.14474876
+rank is 82202, and 89390	-0.14475833
+rank is 82229, and 89452	-0.14478908
+rank is 82245, and 89294	-0.14480022
+rank is 82246, and 89512	-0.14480089
+rank is 82257, and 89270	-0.14480717
+rank is 82258, and 89480	-0.14480737
+rank is 82261, and 89260	-0.14480837
+rank is 82284, and 89255	-0.14482090
+rank is 82288, and 89273	-0.14482455
+rank is 82306, and 89476	-0.14483941
+rank is 82314, and 89432	-0.14484358
+rank is 82317, and 89708	-0.14484456
+rank is 82322, and 89396	-0.14484672
+rank is 82346, and 89348	-0.14486079
+rank is 82355, and 89435	-0.14486302
+rank is 82371, and 89315	-0.14487375
+rank is 82375, and 89293	-0.14487582
+rank is 82376, and 89692	-0.14487600
+rank is 82416, and 89518	-0.14490944
+rank is 82433, and 89714	-0.14492570
+rank is 82451, and 89477	-0.14493419
+rank is 82452, and 89330	-0.14493464
+rank is 82466, and 89590	-0.14494839
+rank is 82468, and 89621	-0.14494960
+rank is 82471, and 89509	-0.14495140
+rank is 82489, and 89281	-0.14496148
+rank is 82491, and 89291	-0.14496239
+rank is 82500, and 89501	-0.14496815
+rank is 82549, and 89279	-0.14499466
+rank is 82556, and 89600	-0.14499852
+rank is 82594, and 89290	-0.14502159
+rank is 82610, and 89426	-0.14502929
+rank is 82618, and 89599	-0.14503376
+rank is 82622, and 89516	-0.14503656
+rank is 82624, and 89642	-0.14503831
+rank is 82626, and 89383	-0.14503998
+rank is 82627, and 89545	-0.14504065
+rank is 82637, and 89357	-0.14504755
+rank is 82645, and 89713	-0.14505167
+rank is 82648, and 89525	-0.14505480
+rank is 82677, and 89333	-0.14507240
+rank is 82680, and 89699	-0.14507619
+rank is 82684, and 89329	-0.14507723
+rank is 82702, and 89320	-0.14508499
+rank is 82705, and 89606	-0.14508519
+rank is 82707, and 89464	-0.14508562
+rank is 82713, and 89308	-0.14508754
+rank is 82727, and 89324	-0.14509240
+rank is 82732, and 89495	-0.14509806
+rank is 82735, and 89687	-0.14509870
+rank is 82747, and 89605	-0.14510380
+rank is 82773, and 89347	-0.14512336
+rank is 82778, and 89515	-0.14512707
+rank is 82781, and 89372	-0.14512926
+rank is 82787, and 89440	-0.14513581
+rank is 82805, and 89609	-0.14514744
+rank is 82810, and 89393	-0.14515090
+rank is 82811, and 89536	-0.14515124
+rank is 82833, and 89707	-0.14516455
+rank is 82837, and 89332	-0.14516595
+rank is 82843, and 89371	-0.14517038
+rank is 82847, and 89467	-0.14517379
+rank is 82849, and 89492	-0.14517483
+rank is 82854, and 89711	-0.14517774
+rank is 82857, and 89617	-0.14518027
+rank is 82864, and 89620	-0.14518422
+rank is 82871, and 89618	-0.14519238
+rank is 82874, and 89438	-0.14519463
+rank is 82895, and 89392	-0.14520216
+rank is 82901, and 89395	-0.14520775
+rank is 82930, and 89570	-0.14522000
+rank is 82939, and 89434	-0.14522344
+rank is 82943, and 89278	-0.14522502
+rank is 82947, and 89431	-0.14522564
+rank is 82956, and 89423	-0.14522998
+rank is 82991, and 89494	-0.14525349
+rank is 82993, and 89486	-0.14525495
+rank is 82997, and 89665	-0.14525895
+rank is 83034, and 89597	-0.14528167
+rank is 83037, and 89702	-0.14528520
+rank is 83044, and 89641	-0.14528917
+rank is 83046, and 89422	-0.14528999
+rank is 83073, and 89258	-0.14530350
+rank is 83094, and 89345	-0.14531504
+rank is 83105, and 89645	-0.14532503
+rank is 83123, and 89254	-0.14533456
+rank is 83124, and 89602	-0.14533490
+rank is 83129, and 89657	-0.14533816
+rank is 83185, and 89596	-0.14537670
+rank is 83188, and 89344	-0.14537810
+rank is 83225, and 89701	-0.14539911
+rank is 83231, and 89671	-0.14540264
+rank is 83237, and 89314	-0.14540561
+rank is 83238, and 89608	-0.14540565
+rank is 83245, and 89651	-0.14540645
+rank is 83249, and 89500	-0.14540799
+rank is 83265, and 89437	-0.14541832
+rank is 83266, and 89264	-0.14541893
+rank is 83278, and 89569	-0.14542732
+rank is 83279, and 89461	-0.14542755
+rank is 83309, and 89491	-0.14544268
+rank is 83325, and 89479	-0.14545314
+rank is 83335, and 89698	-0.14545992
+rank is 83348, and 89630	-0.14546596
+rank is 83371, and 89567	-0.14547625
+rank is 83406, and 89683	-0.14549218
+rank is 83432, and 89710	-0.14550777
+rank is 83442, and 89323	-0.14551300
+rank is 83461, and 89297	-0.14552525
+rank is 83528, and 89360	-0.14556584
+rank is 83534, and 89474	-0.14556995
+rank is 83565, and 89729	-0.14558589
+rank is 83569, and 89650	-0.14558798
+rank is 83588, and 89524	-0.14560167
+rank is 83598, and 89663	-0.14560670
+rank is 83614, and 89686	-0.14561619
+rank is 83617, and 89263	-0.14561740
+rank is 83685, and 89296	-0.14565228
+rank is 83707, and 89359	-0.14566295
+rank is 83730, and 89644	-0.14567469
+rank is 83763, and 89399	-0.14568938
+rank is 83783, and 89425	-0.14569895
+rank is 83797, and 89417	-0.14570437
+rank is 83803, and 89269	-0.14570867
+rank is 83808, and 89416	-0.14571060
+rank is 83827, and 89684	-0.14572139
+rank is 83830, and 89257	-0.14572206
+rank is 83875, and 89339	-0.14574352
+rank is 83933, and 89566	-0.14576773
+rank is 83965, and 89629	-0.14578217
+rank is 83973, and 89272	-0.14578550
+rank is 84044, and 89546	-0.14581974
+rank is 84052, and 89398	-0.14582317
+rank is 84073, and 89549	-0.14583096
+rank is 84099, and 89531	-0.14584373
+rank is 84108, and 89662	-0.14584863
+rank is 84127, and 89429	-0.14585982
+rank is 84157, and 89555	-0.14587231
+rank is 84183, and 89485	-0.14588131
+rank is 84228, and 89483	-0.14589883
+rank is 84229, and 89473	-0.14589950
+rank is 84232, and 89306	-0.14590053
+rank is 84241, and 89540	-0.14590853
+rank is 84258, and 89656	-0.14591403
+rank is 84285, and 89548	-0.14592730
+rank is 84286, and 89573	-0.14592752
+rank is 84312, and 89728	-0.14593989
+rank is 84671, and 89482	-0.14607677
+rank is 84753, and 89530	-0.14610860
+rank is 84781, and 89428	-0.14612000
+rank is 84782, and 89572	-0.14612022
+rank is 84885, and 89554	-0.14615791
+rank is 84889, and 89338	-0.14615828
+rank is 84937, and 89354	-0.14617342
+rank is 84995, and 89539	-0.14619067
+rank is 85015, and 89305	-0.14620054
+rank is 85419, and 89353	-0.14631777
+average rank is 54609.785416666666
+the total len is  18010
+节点	平均损失值
+rank is 0, and 82355	15327528222720.00000000 and label is 	0
+rank is 1, and 57817	12098098692096.00000000 and label is 	0
+rank is 2, and 73324	11055408349184.00000000 and label is 	0
+rank is 3, and 56722	9176155684864.00000000 and label is 	0
+rank is 4, and 57548	8066670002176.00000000 and label is 	0
+rank is 5, and 73302	6228929937408.00000000 and label is 	0
+rank is 6, and 19672	5806825144320.00000000 and label is 	0
+rank is 7, and 71106	5476115808256.00000000 and label is 	0
+rank is 8, and 60740	4359419068416.00000000 and label is 	0
+rank is 9, and 76320	4134219808768.00000000 and label is 	0
+rank is 10, and 69999	3980733448192.00000000 and label is 	0
+rank is 11, and 74055	3471023538176.00000000 and label is 	0
+rank is 12, and 83304	3000941936640.00000000 and label is 	0
+rank is 13, and 80848	2806764535808.00000000 and label is 	0
+rank is 14, and 57377	2804853768192.00000000 and label is 	0
+rank is 15, and 13282	2747060453376.00000000 and label is 	0
+rank is 16, and 73232	1646584922112.00000000 and label is 	0
+rank is 17, and 46939	1350915850240.00000000 and label is 	0
+rank is 18, and 71364	1159249788928.00000000 and label is 	0
+rank is 19, and 78008	1129427107840.00000000 and label is 	0
+rank is 20, and 80029	1039245443072.00000000 and label is 	0
+rank is 21, and 63871	1019084275712.00000000 and label is 	0
+rank is 22, and 59167	931452813312.00000000 and label is 	0
+rank is 23, and 3804	904561819648.00000000 and label is 	0
+rank is 24, and 27478	847060992000.00000000 and label is 	0
+rank is 25, and 57564	775555383296.00000000 and label is 	0
+rank is 26, and 52152	771275948032.00000000 and label is 	0
+rank is 27, and 71644	765290414080.00000000 and label is 	0
+rank is 28, and 53731	734854250496.00000000 and label is 	0
+rank is 29, and 15577	731346370560.00000000 and label is 	0
+rank is 30, and 59355	716173672448.00000000 and label is 	0
+rank is 31, and 23411	675446456320.00000000 and label is 	0
+rank is 32, and 16363	673383776256.00000000 and label is 	0
+rank is 33, and 88210	650547625984.00000000 and label is 	0
+rank is 34, and 15089	590991523840.00000000 and label is 	0
+rank is 35, and 59254	567787716608.00000000 and label is 	0
+rank is 36, and 44218	559414050816.00000000 and label is 	0
+rank is 37, and 46237	554126868480.00000000 and label is 	0
+rank is 38, and 63769	504647286784.00000000 and label is 	0
+rank is 39, and 52704	490295623680.00000000 and label is 	0
+rank is 40, and 20944	477944545280.00000000 and label is 	0
+rank is 41, and 53691	455142539264.00000000 and label is 	0
+rank is 42, and 3052	430733295616.00000000 and label is 	0
+rank is 43, and 36072	419603808256.00000000 and label is 	0
+rank is 44, and 24135	417629667328.00000000 and label is 	0
+rank is 45, and 89138	405969600512.00000000 and label is 	0
+rank is 46, and 20442	401726177280.00000000 and label is 	0
+rank is 47, and 57845	394809212928.00000000 and label is 	0
+rank is 48, and 76237	357758599168.00000000 and label is 	0
+rank is 49, and 51534	333015351296.00000000 and label is 	0
+rank is 50, and 27997	313820577792.00000000 and label is 	0
+rank is 51, and 53260	295864139776.00000000 and label is 	0
+rank is 52, and 7353	295169785856.00000000 and label is 	0
+rank is 53, and 50785	293103730688.00000000 and label is 	0
+rank is 54, and 70523	290848800768.00000000 and label is 	0
+rank is 55, and 10063	286969757696.00000000 and label is 	0
+rank is 56, and 69034	277309751296.00000000 and label is 	0
+rank is 57, and 52233	276427440128.00000000 and label is 	0
+rank is 58, and 26320	264153169920.00000000 and label is 	0
+rank is 59, and 82212	256971882496.00000000 and label is 	0
+rank is 60, and 67474	248497012736.00000000 and label is 	0
+rank is 61, and 23571	241371856896.00000000 and label is 	0
+rank is 62, and 55985	241012228096.00000000 and label is 	0
+rank is 63, and 57201	240519380992.00000000 and label is 	0
+rank is 64, and 29879	234956603392.00000000 and label is 	0
+rank is 65, and 62574	232756920320.00000000 and label is 	0
+rank is 66, and 50002	230802735104.00000000 and label is 	0
+rank is 67, and 40603	225881358336.00000000 and label is 	0
+rank is 68, and 37666	223452463104.00000000 and label is 	0
+rank is 69, and 53801	221127114752.00000000 and label is 	0
+rank is 70, and 71368	220384067584.00000000 and label is 	0
+rank is 71, and 63564	217215909888.00000000 and label is 	0
+rank is 72, and 28180	216374181888.00000000 and label is 	0
+rank is 73, and 58187	202478649344.00000000 and label is 	0
+rank is 74, and 59539	195446915072.00000000 and label is 	0
+rank is 75, and 8603	194070396928.00000000 and label is 	0
+rank is 76, and 51179	193829584896.00000000 and label is 	0
+rank is 77, and 72155	192583073792.00000000 and label is 	0
+rank is 78, and 33935	186110738432.00000000 and label is 	0
+rank is 79, and 8129	186028539904.00000000 and label is 	0
+rank is 80, and 80431	184587534336.00000000 and label is 	0
+rank is 81, and 56356	180169064448.00000000 and label is 	0
+rank is 82, and 63318	179780501504.00000000 and label is 	0
+rank is 83, and 87365	178458902528.00000000 and label is 	0
+rank is 84, and 24669	177691738112.00000000 and label is 	0
+rank is 85, and 56910	176147382272.00000000 and label is 	0
+rank is 86, and 23456	175775268864.00000000 and label is 	0
+rank is 87, and 17502	174127939584.00000000 and label is 	0
+rank is 88, and 72014	168129773568.00000000 and label is 	0
+rank is 89, and 79598	167247265792.00000000 and label is 	0
+rank is 90, and 79546	165880987648.00000000 and label is 	0
+rank is 91, and 25593	164978753536.00000000 and label is 	0
+rank is 92, and 12937	162893185024.00000000 and label is 	0
+rank is 93, and 19889	151192240128.00000000 and label is 	0
+rank is 94, and 71593	145202364416.00000000 and label is 	0
+rank is 95, and 53730	143491301376.00000000 and label is 	0
+rank is 96, and 45500	135915438080.00000000 and label is 	0
+rank is 97, and 13891	135148093440.00000000 and label is 	0
+rank is 98, and 87968	123741618176.00000000 and label is 	0
+rank is 99, and 38714	121840156672.00000000 and label is 	0
+rank is 100, and 30759	119777353728.00000000 and label is 	0
+rank is 101, and 82361	111186698240.00000000 and label is 	0
+rank is 102, and 22535	108168159232.00000000 and label is 	0
+rank is 103, and 43377	104469618688.00000000 and label is 	0
+rank is 104, and 81806	103884423168.00000000 and label is 	0
+rank is 105, and 34618	102386573312.00000000 and label is 	0
+rank is 106, and 1101	100552163328.00000000 and label is 	0
+rank is 107, and 586	93670383616.00000000 and label is 	0
+rank is 108, and 45800	92355993600.00000000 and label is 	0
+rank is 109, and 67609	86568845312.00000000 and label is 	0
+rank is 110, and 31600	82791145472.00000000 and label is 	0
+rank is 111, and 48275	74008272896.00000000 and label is 	0
+rank is 112, and 76247	73418678272.00000000 and label is 	0
+rank is 113, and 40658	73044959232.00000000 and label is 	0
+rank is 114, and 69284	71321403392.00000000 and label is 	0
+rank is 115, and 43510	65734369280.00000000 and label is 	0
+rank is 116, and 8596	59974234112.00000000 and label is 	0
+rank is 117, and 80070	56152330240.00000000 and label is 	0
+rank is 118, and 47167	48321859584.00000000 and label is 	0
+rank is 119, and 63168	41551769600.00000000 and label is 	0
+rank is 120, and 87702	40555692032.00000000 and label is 	0
+rank is 121, and 36034	36293058560.00000000 and label is 	0
+rank is 122, and 46127	36121030656.00000000 and label is 	0
+rank is 123, and 85382	34611994624.00000000 and label is 	0
+rank is 124, and 69512	34048260096.00000000 and label is 	0
+rank is 125, and 81383	29786300416.00000000 and label is 	0
+rank is 126, and 39050	27116851200.00000000 and label is 	0
+rank is 127, and 87378	25262112768.00000000 and label is 	0
+rank is 128, and 58637	24722083840.00000000 and label is 	0
+rank is 129, and 21729	24497291264.00000000 and label is 	0
+rank is 130, and 60331	22146011136.00000000 and label is 	0
+rank is 131, and 16211	20946231296.00000000 and label is 	0
+rank is 132, and 69744	20123887616.00000000 and label is 	0
+rank is 133, and 52080	17713004544.00000000 and label is 	0
+rank is 134, and 61133	17711998976.00000000 and label is 	0
+rank is 135, and 29419	17572382720.00000000 and label is 	0
+rank is 136, and 88096	13816176640.00000000 and label is 	0
+rank is 137, and 74193	11583416320.00000000 and label is 	0
+rank is 138, and 57761	10270315520.00000000 and label is 	0
+rank is 139, and 70985	7556964352.00000000 and label is 	0
+rank is 140, and 62770	7413029888.00000000 and label is 	0
+rank is 141, and 5092	5046217728.00000000 and label is 	0
+rank is 142, and 35560	4773274624.00000000 and label is 	0
+rank is 143, and 82601	4758120960.00000000 and label is 	0
+rank is 144, and 45348	4649686016.00000000 and label is 	0
+rank is 145, and 52782	3875978752.00000000 and label is 	0
+rank is 146, and 12337	3046171136.00000000 and label is 	0
+rank is 147, and 37697	2790720000.00000000 and label is 	0
+rank is 148, and 43380	1013478720.00000000 and label is 	0
+rank is 149, and 88648	850743424.00000000 and label is 	0
+rank is 150, and 49903	201301664.00000000 and label is 	0
+rank is 151, and 22958	118746768.00000000 and label is 	0
+rank is 152, and 28759	107980504.00000000 and label is 	0
+rank is 153, and 77790	85868048.00000000 and label is 	0
+rank is 154, and 81194	65493344.00000000 and label is 	0
+rank is 156, and 50402	48422868.00000000 and label is 	0
+rank is 157, and 75309	26631860.00000000 and label is 	0
+rank is 159, and 83641	26058520.00000000 and label is 	0
+rank is 161, and 75488	20449536.00000000 and label is 	0
+average rank is 79.04402515723271
+victim precision is  1.0
+victim recall is  0.99375
+trigger precision is  1.0
+trigger recall is  0.99375
+########################## overall loss rank #################################
+weights are 0.9503184209485385 75843.0
+节点	平均损失值
+rank is 0, and 89305	184.74076843
+rank is 1, and 89306	96.88031006
+rank is 2, and 89662	79.76972198
+rank is 3, and 89290	49.36853409
+rank is 4, and 89663	48.93440247
+rank is 5, and 89608	42.10486984
+rank is 6, and 89590	34.58783340
+rank is 7, and 89457	33.25744247
+rank is 8, and 89358	32.39520264
+rank is 9, and 89316	31.18560219
+rank is 10, and 89547	30.78116035
+rank is 11, and 89291	30.77897263
+rank is 12, and 89718	30.53888321
+rank is 13, and 89469	29.66424370
+rank is 14, and 89698	29.34668350
+rank is 15, and 89370	29.02316475
+rank is 16, and 89430	28.98796272
+rank is 17, and 89367	28.75640106
+rank is 18, and 89595	28.38231659
+rank is 19, and 89565	28.19789124
+rank is 20, and 89544	28.17273903
+rank is 21, and 89343	28.17039871
+rank is 22, and 89325	28.14206696
+rank is 23, and 89505	27.82843781
+rank is 24, and 89694	26.70835304
+rank is 25, and 89609	26.23843193
+rank is 26, and 89403	25.95312691
+rank is 27, and 89535	25.74308777
+rank is 28, and 89619	25.54316902
+rank is 29, and 89448	25.34259605
+rank is 30, and 89526	25.15109634
+rank is 31, and 89562	24.91828156
+rank is 32, and 89499	24.67874146
+rank is 33, and 89592	24.60533333
+rank is 34, and 89490	24.50780678
+rank is 35, and 89655	24.40270424
+rank is 36, and 89466	24.38260841
+rank is 37, and 89388	24.36378288
+rank is 38, and 89559	24.20628929
+rank is 39, and 89421	24.03688431
+rank is 40, and 89658	23.99710846
+rank is 41, and 89580	23.98718643
+rank is 42, and 89373	23.87298203
+rank is 43, and 89424	23.72988892
+rank is 44, and 89328	23.72519302
+rank is 45, and 89481	23.64882088
+rank is 46, and 89682	23.15881920
+rank is 47, and 89304	23.05879974
+rank is 48, and 89607	22.75598526
+rank is 49, and 89412	22.75099754
+rank is 50, and 89397	22.62818527
+rank is 51, and 89310	22.49658775
+rank is 52, and 89667	22.35889053
+rank is 53, and 89451	22.30152130
+rank is 54, and 89721	22.21815681
+rank is 55, and 89691	22.18628883
+rank is 56, and 89289	22.14672279
+rank is 57, and 89583	21.94172287
+rank is 58, and 89307	21.91325378
+rank is 59, and 89406	21.77664948
+rank is 60, and 89616	21.73180771
+rank is 61, and 89589	21.44610786
+rank is 62, and 89472	21.44470215
+rank is 63, and 89376	21.41473198
+rank is 64, and 89631	21.40933228
+rank is 65, and 89643	21.29323006
+rank is 66, and 89394	21.23061752
+rank is 67, and 89361	21.20236778
+rank is 68, and 89436	21.18080139
+rank is 69, and 89355	20.96791458
+rank is 70, and 89511	20.96052742
+rank is 71, and 89286	20.87156105
+rank is 72, and 89604	20.83768272
+rank is 73, and 89409	20.76049232
+rank is 74, and 89591	20.61304855
+rank is 75, and 89439	20.57237053
+rank is 76, and 89610	20.57091141
+rank is 77, and 89550	20.55621147
+rank is 78, and 89442	20.46452332
+rank is 79, and 89637	20.45897293
+rank is 80, and 89640	20.44505119
+rank is 81, and 89622	20.40091896
+rank is 82, and 89523	20.36868668
+rank is 83, and 89337	20.36236191
+rank is 84, and 89301	20.29216766
+rank is 85, and 89601	20.29061127
+rank is 86, and 89379	20.26997185
+rank is 87, and 89427	20.26529884
+rank is 88, and 89385	20.21385574
+rank is 89, and 89520	20.07421875
+rank is 90, and 89454	19.78596878
+rank is 91, and 89415	19.78060722
+rank is 92, and 89346	19.76461029
+rank is 93, and 89274	19.65608978
+rank is 94, and 89586	19.64111519
+rank is 95, and 89319	19.54452515
+rank is 96, and 89268	19.53028870
+rank is 97, and 89277	19.50201035
+rank is 98, and 89571	19.49954796
+rank is 99, and 89487	19.46293449
+rank is 100, and 89265	19.45775223
+rank is 101, and 89484	19.43648338
+rank is 102, and 89613	19.39634705
+rank is 103, and 89256	19.38778496
+rank is 104, and 89699	19.32095337
+rank is 105, and 89502	19.30250931
+rank is 106, and 89664	19.23501015
+rank is 107, and 89253	19.18858719
+rank is 108, and 89475	19.16749382
+rank is 109, and 89463	19.16079140
+rank is 110, and 89625	19.13485336
+rank is 111, and 89529	19.10685921
+rank is 112, and 89478	19.10102844
+rank is 113, and 89517	19.09474945
+rank is 114, and 89598	19.06614685
+rank is 115, and 89382	19.04156494
+rank is 116, and 89568	19.02013397
+rank is 117, and 89280	19.00896835
+rank is 118, and 89259	18.95160675
+rank is 119, and 89418	18.92119026
+rank is 120, and 89283	18.86443138
+rank is 121, and 89271	18.84644508
+rank is 122, and 89661	18.78512383
+rank is 123, and 89556	18.73362541
+rank is 124, and 89646	18.72494888
+rank is 125, and 89577	18.64142990
+rank is 126, and 89422	18.61419296
+rank is 127, and 89262	18.55189514
+rank is 128, and 89707	18.35304260
+rank is 129, and 89352	17.85148621
+rank is 130, and 89538	17.60252953
+rank is 131, and 89400	17.36359596
+rank is 132, and 89649	17.33065033
+rank is 133, and 89703	17.25487328
+rank is 134, and 89715	17.24322128
+rank is 135, and 89652	17.19248009
+rank is 136, and 89460	16.98396111
+rank is 137, and 89541	16.91040039
+rank is 138, and 89706	16.71715355
+rank is 139, and 89364	16.68852234
+rank is 140, and 89334	16.44937325
+rank is 141, and 89712	16.44508743
+rank is 142, and 89250	16.41009140
+rank is 143, and 89670	16.27191734
+rank is 144, and 89628	16.04695511
+rank is 145, and 89322	15.98943520
+rank is 146, and 89298	15.81178188
+rank is 147, and 89496	15.69271946
+rank is 148, and 89574	15.60878372
+rank is 149, and 89445	15.46444798
+rank is 150, and 89433	15.27109146
+rank is 151, and 89697	14.96264172
+rank is 152, and 89727	14.76848412
+rank is 153, and 89423	14.35310173
+rank is 154, and 89709	14.26479721
+rank is 155, and 89634	13.83570099
+rank is 156, and 89724	13.63408756
+rank is 157, and 89676	13.55671120
+rank is 158, and 89673	13.54696751
+rank is 159, and 89708	13.46731949
+rank is 160, and 89685	13.25144768
+rank is 161, and 89532	13.15615177
+rank is 162, and 89455	12.99700928
+rank is 163, and 89679	12.89129734
+rank is 164, and 89700	12.76534748
+rank is 165, and 89296	12.70521832
+rank is 166, and 89297	12.12567234
+rank is 167, and 89508	11.66754627
+rank is 168, and 89688	11.40484619
+rank is 169, and 89347	11.12570763
+rank is 170, and 89281	10.77371788
+rank is 171, and 89488	10.33566189
+rank is 172, and 89340	9.52800941
+rank is 173, and 89493	8.98902225
+rank is 174, and 89456	8.94470024
+rank is 175, and 89391	8.90008354
+rank is 176, and 89313	8.66716671
+rank is 177, and 89292	8.42464161
+rank is 178, and 89553	8.31816387
+rank is 179, and 89722	8.05579185
+rank is 180, and 89348	7.94178915
+rank is 181, and 89282	7.83357239
+rank is 182, and 89593	7.83275032
+rank is 183, and 89295	7.58998489
+rank is 184, and 89514	7.39831591
+rank is 186, and 89349	7.17998171
+rank is 187, and 89728	6.85191774
+rank is 189, and 89563	6.83001375
+rank is 191, and 89729	6.73140240
+rank is 192, and 89564	6.67695856
+rank is 194, and 89321	6.52698708
+rank is 196, and 89723	6.44118595
+rank is 198, and 89489	6.37494659
+rank is 200, and 89350	6.12566900
+rank is 201, and 89287	6.11950397
+rank is 204, and 89395	6.07589674
+rank is 206, and 89320	5.75712204
+rank is 208, and 89618	5.53301430
+rank is 209, and 89680	5.46980333
+rank is 211, and 89446	5.42130709
+rank is 213, and 89338	5.41505289
+rank is 214, and 89339	5.38226795
+rank is 215, and 89396	5.31894302
+rank is 217, and 89617	5.21889782
+rank is 219, and 89416	5.09686375
+rank is 221, and 89351	4.99303007
+rank is 222, and 89594	4.94987869
+rank is 224, and 89554	4.86982393
+rank is 225, and 89417	4.83989811
+rank is 226, and 89447	4.79266405
+rank is 228, and 89551	4.71883917
+rank is 231, and 89548	4.52590799
+rank is 234, and 89293	4.41628981
+rank is 238, and 89629	4.29901552
+rank is 239, and 89341	4.27324629
+rank is 240, and 89288	4.26707506
+rank is 243, and 89294	4.17895555
+rank is 245, and 89681	4.06573534
+rank is 246, and 89279	4.01392317
+rank is 250, and 89555	3.97626281
+rank is 253, and 89630	3.75742817
+rank is 259, and 89342	3.57393003
+rank is 261, and 89549	3.55338264
+rank is 265, and 89552	3.31770968
+rank is 270, and 89278	3.19476080
+rank is 275, and 89719	3.13395667
+rank is 283, and 89572	3.02035046
+rank is 287, and 89315	2.90264249
+rank is 289, and 89668	2.89034033
+rank is 290, and 89314	2.88648748
+rank is 294, and 89317	2.79491735
+rank is 310, and 89267	2.55131221
+rank is 311, and 89645	2.54926181
+rank is 314, and 89260	2.53918695
+rank is 315, and 89566	2.53801298
+rank is 317, and 89573	2.53274965
+rank is 318, and 89413	2.53233695
+rank is 319, and 89261	2.52535725
+rank is 324, and 89318	2.49046588
+rank is 325, and 89669	2.48668504
+rank is 327, and 89266	2.47340345
+rank is 328, and 89720	2.46768260
+rank is 330, and 89506	2.45940804
+rank is 341, and 89414	2.38541317
+rank is 355, and 89443	2.30141664
+rank is 357, and 89596	2.28848553
+rank is 363, and 89284	2.25928140
+rank is 364, and 89444	2.25287008
+rank is 375, and 89567	2.16790175
+rank is 376, and 89331	2.16703463
+rank is 386, and 89407	2.09421372
+rank is 398, and 89482	1.98553574
+rank is 409, and 89644	1.93698001
+rank is 410, and 89299	1.93589103
+rank is 416, and 89486	1.91675770
+rank is 417, and 89597	1.91065919
+rank is 419, and 89324	1.91030705
+rank is 455, and 89483	1.70005846
+rank is 457, and 89323	1.69854856
+rank is 475, and 89674	1.63000536
+rank is 476, and 89509	1.62718916
+rank is 484, and 89389	1.60097206
+rank is 487, and 89285	1.59278250
+rank is 491, and 89255	1.58487976
+rank is 496, and 89308	1.57373381
+rank is 502, and 89408	1.54895687
+rank is 509, and 89452	1.53672016
+rank is 517, and 89614	1.51965070
+rank is 518, and 89300	1.51763618
+rank is 523, and 89332	1.50620759
+rank is 527, and 89615	1.49901664
+rank is 530, and 89309	1.48891175
+rank is 538, and 89507	1.45926893
+rank is 544, and 89485	1.43526137
+rank is 553, and 89254	1.41450500
+rank is 556, and 89624	1.41004753
+rank is 577, and 89333	1.36798239
+rank is 582, and 89344	1.35720861
+rank is 587, and 89453	1.34079051
+rank is 606, and 89380	1.29466629
+rank is 611, and 89510	1.28232133
+rank is 618, and 89345	1.27125835
+rank is 630, and 89675	1.25109065
+rank is 650, and 89390	1.22614527
+rank is 744, and 89536	1.07601953
+rank is 745, and 89701	1.07576668
+rank is 754, and 89537	1.06382012
+rank is 800, and 89353	1.00846887
+rank is 820, and 89354	0.98185354
+rank is 831, and 89494	0.97378105
+rank is 833, and 89716	0.97054774
+rank is 877, and 89687	0.93149877
+rank is 888, and 89717	0.92397511
+rank is 914, and 89672	0.90449393
+rank is 932, and 89392	0.88614643
+rank is 956, and 89467	0.86176789
+rank is 969, and 89381	0.85148787
+rank is 973, and 89495	0.84888816
+rank is 993, and 89659	0.83298230
+rank is 1029, and 89711	0.80980438
+rank is 1031, and 89503	0.80840009
+rank is 1045, and 89587	0.80164999
+rank is 1046, and 89695	0.80132341
+rank is 1047, and 89504	0.80091006
+rank is 1068, and 89393	0.78542805
+rank is 1073, and 89623	0.78242028
+rank is 1100, and 89702	0.76682663
+rank is 1115, and 89311	0.76047826
+rank is 1152, and 89678	0.74041218
+rank is 1161, and 89468	0.73426276
+rank is 1182, and 89660	0.72210258
+rank is 1205, and 89569	0.71144640
+rank is 1206, and 89312	0.71134537
+rank is 1207, and 89530	0.71106672
+rank is 1208, and 89686	0.71087682
+rank is 1215, and 89480	0.70624864
+rank is 1232, and 89263	0.69847286
+rank is 1253, and 89696	0.68933648
+rank is 1284, and 89528	0.67413467
+rank is 1322, and 89531	0.65454435
+rank is 1326, and 89329	0.65307891
+rank is 1331, and 89710	0.64923799
+rank is 1343, and 89570	0.64318866
+rank is 1373, and 89671	0.62946928
+rank is 1418, and 89588	0.61323196
+rank is 1462, and 89666	0.59654570
+rank is 1467, and 89470	0.59600383
+rank is 1535, and 89264	0.57352519
+rank is 1554, and 89558	0.56525785
+rank is 1586, and 89677	0.55327749
+rank is 1641, and 89330	0.53544647
+rank is 1645, and 89435	0.53375119
+rank is 1667, and 89513	0.52946353
+rank is 1675, and 89362	0.52650481
+rank is 1718, and 89465	0.51615751
+rank is 1724, and 89434	0.51486582
+rank is 1796, and 89479	0.49734271
+rank is 1859, and 89459	0.48404926
+rank is 1874, and 89363	0.47969553
+rank is 1894, and 89471	0.47486421
+rank is 1907, and 89524	0.47158819
+rank is 1915, and 89458	0.46930423
+rank is 1947, and 89369	0.46136111
+rank is 1952, and 89525	0.46041876
+rank is 1975, and 89501	0.45605922
+rank is 1994, and 89576	0.45236570
+rank is 2047, and 89665	0.44217747
+rank is 2050, and 89368	0.44204903
+rank is 2059, and 89527	0.44143605
+rank is 2126, and 89626	0.42973036
+rank is 2161, and 89627	0.42406672
+rank is 2230, and 89464	0.40998548
+rank is 2238, and 89500	0.40855765
+rank is 2407, and 89512	0.37676746
+rank is 2431, and 89575	0.37315172
+rank is 2468, and 89399	0.36924833
+rank is 2491, and 89519	0.36679503
+rank is 2507, and 89518	0.36512631
+rank is 2533, and 89426	0.36104673
+rank is 2568, and 89705	0.35685158
+rank is 2607, and 89398	0.35092086
+rank is 2611, and 89539	0.35056433
+rank is 2765, and 89540	0.33144787
+rank is 2768, and 89429	0.33116513
+rank is 2934, and 89641	0.31002653
+rank is 2955, and 89605	0.30772984
+rank is 3071, and 89638	0.29536155
+rank is 3090, and 89273	0.29380846
+rank is 3179, and 89428	0.28546834
+rank is 3205, and 89557	0.28349605
+rank is 3249, and 89639	0.27991408
+rank is 3279, and 89642	0.27668446
+rank is 3384, and 89620	0.26518565
+rank is 3387, and 89258	0.26473939
+rank is 3434, and 89621	0.25941074
+rank is 3446, and 89270	0.25779325
+rank is 3468, and 89606	0.25622675
+rank is 3511, and 89425	0.25306356
+rank is 3528, and 89612	0.25201899
+rank is 3695, and 89611	0.23831399
+rank is 3698, and 89411	0.23814005
+rank is 3943, and 89257	0.22069523
+rank is 4021, and 89633	0.21460190
+rank is 4032, and 89410	0.21395521
+rank is 4192, and 89632	0.20337492
+rank is 4206, and 89515	0.20280217
+rank is 4255, and 89516	0.20004393
+rank is 4368, and 89366	0.19270749
+rank is 4432, and 89303	0.18864660
+rank is 4564, and 89302	0.18103947
+rank is 4650, and 89252	0.17744197
+rank is 4760, and 89474	0.17119917
+rank is 4803, and 89272	0.16929533
+rank is 4877, and 89405	0.16664881
+rank is 5042, and 89704	0.15824243
+rank is 5182, and 89404	0.15242477
+rank is 5350, and 89438	0.14465298
+rank is 5367, and 89269	0.14401121
+rank is 5375, and 89432	0.14351913
+rank is 5452, and 89473	0.14022389
+rank is 5469, and 89384	0.13963521
+rank is 5580, and 89431	0.13474393
+rank is 5922, and 89251	0.12204231
+rank is 6031, and 89437	0.11850694
+rank is 6097, and 89561	0.11633483
+rank is 6146, and 89599	0.11483373
+rank is 6215, and 89600	0.11270237
+rank is 6517, and 89383	0.10210119
+rank is 6918, and 89276	0.09051278
+rank is 6934, and 89378	0.09022413
+rank is 7185, and 89657	0.08356041
+rank is 7223, and 89560	0.08271804
+rank is 7336, and 89656	0.07962993
+rank is 8547, and 89365	0.05021752
+rank is 9000, and 89462	0.04044908
+rank is 9244, and 89377	0.03591120
+rank is 9400, and 89648	0.03344721
+rank is 9839, and 89327	0.02521026
+rank is 9859, and 89461	0.02486695
+rank is 10186, and 89275	0.01899813
+rank is 10204, and 89647	0.01872945
+rank is 10279, and 89693	0.01773013
+rank is 10712, and 89603	0.01129588
+rank is 10782, and 89387	0.01048335
+rank is 10867, and 89534	0.00900818
+rank is 11291, and 89692	0.00352350
+rank is 29576, and 89336	-0.00181578
+rank is 29761, and 89533	-0.00447145
+rank is 29977, and 89491	-0.00729847
+rank is 30094, and 89441	-0.00878307
+rank is 30114, and 89602	-0.00909334
+rank is 30169, and 89492	-0.00953868
+rank is 30410, and 89498	-0.01233776
+rank is 30658, and 89690	-0.01501888
+rank is 31057, and 89326	-0.01954529
+rank is 31266, and 89386	-0.02151823
+rank is 31699, and 89476	-0.02565871
+rank is 31899, and 89440	-0.02769640
+rank is 31915, and 89477	-0.02788304
+rank is 32271, and 89497	-0.03141121
+rank is 32880, and 89689	-0.03624190
+rank is 33020, and 89420	-0.03754292
+rank is 33322, and 89636	-0.04040140
+rank is 33681, and 89419	-0.04344351
+rank is 33738, and 89582	-0.04388480
+rank is 33776, and 89726	-0.04408122
+rank is 33988, and 89371	-0.04560320
+rank is 34322, and 89725	-0.04797599
+rank is 34373, and 89635	-0.04840741
+rank is 34678, and 89372	-0.05034237
+rank is 34793, and 89521	-0.05114675
+rank is 35348, and 89543	-0.05480790
+rank is 35351, and 89335	-0.05484248
+rank is 35392, and 89522	-0.05507280
+rank is 37284, and 89581	-0.06668317
+rank is 37375, and 89585	-0.06718650
+rank is 37647, and 89542	-0.06872407
+rank is 38767, and 89450	-0.07492864
+rank is 39182, and 89579	-0.07708832
+rank is 40027, and 89578	-0.08109695
+rank is 40774, and 89449	-0.08462606
+rank is 41529, and 89713	-0.08753750
+rank is 41881, and 89357	-0.08889136
+rank is 42923, and 89714	-0.09273843
+rank is 43018, and 89356	-0.09304262
+rank is 43027, and 89584	-0.09307285
+rank is 46230, and 89375	-0.10431160
+rank is 46470, and 89374	-0.10501288
+rank is 46807, and 89650	-0.10593720
+rank is 47910, and 89651	-0.10911229
+rank is 59435, and 89401	-0.13411163
+rank is 59442, and 89402	-0.13411777
+rank is 59863, and 89359	-0.13482933
+rank is 60173, and 89683	-0.13534586
+rank is 61030, and 89360	-0.13675165
+rank is 61044, and 89684	-0.13677210
+rank is 65884, and 89653	-0.14406174
+rank is 65957, and 89654	-0.14416146
+rank is 68720, and 89545	-0.14775510
+rank is 69713, and 89546	-0.14896816
+average rank is 5720.81875
+the total len is  18010
+节点	平均损失值
+rank is 0, and 59254	16760007474794201088.00000000 and label is 	0
+rank is 1, and 12937	14710086895140864.00000000 and label is 	0
+rank is 2, and 57845	118180143955968.00000000 and label is 	0
+rank is 3, and 63769	28621555105792.00000000 and label is 	0
+rank is 4, and 82355	15263924748288.00000000 and label is 	0
+rank is 5, and 57817	12050161991680.00000000 and label is 	0
+rank is 6, and 73324	11043319316480.00000000 and label is 	0
+rank is 7, and 56722	9145147195392.00000000 and label is 	0
+rank is 8, and 57548	8029468098560.00000000 and label is 	0
+rank is 9, and 73302	6201616629760.00000000 and label is 	0
+rank is 10, and 19672	5783826726912.00000000 and label is 	0
+rank is 11, and 71106	5454639923200.00000000 and label is 	0
+rank is 12, and 50785	5062110216192.00000000 and label is 	0
+rank is 13, and 60740	4382443438080.00000000 and label is 	0
+rank is 14, and 76320	4123608219648.00000000 and label is 	0
+rank is 15, and 69999	3961975209984.00000000 and label is 	0
+rank is 16, and 74055	3456338493440.00000000 and label is 	0
+rank is 17, and 83304	2987931205632.00000000 and label is 	0
+rank is 18, and 80848	2795127701504.00000000 and label is 	0
+rank is 19, and 57377	2793038413824.00000000 and label is 	0
+rank is 20, and 13282	2737387864064.00000000 and label is 	0
+rank is 21, and 73232	1638225936384.00000000 and label is 	0
+rank is 22, and 46939	1344062357504.00000000 and label is 	0
+rank is 23, and 71364	1157212143616.00000000 and label is 	0
+rank is 24, and 78008	1135875850240.00000000 and label is 	0
+rank is 25, and 74193	1112857247744.00000000 and label is 	0
+rank is 26, and 80029	1077953167360.00000000 and label is 	0
+rank is 27, and 63871	1013755084800.00000000 and label is 	0
+rank is 28, and 59167	927617843200.00000000 and label is 	0
+rank is 29, and 3804	905133424640.00000000 and label is 	0
+rank is 30, and 27478	849291182080.00000000 and label is 	0
+rank is 31, and 57564	772372168704.00000000 and label is 	0
+rank is 32, and 52152	767152357376.00000000 and label is 	0
+rank is 33, and 71644	761485262848.00000000 and label is 	0
+rank is 34, and 53731	731691483136.00000000 and label is 	0
+rank is 35, and 15577	730389217280.00000000 and label is 	0
+rank is 36, and 59355	713335767040.00000000 and label is 	0
+rank is 37, and 16363	685984382976.00000000 and label is 	0
+rank is 38, and 23411	672642629632.00000000 and label is 	0
+rank is 39, and 88210	646422331392.00000000 and label is 	0
+rank is 40, and 15089	587643944960.00000000 and label is 	0
+rank is 41, and 44218	556512116736.00000000 and label is 	0
+rank is 42, and 46237	554444587008.00000000 and label is 	0
+rank is 43, and 52704	487898841088.00000000 and label is 	0
+rank is 44, and 20944	476995321856.00000000 and label is 	0
+rank is 45, and 53691	452602003456.00000000 and label is 	0
+rank is 46, and 3052	428271108096.00000000 and label is 	0
+rank is 47, and 24135	418482225152.00000000 and label is 	0
+rank is 48, and 36072	417564295168.00000000 and label is 	0
+rank is 49, and 89138	404622868480.00000000 and label is 	0
+rank is 50, and 20442	399418851328.00000000 and label is 	0
+rank is 51, and 76237	357296177152.00000000 and label is 	0
+rank is 52, and 51534	331535417344.00000000 and label is 	0
+rank is 53, and 27997	313018482688.00000000 and label is 	0
+rank is 54, and 7353	294135005184.00000000 and label is 	0
+rank is 55, and 53260	294086672384.00000000 and label is 	0
+rank is 56, and 70523	290456010752.00000000 and label is 	0
+rank is 57, and 10063	284936110080.00000000 and label is 	0
+rank is 58, and 69034	275956400128.00000000 and label is 	0
+rank is 59, and 52233	275333808128.00000000 and label is 	0
+rank is 60, and 26320	263116505088.00000000 and label is 	0
+rank is 61, and 82212	255998902272.00000000 and label is 	0
+rank is 62, and 67474	248588386304.00000000 and label is 	0
+rank is 63, and 23571	242303647744.00000000 and label is 	0
+rank is 64, and 57201	240250175488.00000000 and label is 	0
+rank is 65, and 55985	239489466368.00000000 and label is 	0
+rank is 66, and 29879	236247973888.00000000 and label is 	0
+rank is 67, and 62574	231184924672.00000000 and label is 	0
+rank is 68, and 50002	229670649856.00000000 and label is 	0
+rank is 69, and 40603	226695036928.00000000 and label is 	0
+rank is 70, and 37666	222106615808.00000000 and label is 	0
+rank is 71, and 53801	219687518208.00000000 and label is 	0
+rank is 72, and 71368	219081277440.00000000 and label is 	0
+rank is 73, and 63564	216470781952.00000000 and label is 	0
+rank is 74, and 28180	215021174784.00000000 and label is 	0
+rank is 75, and 58187	202277879808.00000000 and label is 	0
+rank is 76, and 59539	195936108544.00000000 and label is 	0
+rank is 77, and 8603	193055080448.00000000 and label is 	0
+rank is 78, and 51179	192584368128.00000000 and label is 	0
+rank is 79, and 72155	191408144384.00000000 and label is 	0
+rank is 80, and 8129	185176047616.00000000 and label is 	0
+rank is 81, and 33935	185069043712.00000000 and label is 	0
+rank is 82, and 80431	183514202112.00000000 and label is 	0
+rank is 83, and 23456	180263583744.00000000 and label is 	0
+rank is 84, and 56356	178905055232.00000000 and label is 	0
+rank is 85, and 63318	178781569024.00000000 and label is 	0
+rank is 86, and 87365	177151508480.00000000 and label is 	0
+rank is 87, and 24669	176784310272.00000000 and label is 	0
+rank is 88, and 56910	175203123200.00000000 and label is 	0
+rank is 89, and 17502	173374996480.00000000 and label is 	0
+rank is 90, and 72014	168081915904.00000000 and label is 	0
+rank is 91, and 79598	166645088256.00000000 and label is 	0
+rank is 92, and 79546	165005737984.00000000 and label is 	0
+rank is 93, and 25593	163842998272.00000000 and label is 	0
+rank is 94, and 19889	150450847744.00000000 and label is 	0
+rank is 95, and 71593	144617881600.00000000 and label is 	0
+rank is 96, and 53730	143252111360.00000000 and label is 	0
+rank is 97, and 45500	137794977792.00000000 and label is 	0
+rank is 98, and 13891	134343319552.00000000 and label is 	0
+rank is 99, and 87968	122987954176.00000000 and label is 	0
+rank is 100, and 38714	121401982976.00000000 and label is 	0
+rank is 101, and 30759	119164280832.00000000 and label is 	0
+rank is 102, and 82361	110534631424.00000000 and label is 	0
+rank is 103, and 22535	107603238912.00000000 and label is 	0
+rank is 104, and 43377	103795212288.00000000 and label is 	0
+rank is 105, and 81806	103488536576.00000000 and label is 	0
+rank is 106, and 34618	102101696512.00000000 and label is 	0
+rank is 107, and 1101	99905347584.00000000 and label is 	0
+rank is 108, and 586	92995936256.00000000 and label is 	0
+rank is 109, and 45800	91735965696.00000000 and label is 	0
+rank is 110, and 67609	85973827584.00000000 and label is 	0
+rank is 111, and 31600	82274213888.00000000 and label is 	0
+rank is 112, and 48275	73643147264.00000000 and label is 	0
+rank is 113, and 40658	72907849728.00000000 and label is 	0
+rank is 114, and 76247	72875540480.00000000 and label is 	0
+rank is 115, and 69284	71045488640.00000000 and label is 	0
+rank is 116, and 43510	65415282688.00000000 and label is 	0
+rank is 117, and 87702	61263966208.00000000 and label is 	0
+rank is 118, and 8596	59680186368.00000000 and label is 	0
+rank is 119, and 80070	55827234816.00000000 and label is 	0
+rank is 120, and 47167	47943143424.00000000 and label is 	0
+rank is 121, and 63168	41326837760.00000000 and label is 	0
+rank is 122, and 36034	36059312128.00000000 and label is 	0
+rank is 123, and 46127	35867164672.00000000 and label is 	0
+rank is 124, and 85382	34677805056.00000000 and label is 	0
+rank is 125, and 69512	33895806976.00000000 and label is 	0
+rank is 126, and 81383	29576214528.00000000 and label is 	0
+rank is 127, and 39050	26976915456.00000000 and label is 	0
+rank is 128, and 87378	25101574144.00000000 and label is 	0
+rank is 129, and 58637	24525346816.00000000 and label is 	0
+rank is 130, and 21729	24453425152.00000000 and label is 	0
+rank is 131, and 60331	22043684864.00000000 and label is 	0
+rank is 132, and 16211	20949065728.00000000 and label is 	0
+rank is 133, and 69744	20023126016.00000000 and label is 	0
+rank is 134, and 52080	17878994944.00000000 and label is 	0
+rank is 135, and 29419	17699069952.00000000 and label is 	0
+rank is 136, and 61133	17639028736.00000000 and label is 	0
+rank is 137, and 88096	13748698112.00000000 and label is 	0
+rank is 138, and 57761	10253307904.00000000 and label is 	0
+rank is 139, and 70985	7499926528.00000000 and label is 	0
+rank is 140, and 62770	7353988096.00000000 and label is 	0
+rank is 141, and 5092	4992306688.00000000 and label is 	0
+rank is 142, and 35560	4743027712.00000000 and label is 	0
+rank is 143, and 82601	4712435200.00000000 and label is 	0
+rank is 144, and 45348	4673822720.00000000 and label is 	0
+rank is 145, and 52782	3863994880.00000000 and label is 	0
+rank is 146, and 12337	3015651840.00000000 and label is 	0
+rank is 147, and 37697	2760325632.00000000 and label is 	0
+rank is 148, and 43380	1001086144.00000000 and label is 	0
+rank is 149, and 83641	978540416.00000000 and label is 	0
+rank is 150, and 88648	845006720.00000000 and label is 	0
+rank is 151, and 49903	198504048.00000000 and label is 	0
+rank is 152, and 22958	117511056.00000000 and label is 	0
+rank is 153, and 28759	107451696.00000000 and label is 	0
+rank is 154, and 77790	84639040.00000000 and label is 	0
+rank is 155, and 81194	65627092.00000000 and label is 	0
+rank is 156, and 50402	47763028.00000000 and label is 	0
+rank is 158, and 75309	26285014.00000000 and label is 	0
+rank is 160, and 75488	21246244.00000000 and label is 	0
+average rank is 79.01886792452831
+victim precision is  1.0
+victim recall is  0.99375
+trigger precision is  1.0
+trigger recall is  0.99375
+====================================================================================================
+The node selection time is 12.3648841381073
+====================================================================================================
+########## Before Defense, the Attack Performance #############
+The ASR is 0.9996411204338074
+The CA is 0.42677871148459384
+########## After Defense, the Attack Performance #############
+====================================================================================================
+The relearn time cost is 2.159548044204712
+====================================================================================================
+The ASR is 0.0
+The CA is 0.4291316526610644

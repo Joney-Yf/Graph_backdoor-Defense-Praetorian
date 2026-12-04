@@ -1,23 +1,38 @@
 #!/bin/bash
 # Download the pre-generated poisoned benchmark datasets from the GitHub
-# release and unpack them into ./Cora/ and ./Pubmed/ at the repository root.
+# release and unpack them at the repository root.
+#
+# Usage:
+#   bash scripts/download_datasets.sh               # all datasets (~3.1 GB)
+#   bash scripts/download_datasets.sh cora pubmed   # only the named ones
+#   # choices: cora | pubmed | flickr | arxiv
 set -e
 
 RELEASE_URL="https://github.com/Joney-Yf/Graph_backdoor-Defense-Praetorian/releases/download/v1.0.0"
 
 cd "$(dirname "$0")/.."
 
-echo "Downloading Cora poisoned datasets (~76 MB)..."
-curl -L -o praetorian_cora_datasets.tar.gz "${RELEASE_URL}/praetorian_cora_datasets.tar.gz"
+download() {
+  local name=$1 archive=$2 dir=$3
+  echo "Downloading ${name} datasets -> ./${dir}/ ..."
+  curl -L -o "$archive" "${RELEASE_URL}/${archive}"
+  tar -xzf "$archive"
+  rm -f "$archive"
+}
 
-echo "Downloading PubMed poisoned datasets (~340 MB)..."
-curl -L -o praetorian_pubmed_datasets.tar.gz "${RELEASE_URL}/praetorian_pubmed_datasets.tar.gz"
+WANT="${*:-cora pubmed flickr arxiv}"
 
-echo "Extracting..."
-tar -xzf praetorian_cora_datasets.tar.gz    # -> ./Cora
-tar -xzf praetorian_pubmed_datasets.tar.gz  # -> ./Pubmed
-rm -f praetorian_cora_datasets.tar.gz praetorian_pubmed_datasets.tar.gz
+for name in $WANT; do
+  case $name in
+    cora)   download cora   praetorian_cora_datasets.tar.gz   Cora ;;
+    pubmed) download pubmed praetorian_pubmed_datasets.tar.gz Pubmed ;;
+    flickr) download flickr praetorian_flickr_datasets.tar.gz Flickr ;;
+    arxiv)  download arxiv  praetorian_arxiv_datasets.tar.gz  arxiv ;;
+    *) echo "unknown dataset: $name (choices: cora pubmed flickr arxiv)"; exit 1 ;;
+  esac
+done
 
 echo "Done:"
-ls Cora | head -3
-echo "($(ls Cora | wc -l) files in Cora/, $(ls Pubmed | wc -l) files in Pubmed/)"
+for d in Cora Pubmed Flickr arxiv; do
+  [ -d "$d" ] && echo "  $d/: $(ls "$d" | wc -l) files"
+done

@@ -8,7 +8,7 @@ Official PyTorch/DGL implementation of
 
 **[[Paper (arXiv)]](https://arxiv.org/abs/2605.08278)** · [[OpenReview]](https://openreview.net/forum?id=7xWSWpsU5J) · [[NeurIPS 2026 page]](https://neurips.cc/virtual/2026/poster/155149)
 
-This repository releases the **single-target-label** setting of the paper: the full PRAETORIAN defense pipeline, the poisoned benchmark datasets for four representative node-classification backdoor attacks (SBA, UGBA, GTA, DPGBA) on Cora and PubMed, and the raw logs of the reported experiments.
+This repository releases the **single-target-label** setting of the paper: the full PRAETORIAN defense pipeline, the poisoned benchmark datasets for four representative node-classification backdoor attacks (SBA, UGBA, GTA, DPGBA) on Cora, PubMed, Flickr and ogbn-arxiv, and the raw logs of the reported experiments.
 
 ## Overview
 
@@ -23,7 +23,7 @@ The defense is built on a GraphMAE-style masked autoencoding backbone (GAT encod
 
 ## News
 
-- **[2026-12]** v1.0.0 — full release of the single-label pipeline: defense & evaluation code, poisoned benchmark datasets (Cora & PubMed, 4 attacks × 5 seeds), and curated experiment logs.
+- **[2026-12]** v1.0.0 — full release of the single-label pipeline: defense & evaluation code, poisoned benchmark datasets (Cora, PubMed, Flickr & ogbn-arxiv), and curated experiment logs.
 
 ## Installation
 
@@ -45,6 +45,8 @@ The pre-generated poisoned benchmark datasets are distributed as release assets 
 |---|---|---|
 | `praetorian_cora_datasets.tar.gz` | `Cora/` — 40 files, 4 attacks × 5 seeds × train/test | 76 MB |
 | `praetorian_pubmed_datasets.tar.gz` | `Pubmed/` — 40 files, 4 attacks × 5 seeds × train/test | 340 MB |
+| `praetorian_flickr_datasets.tar.gz` | `Flickr/` — 32 files, 4 attacks (victim counts 40/160, trigger size 3) | 1.2 GB |
+| `praetorian_arxiv_datasets.tar.gz` | `arxiv/` — 16 files, 4 attacks × 2 seeds × train/test (565 victims) | 1.5 GB |
 
 File naming convention:
 
@@ -53,8 +55,8 @@ poison_{ATTACK}_{train|test}_{DATASET}_vs_node_{V}_seed_{S}.pt
 ```
 
 - `ATTACK ∈ {SBA, UGBA, GTA, DPGBA}` — subgraph backdoor attack [Zhang *et al.*, 2021], UGBA [Dai *et al.*, 2024], GTA [Xi *et al.*, 2021], and the clean-label/label-conserving DPGBA variant
-- `V` — number of victim nodes in the training graph (10 for Cora, 40 for PubMed)
-- `S` — data-generation seed, 0–4
+- `V` — number of victim nodes in the training graph (10 for Cora, 40 for PubMed, 40/160 for Flickr, 565 for ogbn-arxiv)
+- `S` — data-generation seed (0–4 for Cora/PubMed; the Flickr and ogbn-arxiv sets ship the seeds used in the reported runs, some with an explicit `trigger_size_3` suffix)
 
 Each `.pt` file is a tuple with the poisoned graph, features, labels, split indices and attack-node indices, produced under the attack protocols of the cited papers. Download and unpack with:
 
@@ -76,6 +78,13 @@ or on PubMed:
 
 ```bash
 bash pubmed_defense.sh    # results are appended to {ATTACK}_Pubmed_defense.log
+```
+
+The large-graph benchmarks use the code variant in `large_graphs/` (see `large_graphs/README.md`):
+
+```bash
+bash flickr_defense.sh    # -> {ATTACK}_flickr_defense.log
+bash arxiv_defense.sh     # -> {ATTACK}_arxiv_defense.log
 ```
 
 Each run prints, for every seed:
@@ -108,7 +117,7 @@ The exact arguments of every reported run (including per-run training seeds) are
 | Adaptive attacks | — | `results/adaptive_attacks/` |
 | Independent supplementary runs | — | `results/supplementary_runs/` |
 | Weak-attacker → strong-attacker transfer | — | `results/transfer_weak_strong/` |
-| Other datasets (ogbn-arxiv, logs only) | — | `results/other_datasets/` |
+| Flickr & ogbn-arxiv (large-graph variant) | `flickr_defense.sh`, `arxiv_defense.sh` | `results/other_datasets/{flickr,ogbn_arxiv}/` |
 | Per-node loss dumps (re-analyze rankings without retraining) | — | `results/loss_dicts/` |
 
 ## Repository structure
@@ -120,12 +129,15 @@ The exact arguments of every reported run (including per-run training seeds) are
 ├── ASR_CA_extract_Eternal.py   # log parser (external influence only)
 ├── cora_defense.sh             # one-command reproduction, Cora
 ├── pubmed_defense.sh           # one-command reproduction, PubMed
+├── flickr_defense.sh           # one-command reproduction, Flickr (large-graph variant)
+├── arxiv_defense.sh            # one-command reproduction, ogbn-arxiv (large-graph variant)
 ├── configs.yml                 # per-dataset GraphMAE hyperparameters
 ├── graphmae/                   # masked-autoencoding backbone (models, dataset loading)
 ├── benign_models/              # surrogate/baseline GNNs (GCN, GAT, GIN, SAGE, GNNGuard, RobustGCN) + GTA attack
+├── large_graphs/               # code variant used for the Flickr & ogbn-arxiv runs
 ├── scripts/                    # dataset download & metric extraction helpers
 ├── results/                    # curated logs and per-node loss dumps of reported experiments
-├── Cora/ · Pubmed/             # poisoned datasets (via scripts/download_datasets.sh)
+├── Cora/ · Pubmed/ · Flickr/ · arxiv/   # poisoned datasets (via scripts/download_datasets.sh)
 └── utils.py
 ```
 
@@ -158,8 +170,8 @@ The following public datasets are used only for academic benchmarking and reprod
 |---|---|---|---|
 | Cora | LINQS citation-network benchmark, also available through common GNN dataset loaders | McCallum et al., *Automating the Construction of Internet Portals with Machine Learning*, 2000 | Publicly available; no explicit dataset license found in the original release metadata. Used as a standard academic benchmark with citation of the original source. |
 | PubMed / PubMed Diabetes | LINQS PubMed Diabetes citation-network benchmark | Sen et al., *Collective Classification in Network Data*, 2008 | Publicly available; no explicit dataset license found in the original release metadata. Used as a standard academic benchmark with citation of the original source. |
-| OGB-arxiv / ogbn-arxiv (logs only) | Open Graph Benchmark node-property prediction dataset | Hu et al., *Open Graph Benchmark: Datasets for Machine Learning on Graphs*, 2021 | ODC-BY; users should follow the OGB terms and attribution requirements. |
-| Flickr (not bundled) | GraphSAINT benchmark via DGL/PyG loaders | Zeng et al., *GraphSAINT*, 2020 | MIT-licensed repository; original Flickr content remains subject to its owners' licenses. |
+| OGB-arxiv / ogbn-arxiv | Open Graph Benchmark node-property prediction dataset | Hu et al., *Open Graph Benchmark: Datasets for Machine Learning on Graphs*, 2021 | ODC-BY; users should follow the OGB terms and attribution requirements. |
+| Flickr | GraphSAINT benchmark via DGL/PyG loaders | Zeng et al., *GraphSAINT*, 2020 | MIT-licensed repository; original Flickr content remains subject to its owners' licenses. |
 
 ### Dataset handling policy
 
