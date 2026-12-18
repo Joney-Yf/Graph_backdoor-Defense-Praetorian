@@ -51,8 +51,8 @@ The pre-generated poisoned benchmark datasets are distributed as release assets 
 | `praetorian_flickr_datasets.tar.gz` | `Flickr/` — 32 files, 4 attacks (victim counts 40/160, trigger size 3) | 1.2 GB |
 | `praetorian_arxiv_datasets.tar.gz` | `arxiv/` — 16 files, 4 attacks × 2 seeds × train/test (565 victims) | 1.5 GB |
 | `praetorian_adaptive_datasets.tar.gz` | `adaptive_attack/` — 20 files, adaptive DPGBA (specific / supervised) × seeds 0–4 × train/test, trigger size 3 | 40 MB |
-| `praetorian_cleanlabel_datasets.tar.gz` | `clean_label*/` — 290 files, clean-label DPGBA/UGBA/combined attackers, trigger sizes 1–5, victim counts 10–160 | ~0.9 GB |
-| `praetorian_weakstrong_datasets.tar.gz` | `weak_learn_strong_test/` — 12 files, weak SBA attackers (poison ratios 0.5/0.8 × 3/10 victims, trigger size 5) | ~50 MB |
+| `praetorian_cleanlabel_datasets.tar.gz` | `clean_label*/` — 290 files, clean-label DPGBA/UGBA/combined attackers, trigger sizes 1–5, victim counts 10–160 | 511 MB |
+| `praetorian_weakstrong_datasets.tar.gz` | `weak_learn_strong_test/` — 12 files, weak SBA attackers (poison ratios 0.5/0.8 × 3/10 victims, trigger size 5) | 15 MB |
 
 File naming convention:
 
