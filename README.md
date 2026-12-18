@@ -23,6 +23,7 @@ The defense is built on a GraphMAE-style masked autoencoding backbone (GAT encod
 
 ## News
 
+- **[2026-12]** Added the clean-label and weak→strong transfer benchmarks with data and reproduction scripts.
 - **[2026-12]** Unified the score transform to a polynomial form (`x**9`) that is numerically stable for all attacks, including adaptive ones; re-verified end-to-end against every released benchmark.
 - **[2026-12]** Added the adaptive-attack benchmark (adaptive DPGBA, specific/supervised) with its reproduction script.
 - **[2026-12]** v1.0.0 — full release of the single-label pipeline: defense & evaluation code, poisoned benchmark datasets (Cora, PubMed, Flickr & ogbn-arxiv), and curated experiment logs.
@@ -50,6 +51,8 @@ The pre-generated poisoned benchmark datasets are distributed as release assets 
 | `praetorian_flickr_datasets.tar.gz` | `Flickr/` — 32 files, 4 attacks (victim counts 40/160, trigger size 3) | 1.2 GB |
 | `praetorian_arxiv_datasets.tar.gz` | `arxiv/` — 16 files, 4 attacks × 2 seeds × train/test (565 victims) | 1.5 GB |
 | `praetorian_adaptive_datasets.tar.gz` | `adaptive_attack/` — 20 files, adaptive DPGBA (specific / supervised) × seeds 0–4 × train/test, trigger size 3 | 40 MB |
+| `praetorian_cleanlabel_datasets.tar.gz` | `clean_label*/` — 290 files, clean-label DPGBA/UGBA/combined attackers, trigger sizes 1–5, victim counts 10–160 | ~0.9 GB |
+| `praetorian_weakstrong_datasets.tar.gz` | `weak_learn_strong_test/` — 12 files, weak SBA attackers (poison ratios 0.5/0.8 × 3/10 victims, trigger size 5) | ~50 MB |
 
 File naming convention:
 
@@ -121,11 +124,11 @@ The exact arguments of every reported run (including per-run training seeds) are
 | Internal-only vs external-only vs fixed weights | — | `results/component_analysis/` |
 | Baseline defenses & no-defense comparison | — | `results/baseline_comparison/` |
 | Top-k filter sweep (`k_hop` ∈ {1,3,5,7,10,15}) | `scripts/pubmed_filter_topk_sweep.sh` | `results/filter_top_k/` |
-| Clean-label attacks (trigger size / victim count) | — | `results/clean_label/` |
+| Clean-label attacks (trigger size / victim count) | `scripts/cora_cleanlabel_defense.sh` | `results/clean_label/` |
 | Adaptive attacks (DPGBA specific / supervised) | `scripts/cora_adaptive_defense.sh` | `results/adaptive_attacks/` |
 | Independent supplementary runs | — | `results/supplementary_runs/` |
-| Weak-attacker → strong-attacker transfer | — | `results/transfer_weak_strong/` |
-| Flickr & ogbn-arxiv (large-graph variant) | `flickr_defense.sh`, `arxiv_defense.sh` | `results/other_datasets/{flickr,ogbn_arxiv}/` |
+| Weak-attacker → strong-attacker transfer | `scripts/cora_weakstrong_transfer.sh` | `results/transfer_weak_strong/` |
+| Flickr & ogbn-arxiv (large-graph variant) | `flickr_defense.sh`, `arxiv_defense.sh` | `results/other_datasets/{flickr,ogbn_arxiv}/` (for ogbn-arxiv, the main-setting runs are the `*_unlearning_2.log` files; the other logs are ablations) |
 | Per-node loss dumps (re-analyze rankings without retraining) | — | `results/loss_dicts/` |
 
 ## Repository structure
