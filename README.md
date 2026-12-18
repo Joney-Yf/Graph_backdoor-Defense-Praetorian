@@ -23,6 +23,7 @@ The defense is built on a GraphMAE-style masked autoencoding backbone (GAT encod
 
 ## News
 
+- **[2026-12]** Added the adaptive-attack benchmark (adaptive DPGBA, specific/supervised) with its reproduction script.
 - **[2026-12]** v1.0.0 — full release of the single-label pipeline: defense & evaluation code, poisoned benchmark datasets (Cora, PubMed, Flickr & ogbn-arxiv), and curated experiment logs.
 
 ## Installation
@@ -47,6 +48,7 @@ The pre-generated poisoned benchmark datasets are distributed as release assets 
 | `praetorian_pubmed_datasets.tar.gz` | `Pubmed/` — 40 files, 4 attacks × 5 seeds × train/test | 340 MB |
 | `praetorian_flickr_datasets.tar.gz` | `Flickr/` — 32 files, 4 attacks (victim counts 40/160, trigger size 3) | 1.2 GB |
 | `praetorian_arxiv_datasets.tar.gz` | `arxiv/` — 16 files, 4 attacks × 2 seeds × train/test (565 victims) | 1.5 GB |
+| `praetorian_adaptive_datasets.tar.gz` | `adaptive_attack/` — 20 files, adaptive DPGBA (specific / supervised) × seeds 0–4 × train/test, trigger size 3 | 40 MB |
 
 File naming convention:
 
@@ -114,7 +116,7 @@ The exact arguments of every reported run (including per-run training seeds) are
 | Baseline defenses & no-defense comparison | — | `results/baseline_comparison/` |
 | Top-k filter sweep (`k_hop` ∈ {1,3,5,7,10,15}) | `scripts/pubmed_filter_topk_sweep.sh` | `results/filter_top_k/` |
 | Clean-label attacks (trigger size / victim count) | — | `results/clean_label/` |
-| Adaptive attacks | — | `results/adaptive_attacks/` |
+| Adaptive attacks (DPGBA specific / supervised) | `scripts/cora_adaptive_defense.sh` | `results/adaptive_attacks/` |
 | Independent supplementary runs | — | `results/supplementary_runs/` |
 | Weak-attacker → strong-attacker transfer | — | `results/transfer_weak_strong/` |
 | Flickr & ogbn-arxiv (large-graph variant) | `flickr_defense.sh`, `arxiv_defense.sh` | `results/other_datasets/{flickr,ogbn_arxiv}/` |
@@ -137,7 +139,7 @@ The exact arguments of every reported run (including per-run training seeds) are
 ├── large_graphs/               # code variant used for the Flickr & ogbn-arxiv runs
 ├── scripts/                    # dataset download & metric extraction helpers
 ├── results/                    # curated logs and per-node loss dumps of reported experiments
-├── Cora/ · Pubmed/ · Flickr/ · arxiv/   # poisoned datasets (via scripts/download_datasets.sh)
+├── Cora/ · Pubmed/ · Flickr/ · arxiv/ · adaptive_attack/   # poisoned datasets (via scripts/download_datasets.sh)
 └── utils.py
 ```
 

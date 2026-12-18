@@ -3,9 +3,9 @@
 # release and unpack them at the repository root.
 #
 # Usage:
-#   bash scripts/download_datasets.sh               # all datasets (~3.1 GB)
+#   bash scripts/download_datasets.sh               # all datasets (~3.2 GB)
 #   bash scripts/download_datasets.sh cora pubmed   # only the named ones
-#   # choices: cora | pubmed | flickr | arxiv
+#   # choices: cora | pubmed | flickr | arxiv | adaptive
 set -e
 
 RELEASE_URL="https://github.com/Joney-Yf/Graph_backdoor-Defense-Praetorian/releases/download/v1.0.0"
@@ -20,19 +20,20 @@ download() {
   rm -f "$archive"
 }
 
-WANT="${*:-cora pubmed flickr arxiv}"
+WANT="${*:-cora pubmed flickr arxiv adaptive}"
 
 for name in $WANT; do
   case $name in
-    cora)   download cora   praetorian_cora_datasets.tar.gz   Cora ;;
-    pubmed) download pubmed praetorian_pubmed_datasets.tar.gz Pubmed ;;
-    flickr) download flickr praetorian_flickr_datasets.tar.gz Flickr ;;
-    arxiv)  download arxiv  praetorian_arxiv_datasets.tar.gz  arxiv ;;
-    *) echo "unknown dataset: $name (choices: cora pubmed flickr arxiv)"; exit 1 ;;
+    cora)     download cora     praetorian_cora_datasets.tar.gz     Cora ;;
+    pubmed)   download pubmed   praetorian_pubmed_datasets.tar.gz   Pubmed ;;
+    flickr)   download flickr   praetorian_flickr_datasets.tar.gz   Flickr ;;
+    arxiv)    download arxiv    praetorian_arxiv_datasets.tar.gz    arxiv ;;
+    adaptive) download adaptive praetorian_adaptive_datasets.tar.gz adaptive_attack ;;
+    *) echo "unknown dataset: $name (choices: cora pubmed flickr arxiv adaptive)"; exit 1 ;;
   esac
 done
 
 echo "Done:"
-for d in Cora Pubmed Flickr arxiv; do
+for d in Cora Pubmed Flickr arxiv adaptive_attack; do
   [ -d "$d" ] && echo "  $d/: $(ls "$d" | wc -l) files"
 done
