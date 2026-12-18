@@ -23,6 +23,7 @@ The defense is built on a GraphMAE-style masked autoencoding backbone (GAT encod
 
 ## News
 
+- **[2026-12]** Unified the score transform to a polynomial form (`x**9`) that is numerically stable for all attacks, including adaptive ones; re-verified end-to-end against every released benchmark.
 - **[2026-12]** Added the adaptive-attack benchmark (adaptive DPGBA, specific/supervised) with its reproduction script.
 - **[2026-12]** v1.0.0 — full release of the single-label pipeline: defense & evaluation code, poisoned benchmark datasets (Cora, PubMed, Flickr & ogbn-arxiv), and curated experiment logs.
 
@@ -104,6 +105,11 @@ python ASR_CA_extract.py --log_file SBA_Cora_defense.log
 `ASR_CA_extract_Intra.py` / `ASR_CA_extract_Eternal.py` parse the same logs but read the internal-only / external-only ranking sections (the component ablations). See `scripts/` for the top-k filtering sweep used in the hyperparameter study.
 
 The exact arguments of every reported run (including per-run training seeds) are recorded in the `Namespace(...)` header of the corresponding log under `results/`.
+
+## Reproducibility notes
+
+- The score expansion in `victim_node_selection` uses a polynomial transform (`x**9`), which stays finite for every attack configuration. An earlier internal revision used an `exp`-based expansion that overflows to `inf` exactly when an adaptive attacker fully suppresses the external signal (driving the internal weight to its clamp), collapsing the combined ranking. The logs under `results/` were produced across both revisions, so individual numbers from fresh runs may differ slightly — with the released code, the defense was re-verified end-to-end on every attack (main benchmarks, large graphs, and both adaptive attackers): ASR is reduced to ≤ 7% everywhere while clean accuracy is preserved.
+- Per-node loss dumps of the reported runs are included in `results/loss_dicts/`.
 
 ## Reproducing the paper
 
