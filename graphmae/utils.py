@@ -100,6 +100,12 @@ def build_args():
     parser.add_argument("--backdoor_test_file", type=str, default='./backdoor/Cora_rep.pt')
     parser.add_argument("--k_hop", type=int, default=1)
     parser.add_argument("--num_decoder_layer", type=int, default=1)
+    parser.add_argument("--score_transform", type=str, default='poly', choices=['poly', 'exp'],
+                        help="score expansion inside victim_node_selection: 'poly' (x**9, "
+                             "numerically safe for every attack) or 'exp' (sqrt(exp(x))**9, "
+                             "multiplicative amplification needed for the weak->strong transfer "
+                             "setting, but overflows float32 when adaptive attackers drive the "
+                             "combined score above ~19.6)")
 
     ### for benign model #########
     parser.add_argument('--train_lr', type=float, default=0.01,

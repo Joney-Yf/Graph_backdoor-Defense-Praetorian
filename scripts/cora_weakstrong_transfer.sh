@@ -19,6 +19,7 @@ target_class=1
 
 for backdoor_file in ./weak_learn_strong_test/*${attack}*train*; do
   python defense.py \
+    --score_transform exp \
     --dataset cora \
     --encoder gat \
     --decoder gat \

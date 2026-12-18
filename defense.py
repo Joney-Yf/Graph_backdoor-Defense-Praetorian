@@ -50,15 +50,21 @@ def pretrain(model, graph, feat, label,optimizer, max_epoch, device, scheduler, 
     # return best_model
     return model
 
-def victim_node_selection(old_g, x, original_len, all_loss, attack_nodes, train_idx, labels, isolated_nodes):
+def victim_node_selection(old_g, x, original_len, all_loss, attack_nodes, train_idx, labels, isolated_nodes, score_transform='poly'):
     alpha = 1
     max_iters = 2  # 最大迭代次数
     g = old_g.clone()
-    # Polynomial score expansion: unlike exp-based transforms, x**9 never
-    # overflows float32 for any realistic score range, so the ranking stays
-    # well-defined for every attack (including adaptive attackers that drive
-    # the internal weight to its clamp).
-    all_loss = torch.tensor(list(all_loss.values()),device = g.device).pow(9)
+    # Score expansion. 'poly' (x**9) never overflows float32 for any realistic
+    # score range, so the ranking stays well-defined for every attack
+    # (including adaptive attackers that drive the internal weight to its
+    # clamp). 'exp' (sqrt(exp(x))**9) amplifies score differences
+    # multiplicatively regardless of their magnitude, which the
+    # weak->strong transfer setting needs to fuse the marginal external
+    # signal — but it overflows float32 once the combined score exceeds ~19.6.
+    if score_transform == 'exp':
+        all_loss = torch.sqrt(torch.exp(torch.tensor(list(all_loss.values()),device = g.device))).pow(9)
+    else:
+        all_loss = torch.tensor(list(all_loss.values()),device = g.device).pow(9)
     g.ndata['feat'] = all_loss
     g = g.remove_self_loop()
     all_src, all_dst = g.edges()
@@ -355,10 +361,10 @@ def victim_and_trigger_nodes_detection(args):
             label_loss_dict[i] = label_loss_valid[i]
         print('########################## attr loss rank #################################')
         node_rank(graph, x,original_len,attr_loss_dict, attack_nodes,train_idx)
-        selected_nodes_attr, trigger_selection_attr, target_label_attr = victim_node_selection(graph, x,original_len,attr_loss_dict, attack_nodes, train_idx, y, isolated_nodes)
+        selected_nodes_attr, trigger_selection_attr, target_label_attr = victim_node_selection(graph, x,original_len,attr_loss_dict, attack_nodes, train_idx, y, isolated_nodes, args.score_transform)
         print('########################## label loss rank #################################')
         node_rank(graph, x,original_len,label_loss_dict, attack_nodes,train_idx)
-        selected_nodes_label, trigger_selection_label, target_label_label = victim_node_selection(graph, x,original_len,label_loss_dict, attack_nodes, train_idx, y, isolated_nodes)
+        selected_nodes_label, trigger_selection_label, target_label_label = victim_node_selection(graph, x,original_len,label_loss_dict, attack_nodes, train_idx, y, isolated_nodes, args.score_transform)
         print('########################## overall loss rank #################################')
 
         w_i = float(len(selected_nodes_attr)) * float(len(trigger_selection_attr))
@@ -384,10 +390,10 @@ def victim_and_trigger_nodes_detection(args):
         for i in tqdm(range(len(x))):
             node_with_loss[i] =  w_i * attr_loss_valid[i] +  label_loss_valid[i] 
         node_rank(graph, x,original_len,node_with_loss, attack_nodes,train_idx)
-        selected_nodes, trigger_selection, target_label_overall = victim_node_selection(graph, x,original_len,node_with_loss, attack_nodes, train_idx, y, isolated_nodes)
+        selected_nodes, trigger_selection, target_label_overall = victim_node_selection(graph, x,original_len,node_with_loss, attack_nodes, train_idx, y, isolated_nodes, args.score_transform)
 
         # print('########################## victim node selection #################################')
-        # selected_nodes, trigger_selection = victim_node_selection(graph, x,original_len,node_with_loss, attack_nodes, train_idx, y, isolated_nodes)
+        # selected_nodes, trigger_selection = victim_node_selection(graph, x,original_len,node_with_loss, attack_nodes, train_idx, y, isolated_nodes, args.score_transform)
     
     return selected_nodes,trigger_selection, benign_graph
 
