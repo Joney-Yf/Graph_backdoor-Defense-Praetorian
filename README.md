@@ -107,6 +107,8 @@ python ASR_CA_extract.py --log_file SBA_Cora_defense.log
 
 `ASR_CA_extract_Intra.py` / `ASR_CA_extract_Eternal.py` parse the same logs but read the internal-only / external-only ranking sections (the component ablations). See `scripts/` for the top-k filtering sweep used in the hyperparameter study.
 
+**Bimodal trigger detection (variation).** The per-node loss distribution of a poisoned graph is bimodal — trigger and clean nodes form separate populations. Pass `--use_bimodal` (with `--bimodal_pct`, default 0.05, controlling the extreme-window fraction) to select trigger nodes directly from this structure: each view (`attr_loss` from below, `label_loss` from above) is thresholded at the largest gap within its extreme window, and the union of the two views forms the trigger set. This path skips the ranking-based fusion and identifies trigger nodes only (no victim unlearning); the downstream defense (trigger-edge filtering plus surrogate retraining) proceeds as usual.
+
 The exact arguments of every reported run (including per-run training seeds) are recorded in the `Namespace(...)` header of the corresponding log under `results/`.
 
 ## Reproducibility notes

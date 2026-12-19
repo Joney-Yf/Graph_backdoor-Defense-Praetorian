@@ -100,6 +100,11 @@ def build_args():
     parser.add_argument("--backdoor_test_file", type=str, default='./backdoor/Cora_rep.pt')
     parser.add_argument("--k_hop", type=int, default=1)
     parser.add_argument("--num_decoder_layer", type=int, default=1)
+    parser.add_argument("--use_bimodal", action='store_true',
+                        help="select trigger nodes by two-view bimodal (largest-gap) detection "
+                             "on the per-node loss distribution instead of the ranking-based fusion")
+    parser.add_argument("--bimodal_pct", type=float, default=0.05,
+                        help="extreme-window fraction for the bimodal largest-gap thresholds")
     parser.add_argument("--score_transform", type=str, default='poly', choices=['poly', 'exp'],
                         help="score expansion inside victim_node_selection: 'poly' (x**9, "
                              "numerically safe for every attack) or 'exp' (sqrt(exp(x))**9, "

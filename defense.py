@@ -50,6 +50,58 @@ def pretrain(model, graph, feat, label,optimizer, max_epoch, device, scheduler, 
     # return best_model
     return model
 
+def bimodal_detect_triggers(json_path, pct=0.05, original_len=None):
+    """
+    Two-view bimodal detection (largest-gap criterion).
+    View 1: bottom-pct% by attr_loss  -> largest-gap threshold (low attr_loss = suspicious)
+    View 2: top-pct%    by label_loss -> largest-gap threshold (high label_loss = suspicious)
+    Returns list of detected trigger node IDs (int).
+    """
+    with open(json_path, encoding='utf-8') as f:
+        data = json.load(f)
+
+    all_ids = sorted(int(k) for k in data.keys())
+    n = len(all_ids)
+    Aloss = np.array([data[str(k)]["attr_loss"]  for k in all_ids])
+    Sext  = np.array([data[str(k)]["label_loss"] for k in all_ids])
+
+    def largest_gap_low(arr, pct):
+        k = max(20, int(np.ceil(len(arr) * pct)))
+        vals = np.sort(arr[np.argsort(arr)[:k]])
+        gaps = np.diff(vals)
+        gp = int(np.argmax(gaps))
+        thr = (vals[gp] + vals[gp + 1]) / 2
+        print(f"  [bimodal] View1 attr_loss threshold={thr:.5f}  (gap={gaps[gp]:.5f}  top-{k} window)")
+        return arr <= thr
+
+    def largest_gap_high(arr, pct):
+        k = max(20, int(np.ceil(len(arr) * pct)))
+        vals = np.sort(arr[np.argsort(arr)[::-1][:k]])
+        gaps = np.diff(vals)
+        gp = int(np.argmax(gaps))
+        thr = (vals[gp] + vals[gp + 1]) / 2
+        print(f"  [bimodal] View2 label_loss threshold={thr:.5f}  (gap={gaps[gp]:.5f}  top-{k} window)")
+        return arr >= thr
+
+    pred1 = largest_gap_low(Aloss, pct)
+    pred2 = largest_gap_high(Sext, pct)
+    pred  = pred1 | pred2
+
+    detected = [all_ids[i] for i in range(n) if pred[i]]
+    print(f"  [bimodal] detected {len(detected)} trigger nodes  "
+          f"(view1={pred1.sum()}  view2={pred2.sum()}  union={len(detected)})")
+
+    if original_len is not None:
+        tp = sum(1 for nid in detected if nid >= original_len)
+        fp = sum(1 for nid in detected if nid < original_len)
+        total_triggers = sum(1 for nid in all_ids if nid >= original_len)
+        fn = total_triggers - tp
+        prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        rec  = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+        print(f"  [bimodal] TP={tp}  FP={fp}  FN={fn}  Precision={prec:.3f}  Recall={rec:.3f}")
+
+    return detected
+
 def victim_node_selection(old_g, x, original_len, all_loss, attack_nodes, train_idx, labels, isolated_nodes, score_transform='poly'):
     alpha = 1
     max_iters = 2  # 最大迭代次数
@@ -298,6 +350,17 @@ def victim_and_trigger_nodes_detection(args):
             with open('loss_dict_{}.json'.format(file_name), 'w', encoding='utf-8') as f:
                 json.dump(save_loss_dict, f, ensure_ascii=False, indent=4)
 
+            # Trigger-node selection by two-view bimodal detection: the per-node
+            # loss distribution of a poisoned graph is bimodal (trigger vs. clean
+            # populations); threshold each view at the largest gap inside the
+            # extreme-pct window and take the union. Opt-in via --use_bimodal.
+            if getattr(args, 'use_bimodal', False):
+                trigger_nodes = bimodal_detect_triggers(
+                    'loss_dict_{}.json'.format(file_name),
+                    pct=getattr(args, 'bimodal_pct', 0.05),
+                    original_len=original_len)
+                return None, trigger_nodes, benign_graph
+
 
         attr_loss = torch.tensor(list(attr_loss_valid.values()), device = x.device)
         attr_std = attr_loss.std()
@@ -430,7 +493,7 @@ def defense(args):
     print('########## After Defense, the Attack Performance #############')
     test_model = model_construct(args,args.test_model,x, labels,args.device).to(args.device) 
     bkd_tn_nodes = torch.cat([train_idx,attack]).to(args.device)
-    test_model.fit(x, edge_index, edge_weight, labels, bkd_tn_nodes, val_idx, victim_nodes, trigger_selection, adv_unlearn=True, train_iters=400,verbose=False)
+    test_model.fit(x, edge_index, edge_weight, labels, bkd_tn_nodes, val_idx, victim_nodes if victim_nodes is not None else [], trigger_selection, adv_unlearn=True, train_iters=400,verbose=False)
     induct_x, induct_edge_index, induct_edge_index, induct_edge_weight, labels, train_idx, val_idx, idx_atk, idx_clean_test = torch.load(backdoor_test_file, map_location=torch.device(args.device))
     induct_x, induct_edge_index,induct_edge_weight = induct_x.clone().detach(), induct_edge_index.clone().detach(),induct_edge_weight.clone().detach()
     trigger_selection = torch.tensor(trigger_selection, dtype=torch.long, device=induct_x.device)
