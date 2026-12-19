@@ -50,20 +50,16 @@ def pretrain(model, graph, feat, label,optimizer, max_epoch, device, scheduler, 
     # return best_model
     return model
 
-def bimodal_detect_triggers(json_path, pct=0.05, original_len=None):
+def bimodal_anchor_set(loss_attr, loss_lab, pct=0.05, original_len=None):
     """
-    Two-view bimodal detection (largest-gap criterion).
+    Two-view bimodal anchor detection (largest-gap criterion) on the raw losses.
     View 1: bottom-pct% by attr_loss  -> largest-gap threshold (low attr_loss = suspicious)
     View 2: top-pct%    by label_loss -> largest-gap threshold (high label_loss = suspicious)
-    Returns list of detected trigger node IDs (int).
+    Returns the anchor set H (set of node IDs).
     """
-    with open(json_path, encoding='utf-8') as f:
-        data = json.load(f)
-
-    all_ids = sorted(int(k) for k in data.keys())
-    n = len(all_ids)
-    Aloss = np.array([data[str(k)]["attr_loss"]  for k in all_ids])
-    Sext  = np.array([data[str(k)]["label_loss"] for k in all_ids])
+    ids = sorted(loss_attr.keys())
+    Aloss = np.array([loss_attr[i] for i in ids])
+    Sext  = np.array([loss_lab[i]  for i in ids])
 
     def largest_gap_low(arr, pct):
         k = max(20, int(np.ceil(len(arr) * pct)))
@@ -71,7 +67,7 @@ def bimodal_detect_triggers(json_path, pct=0.05, original_len=None):
         gaps = np.diff(vals)
         gp = int(np.argmax(gaps))
         thr = (vals[gp] + vals[gp + 1]) / 2
-        print(f"  [bimodal] View1 attr_loss threshold={thr:.5f}  (gap={gaps[gp]:.5f}  top-{k} window)")
+        print(f"  [bimodal] View1 attr_loss threshold={thr:.5f}  (gap={gaps[gp]:.5f}  window={k})")
         return arr <= thr
 
     def largest_gap_high(arr, pct):
@@ -80,27 +76,24 @@ def bimodal_detect_triggers(json_path, pct=0.05, original_len=None):
         gaps = np.diff(vals)
         gp = int(np.argmax(gaps))
         thr = (vals[gp] + vals[gp + 1]) / 2
-        print(f"  [bimodal] View2 label_loss threshold={thr:.5f}  (gap={gaps[gp]:.5f}  top-{k} window)")
+        print(f"  [bimodal] View2 label_loss threshold={thr:.5f}  (gap={gaps[gp]:.5f}  window={k})")
         return arr >= thr
 
     pred1 = largest_gap_low(Aloss, pct)
     pred2 = largest_gap_high(Sext, pct)
-    pred  = pred1 | pred2
-
-    detected = [all_ids[i] for i in range(n) if pred[i]]
-    print(f"  [bimodal] detected {len(detected)} trigger nodes  "
-          f"(view1={pred1.sum()}  view2={pred2.sum()}  union={len(detected)})")
+    H = {ids[i] for i in range(len(ids)) if (pred1[i] or pred2[i])}
+    print(f"  [bimodal] anchors={len(H)}  (view1={int(pred1.sum())}  view2={int(pred2.sum())})")
 
     if original_len is not None:
-        tp = sum(1 for nid in detected if nid >= original_len)
-        fp = sum(1 for nid in detected if nid < original_len)
-        total_triggers = sum(1 for nid in all_ids if nid >= original_len)
-        fn = total_triggers - tp
+        tp = sum(1 for nid in H if nid >= original_len)
+        fp = sum(1 for nid in H if nid < original_len)
+        total = sum(1 for nid in ids if nid >= original_len)
+        fn = total - tp
         prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
         rec  = tp / (tp + fn) if (tp + fn) > 0 else 0.0
         print(f"  [bimodal] TP={tp}  FP={fp}  FN={fn}  Precision={prec:.3f}  Recall={rec:.3f}")
 
-    return detected
+    return H
 
 def victim_node_selection(old_g, x, original_len, all_loss, attack_nodes, train_idx, labels, isolated_nodes, score_transform='poly'):
     alpha = 1
@@ -350,16 +343,44 @@ def victim_and_trigger_nodes_detection(args):
             with open('loss_dict_{}.json'.format(file_name), 'w', encoding='utf-8') as f:
                 json.dump(save_loss_dict, f, ensure_ascii=False, indent=4)
 
-            # Trigger-node selection by two-view bimodal detection: the per-node
-            # loss distribution of a poisoned graph is bimodal (trigger vs. clean
-            # populations); threshold each view at the largest gap inside the
-            # extreme-pct window and take the union. Opt-in via --use_bimodal.
+            # Bimodal variation: detect anchors by two-view bimodality of the
+            # raw losses, keep label groups with sufficient support (>= tau),
+            # then branch — a single suspect class routes to the propagation-
+            # based victim/trigger selection (degree-normalized losses summed
+            # across views), multiple suspect classes keep the union of the
+            # detected nodes as both victims and triggers. Opt-in via
+            # --use_bimodal.
             if getattr(args, 'use_bimodal', False):
-                trigger_nodes = bimodal_detect_triggers(
-                    'loss_dict_{}.json'.format(file_name),
-                    pct=getattr(args, 'bimodal_pct', 0.05),
-                    original_len=original_len)
-                return None, trigger_nodes, benign_graph
+                tau = 5
+                loss_attr = {int(i): v['attr_loss'] for i, v in save_loss_dict.items()}
+                loss_lab  = {int(i): v['label_loss'] for i, v in save_loss_dict.items()}
+                H = bimodal_anchor_set(loss_attr, loss_lab,
+                                       pct=getattr(args, 'bimodal_pct', 0.05),
+                                       original_len=original_len)
+                label_of = {i: int(y[i].item()) for i in range(graph.num_nodes())}
+                groups = {}
+                for n in H:
+                    groups.setdefault(label_of[n], []).append(n)
+                csus = [c for c, m in groups.items() if len(m) >= tau]
+                retained = set()
+                for c in csus:
+                    retained |= set(groups[c])
+                print(f"  [bimodal] suspect classes={sorted(csus)}  retained={len(retained)}")
+                if len(csus) == 0:
+                    selected_nodes, trigger_selection = [], []
+                elif len(csus) >= 2:
+                    det = sorted(retained)
+                    selected_nodes, trigger_selection = det, det
+                else:
+                    all_loss = {i: float(loss_lab.get(i, 0.0) + loss_attr.get(i, 0.0))
+                                for i in range(graph.num_nodes())}
+                    selected_nodes, walk_triggers, _tlab = victim_node_selection(
+                        graph, x, original_len, all_loss, attack_nodes, train_idx, y,
+                        isolated_nodes, args.score_transform)
+                    # the anchors are themselves bimodality-detected trigger nodes:
+                    # keep them alongside the propagation-selected ones
+                    trigger_selection = sorted(set(walk_triggers) | set(H))
+                return selected_nodes, trigger_selection, benign_graph
 
 
         attr_loss = torch.tensor(list(attr_loss_valid.values()), device = x.device)
@@ -493,15 +514,16 @@ def defense(args):
     print('########## After Defense, the Attack Performance #############')
     test_model = model_construct(args,args.test_model,x, labels,args.device).to(args.device) 
     bkd_tn_nodes = torch.cat([train_idx,attack]).to(args.device)
-    # In bimodal mode (victim_nodes is None) the unlearning set consists of
-    # detected trigger nodes, which have no entry in the labels tensor — pass
-    # the attack's target class explicitly so the regularizer unlearns the
-    # right class instead of inheriting an arbitrary node's label.
+    # In bimodal mode the unlearning set mixes labelled victims with detected
+    # trigger nodes that have no entry in the labels tensor — pass the attack's
+    # target class explicitly so the regularizer unlearns the right class for
+    # every node in the set.
     trigger_target_labels = None
+    if getattr(args, 'use_bimodal', False) and len(trigger_selection) + len(victim_nodes if victim_nodes is not None else []) > 0:
+        n_unlearn = len(trigger_selection) + len(victim_nodes if victim_nodes is not None else [])
+        trigger_target_labels = torch.full((n_unlearn,), int(args.target_class), dtype=torch.long)
     if victim_nodes is None:
         victim_nodes = []
-        if len(trigger_selection) > 0:
-            trigger_target_labels = torch.full((len(trigger_selection),), int(args.target_class), dtype=torch.long)
     test_model.fit(x, edge_index, edge_weight, labels, bkd_tn_nodes, val_idx, victim_nodes, trigger_selection, adv_unlearn=True, train_iters=400,verbose=False, trigger_target_labels=trigger_target_labels)
     induct_x, induct_edge_index, induct_edge_index, induct_edge_weight, labels, train_idx, val_idx, idx_atk, idx_clean_test = torch.load(backdoor_test_file, map_location=torch.device(args.device))
     induct_x, induct_edge_index,induct_edge_weight = induct_x.clone().detach(), induct_edge_index.clone().detach(),induct_edge_weight.clone().detach()
