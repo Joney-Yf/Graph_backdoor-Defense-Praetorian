@@ -493,7 +493,16 @@ def defense(args):
     print('########## After Defense, the Attack Performance #############')
     test_model = model_construct(args,args.test_model,x, labels,args.device).to(args.device) 
     bkd_tn_nodes = torch.cat([train_idx,attack]).to(args.device)
-    test_model.fit(x, edge_index, edge_weight, labels, bkd_tn_nodes, val_idx, victim_nodes if victim_nodes is not None else [], trigger_selection, adv_unlearn=True, train_iters=400,verbose=False)
+    # In bimodal mode (victim_nodes is None) the unlearning set consists of
+    # detected trigger nodes, which have no entry in the labels tensor — pass
+    # the attack's target class explicitly so the regularizer unlearns the
+    # right class instead of inheriting an arbitrary node's label.
+    trigger_target_labels = None
+    if victim_nodes is None:
+        victim_nodes = []
+        if len(trigger_selection) > 0:
+            trigger_target_labels = torch.full((len(trigger_selection),), int(args.target_class), dtype=torch.long)
+    test_model.fit(x, edge_index, edge_weight, labels, bkd_tn_nodes, val_idx, victim_nodes, trigger_selection, adv_unlearn=True, train_iters=400,verbose=False, trigger_target_labels=trigger_target_labels)
     induct_x, induct_edge_index, induct_edge_index, induct_edge_weight, labels, train_idx, val_idx, idx_atk, idx_clean_test = torch.load(backdoor_test_file, map_location=torch.device(args.device))
     induct_x, induct_edge_index,induct_edge_weight = induct_x.clone().detach(), induct_edge_index.clone().detach(),induct_edge_weight.clone().detach()
     trigger_selection = torch.tensor(trigger_selection, dtype=torch.long, device=induct_x.device)

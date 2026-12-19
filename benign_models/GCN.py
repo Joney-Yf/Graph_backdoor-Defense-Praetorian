@@ -60,7 +60,7 @@ class GCN(nn.Module):
         
         return x
 
-    def fit(self, features, edge_index, edge_weight, labels, idx_train, idx_val=None, idx_attach = None, trigger_nodes = None, adv_unlearn=False, train_iters=200, verbose=False):
+    def fit(self, features, edge_index, edge_weight, labels, idx_train, idx_val=None, idx_attach = None, trigger_nodes = None, adv_unlearn=False, train_iters=200, verbose=False, trigger_target_labels=None):
         """Train the gcn model, when idx_val is not None, pick the best model according to the validation loss.
         Parameters
         ----------
@@ -90,7 +90,7 @@ class GCN(nn.Module):
             self._train_without_val(self.labels, idx_train, train_iters, verbose)
         else:
             if adv_unlearn:
-                self.adv_unlearn(self.labels, idx_train, idx_val, idx_attach, trigger_nodes, train_iters, verbose)
+                self.adv_unlearn(self.labels, idx_train, idx_val, idx_attach, trigger_nodes, train_iters, verbose, trigger_target_labels=trigger_target_labels)
             else:
                 self._train_with_val(self.labels, idx_train, idx_val, train_iters, verbose)
         # torch.cuda.empty_cache()
@@ -112,7 +112,7 @@ class GCN(nn.Module):
         self.output = output
         # torch.cuda.empty_cache()
     
-    def adv_unlearn(self, labels, idx_train, idx_val, idx_attach, trigger_nodes, train_iters, verbose=False, epsilon=0.05):
+    def adv_unlearn(self, labels, idx_train, idx_val, idx_attach, trigger_nodes, train_iters, verbose=False, epsilon=0.05, trigger_target_labels=None):
         
         idx_train_set = set(idx_train.cpu().tolist())
         idx_attach_set = set(idx_attach)
@@ -159,8 +159,14 @@ class GCN(nn.Module):
             #                         reduction='batchmean')
             output2 = self.forward(self.features, self.edge_index, self.edge_weight)
             probs = F.softmax(output2[idx2], dim=1)
-            target_probs = probs[range(len(idx2)), torch.tensor([labels[idx2[0]]]*len(idx2), device=idx2.device)]
-            loss_victim_reg = torch.mean(target_probs)  
+            if trigger_target_labels is not None:
+                # Explicit per-node unlearning targets (e.g. the known/estimated
+                # target class when nodes have no entry in the labels tensor).
+                tgt = trigger_target_labels.to(idx2.device)
+            else:
+                tgt = torch.tensor([labels[idx2[0]]]*len(idx2), device=idx2.device)
+            target_probs = probs[range(len(idx2)), tgt]
+            loss_victim_reg = torch.mean(target_probs)
             
             # # 对抗扰动计算：只在对抗步骤临时对features开启梯度
             # self.features.requires_grad = True
